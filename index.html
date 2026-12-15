@@ -315,8 +315,8 @@ const HOME = {
   polygon: [[33, 488], [445, 474], [776, 491], [966, 461], [980, 632], [30, 632]],
   far: 475, near: 640, min: .83, spawn: [160, 565],
   anchors: {
-   homeEnvelope: [401, 506], homeRuler: [614, 502], homeKey: [800, 500],
-   homeFrame: [797, 496], homeDrawer: [619, 505], homeDoor: [898, 480],
+   homeEnvelope: [415, 506], homeRuler: [558, 502], homeKey: [800, 500],
+   homeFrame: [797, 496], homeDrawer: [699, 510], homeDoor: [898, 480],
    homeWindow: [120, 497], homeCurtain: [166, 497], homeChair: [783, 505]
   }
  },
@@ -535,11 +535,30 @@ function homeMotion(kind){
  return 1-(1-Math.min(1,e.time/e.duration))**2;
 }
 
+let homeWallPatch;
+function paintWallBehindHomeFrame(bg,x,y,w,h){
+ const edge=10;
+ if(!homeWallPatch){
+  homeWallPatch=document.createElement('canvas');
+  const width=homeWallPatch.width=w+2*edge,height=homeWallPatch.height=h+2*edge;
+  const c=homeWallPatch.getContext('2d');
+  c.drawImage(bg,783*bg.naturalWidth/1000,148*bg.naturalHeight/650,23*bg.naturalWidth/1000,102*bg.naturalHeight/650,0,0,width,height);
+  c.globalCompositeOperation='destination-in';
+  for(const [length,vertical] of [[width,false],[height,true]]){
+   const mask=c.createLinearGradient(0,0,vertical?0:length,vertical?length:0);
+   mask.addColorStop(0,'transparent');mask.addColorStop(edge/length,'black');
+   mask.addColorStop(1-edge/length,'black');mask.addColorStop(1,'transparent');
+   c.fillStyle=mask;c.fillRect(0,0,width,height);
+  }
+ }
+ ctx.drawImage(homeWallPatch,x-edge,y-edge);
+}
+
 function paintHomeFrame(bg){
  const tilt=G.s.homeFrameMoved?1:homeMotion('homeFrame');
  if(!tilt)return;
  const [x,y,w,h]=HOME.frame;
- cropHomePlate(bg,783,120,23,123,x,y,w,h);
+ paintWallBehindHomeFrame(bg,x,y,w,h);
  if(!G.s.homeKeyTaken&&!G.s.homeLetterFound){
   const [kx,ky,kw,kh]=HOME.key;
   ctx.fillStyle='#68513a';ctx.fillRect(kx+5,ky-3,3,7);
