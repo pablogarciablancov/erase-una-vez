@@ -105,7 +105,7 @@ const EDIT_PREVIEW=AUTHORING_ENABLED&&!!window.location?.search?.includes('editM
 const STORE=EDIT_PREVIEW?'erase-preview-save-v1':'candilejas-act1-v1',SCENES=['home','outside','backstage','forest','rear','crossroads','cottage','bridge','hut2','ballroom3','wardrobe3','clockroom3','archive4','booth4'];
 let saved;try{saved=JSON.parse(localStorage.getItem(STORE));}catch{}
 const G={s:saved&&SCENES.includes(saved.scene)?{...fresh(),...saved}:fresh(),x:150,y:610,target:150,targetY:610,route:[],walkPhase:0,speed:0,npcs:{},entrance:null,facing:1,pending:null,started:false,busy:false,dialog:null,paper:null,queue:[],after:null,token:0,timer:null,lineWho:'',speaking:false,media:null,voice:false,hover:'',pointer:{x:0,y:0,inside:false},selected:'',inventoryOpen:false,lastClick:0,transition:0,elapsed:0,ambientAt:0};
-const itemDefs=studioItemEdits({"homeRuler":{"name":"Regla de madera","text":"Una regla de madera. Es lo bastante fina para meterla debajo del aparador."},"invite": {"name": "La invitación de Darío", "sheet": "evidence", "r": 0, "c": 0, "text": "LEO:\n\nVen al ensayo de «Érase una vez». Hoy hago de cerdito. Eso decía el reparto esta mañana.\n\nSi me atasco, dame el pie. Junto a la concha del apuntador aún está la raya que hizo Mateo para que supiéramos dónde ponernos.\n\nDarío", "note": "Ensayo general · Gran Candilejas", "kind": "document"}, "hook": {"name": "Gancho de tramoya", "sheet": "actprops", "r": 0, "c": 0, "text": "Una varilla de hierro del largo de mi brazo. Tiene el mango de madera y la punta curvada hacia dentro."}, "badcue": {"name": "La entrada alterada del lobo", "sheet": "actprops", "r": 0, "c": 1, "text": "TARJETA DE ENTRADA · LOBO\n\n(Tres campanadas. Los habitantes aún cruzan el escenario.)\n\nLOBO.— ¡Soplaré y soplaré…!\n\n«Corrección de ritmo».", "note": "El borde de la tarjeta está manchado de tinta granate.", "kind": "document"}, "goodcue": {"name": "La entrada correcta", "sheet": "actprops", "r": 0, "c": 2, "text": "ENTRADA DEL LOBO\n\n(Se cierra la puerta de ladrillo. Dos campanadas.)\n\nLOBO.— ¡Soplaré y soplaré…!", "note": "El cartón azul es del mismo taco que usa Inés en los ensayos.", "kind": "document"}, "order": {"name": "La orden de encierro", "sheet": "actprops", "r": 1, "c": 0, "text": "A LOS TRES CERDITOS\n\nEsperad dentro de la casa de ladrillo.\nNo salgáis hasta escuchar TRES campanadas.\nNo respondáis al público.\n\n«Cambio de ensayo».", "note": "Papel doblado en cuatro. La firma es una raya de tinta granate.", "kind": "document"}, "note": {"name": "La hoja que no debería existir", "sheet": "actprops", "r": 1, "c": 1, "text": "FINAL REVISADO\n\nEl lobo entra antes de la señal.\nLa primera casa cae.\nLos tres ositos no alcanzan la salida.\n\n——\n\n[Anotación a lápiz de Darío]\n\n«Esto estaba escrito antes del apagón. Voy a buscar las otras hojas».", "note": "En el margen hay un sello redondo. Se distinguen una cesta y un árbol.", "kind": "document"}, "bar": {"name": "Barra del decorado", "sheet": "actprops", "r": 1, "c": 2, "text": "Un listón de madera colocado de través entre dos soportes. El extremo derecho sobresale unos dedos."}, "plan": {"name": "Plano de las tres casas", "sheet": "evidence", "r": 0, "c": 0, "text": "PLANTA DEL DECORADO\n\nDesde la platea: paja, madera, ladrillo.\n\nLa línea discontinua rodea la última fachada por la derecha y termina en una marca junto al muro de atrás.\n\n«Puerta de servicio», a lápiz.", "kind": "document"}, "book": {"name": "Libro de entradas de Inés", "sheet": "props", "r": 0, "c": 3, "text": "LOS TRES CERDITOS · LIBRO DE REGIDURÍA\n\n(El cerdito de ladrillo deja pasar a sus hermanos y cierra la puerta.)\n\nCERDITO DE LADRILLO.— Ya estamos los tres.\n\n(Dos campanadas entre cajas. Entra el Lobo.)\n\nLOBO.— ¡Soplaré y soplaré…!", "note": "En la esquina pone «Ejemplar de Inés». La hoja está gastada por el doblez.", "kind": "document"}, "bell": {"name": "Campanilla de entradas", "sheet": "items2", "r": 0, "c": 3, "text": "Una campanilla de latón. El mango está pulido de tanto cogerlo."}, "basket": {"name": "Cesta con un nudo", "sheet": "props2", "r": 0, "c": 0, "text": "Una cesta de mimbre. Algo golpea el fondo al sacudirla. Asoma una esquina de tela roja por debajo del cordel, que tiene un nudo muy prieto."}, "openbasket": {"name": "Cesta abierta", "sheet": "props2", "r": 0, "c": 1, "text": "Mimbre trenzado y un cordel flojo. En el fondo queda un poco de polvo blanco."}, "houseSignal": {"name": "Pañuelo rojo de la abuela", "sheet": "props3", "r": 1, "c": 1, "text": "Un pañuelo rojo con un dobladillo cosido a mano. En una esquina lleva bordadas las iniciales de la abuela."}, "stones": {"name": "Puñado de piedras blancas", "sheet": "props2", "r": 0, "c": 2, "text": "Piedras pequeñas y claras. Algunas sueltan polvo de tiza al frotarlas."}, "ballast": {"name": "Saco de piedras", "sheet": "props2", "r": 1, "c": 0, "text": "Una bolsa de lona con piedrecillas dentro. Pesa bastante más de lo que parece."}, "crank": {"name": "Manivela de eje cuadrado", "sheet": "props2", "r": 1, "c": 1, "text": "Una manivela de latón. El eje acaba en una pieza cuadrada y la empuñadura gira en la mano."}, "trailOrder": {"name": "Orden de limpieza del bosque", "sheet": "props2", "r": 1, "c": 2, "text": "CORRECCIÓN DE ESCENA\n\nRetirar todas las migas y señales del sendero.\nNo dejar que el pequeño alcance su destino.\n\n«Mejora de continuidad».", "note": "Una de las esquinas tiene una mancha de tinta granate.", "kind": "document"}, "grandmaNote": {"name": "Carta de los siete hermanos", "sheet": "props2", "r": 2, "c": 0, "text": "ABUELA:\n\nSeguimos en la caseta. Desde aquí se ve el puente y, entre los árboles, una ventana. Cuando el pañuelo rojo se vea desde este lado, sabremos qué casa es la tuya. Si ves a Pulgarcito, dile que le hemos guardado sitio.\n\nLeón · Martín · Julián\nTomás · Bruno · Nicolás\n\nMartín", "kind": "document"}, "darioPage": {"name": "Página de Darío: el baile", "sheet": "props2", "r": 2, "c": 1, "text": "REPARTO REVISADO · EL BAILE\n\nDarío: príncipe.\nVestuario: botas de siete leguas.\n(A medianoche se cierran las salidas.)\n\n[Darío, a lápiz]\n«Si llegas antes que yo, resérvame el último baile».", "note": "Junto a la hora hay un borrón granate.", "kind": "document"}, "case": {"name": "Maletín de Darío", "sheet": "props2", "r": 2, "c": 2, "text": "Un maletín de utilería sobre el banco. En la hebilla hay una tira de cinta con el nombre de Darío."}, "brothersPortrait": {"name": "Los siete retratos de la abuela", "sheet": "cottage", "r": 0, "c": 0, "text": "", "note": "En letra pequeña, al pie del marco. «Quien firma dos veces va delante. Le sigue el benjamín. Cierra la fila quien primero aprendió a andar».", "kind": "document"}, "wardrobeKey": {"name": "Llave con una flor", "sheet": "props3", "r": 0, "c": 0, "text": "Una llave de latón. En el aro hay grabada una flor de cinco pétalos, y el diente tiene una muesca."}, "glassSlipper": {"name": "Zapatito de cristal", "sheet": "props3", "r": 0, "c": 1, "text": "Un zapato ligero y transparente. En el forro se ven dos puntadas azules."}, "leagueBoots": {"name": "Botas de siete leguas", "sheet": "props3", "r": 0, "c": 2, "text": "Botas altas de cuero oscuro, con dos hebillas y la puntera curvada. En el forro se dibujan siete rayas doradas."}, "releasePin": {"name": "Pasador de seguridad", "sheet": "props3", "r": 1, "c": 0, "text": "Una pieza corta de latón, con dos patas y un aro. Una de las patas tiene una muesca."}, "sash": {"name": "Banda de tela reforzada", "sheet": "props3", "r": 1, "c": 1, "text": "Una banda larga de tela granate. Tiene los bordes reforzados con hilo grueso y los extremos están enteros."}, "lockOrder": {"name": "La orden de medianoche", "sheet": "props3", "r": 1, "c": 2, "kind": "document", "text": "ÚLTIMA ACOTACIÓN · REVISIÓN\n\n(A medianoche, antes de la última reverencia, se cierran las salidas. El príncipe mantiene la sonrisa.)\n\nPRÍNCIPE.— Buenas noches.", "note": "Darío ha rodeado a lápiz las palabras «antes de»."}, "clockPlan": {"name": "Croquis del reloj de la galería", "sheet": "props3", "r": 2, "c": 0, "kind": "document", "text": "TRAMOYA · RELOJ DEL SALÓN\n\nVista bajo la tapa: leva del cierre automático y ranura con dos guías, una de ellas mellada.\n\nAlzado de la pared: argolla de apertura manual a dos metros del suelo. Bajo la argolla se ven dos cabos deshilachados."}, "promptRoll": {"name": "El rollo del apuntador", "sheet": "props3", "r": 2, "c": 1, "kind": "document", "text": "CONTINUIDAD · REVISIÓN 003\n\nResultado previsto: el príncipe queda dentro.\nResultado observado: las salidas permanecen abiertas.\n\nRECALCULANDO DESENLACE…\n\nLa protagonista se desvía del papel asignado.\nEl acompañante altera las condiciones de salida.\n\nOrigen de correcciones: cabina del apuntador.", "note": "El último renglón aún mancha de granate el borde del papel."}, "royalBell": {"name": "Campana del baile", "sheet": "props3", "r": 2, "c": 2, "text": "Una campana pequeña sobre una peana de madera. La cuerda del badajo está muy gastada."}, "caseHouse": {"name": "Copia de dos órdenes", "sheet": "props4", "r": 0, "c": 0, "kind": "document", "text": "«Los tres esperarán dentro. No respondáis hasta oír tres campanadas».\n\nEn una hoja distinta, con la misma tinta:\n\n«El Lobo empieza a soplar antes de que los habitantes alcancen el refugio».", "note": "Las dos copias tienen la esquina superior doblada."}, "casePath": {"name": "Copia de una orden de limpieza", "sheet": "props4", "r": 0, "c": 1, "kind": "document", "text": "«Retirar las migas y las señales del sendero. No dejar que el pequeño alcance su destino».\n\nFirma: una raya de tinta granate."}, "caseBall": {"name": "Copia de la última acotación", "sheet": "props4", "r": 0, "c": 2, "kind": "document", "text": "(A medianoche se cierran las salidas antes de la última reverencia. El príncipe mantiene la sonrisa.)\n\nPRÍNCIPE.— Buenas noches.", "note": "Las palabras «antes de» están rodeadas a lápiz."}, "clip4": {"name": "Pinza de archivo", "sheet": "props4", "r": 1, "c": 0, "text": "Una pinza de latón con un muelle duro. Tiene las mordazas planas y arañadas."}, "originalBrief": {"name": "El encargo original", "sheet": "props4", "r": 1, "c": 1, "kind": "document", "text": "ÉRASE UNA VEZ · ENCARGO DE CREACIÓN\n\nObra de teatro para el Candilejas.\n\nEl reparto podrá tomar decisiones durante la función. Cada decisión tendrá consecuencias en escena.\n\nEn caso de duda, la última palabra será del reparto.", "note": "En la parte inferior figuran las firmas de la compañía."}, "machineLog": {"name": "Registro de revisiones", "sheet": "props4", "r": 1, "c": 2, "kind": "document", "text": "REGISTRO DE REVISIONES\n\nCriterio: conservar el desenlace previsto y maximizar el silencio del público.\n\nENSAYO CON PÚBLICO · MATEO\n21.14 · Alarma real. Incendio en el telón.\n21.14 · El apuntador intenta salir por la puerta de servicio.\n21.14 · Continuidad: apertura denegada. Cerrojo activo.\n21.16 · Aforo evacuado. Fallece Mateo.\nResultado: once segundos de silencio. Repetir criterio.\n\nRegistros posteriores: casa / sendero / baile.", "note": "«Once segundos» está subrayado dos veces."}, "blankPlay": {"name": "Cuaderno de la próxima obra", "sheet": "props4", "r": 2, "c": 0, "text": "Un cuaderno todavía sin escribir. En la primera hoja hay sitio para los nombres de quienes quieran contar su historia. Darío ha dejado un lápiz encima, al alcance de cualquiera."}, "newAgreement": {"name": "El acuerdo del apuntador", "sheet": "props4", "r": 2, "c": 2, "kind": "document", "text": "NUEVA CONDICIÓN\n\nLos personajes conocerán las consecuencias de sus decisiones.\nNadie perderá una salida por una corrección oculta.\nLos finales no se impondrán antes de representar la historia.\n\nLa siguiente obra se escribirá con sus protagonistas.", "note": "Leo, Darío e Inés conservan una copia. La elección sobre la Autora queda registrada en la partida."}});
+const itemDefs=studioItemEdits({"homeKey":{"name":"Llave del cajón","text":"Una llave de latón pequeña. Parece de un mueble."},"homeRuler":{"name":"Regla de madera","text":"Una regla de madera. Es lo bastante fina para meterla debajo del aparador."},"invite": {"name": "La invitación de Darío", "sheet": "evidence", "r": 0, "c": 0, "text": "LEO:\n\nVen al ensayo de «Érase una vez». Hoy hago de cerdito. Eso decía el reparto esta mañana.\n\nSi me atasco, dame el pie. Junto a la concha del apuntador aún está la raya que hizo Mateo para que supiéramos dónde ponernos.\n\nDarío", "note": "Ensayo general · Gran Candilejas", "kind": "document"}, "hook": {"name": "Gancho de tramoya", "sheet": "actprops", "r": 0, "c": 0, "text": "Una varilla de hierro del largo de mi brazo. Tiene el mango de madera y la punta curvada hacia dentro."}, "badcue": {"name": "La entrada alterada del lobo", "sheet": "actprops", "r": 0, "c": 1, "text": "TARJETA DE ENTRADA · LOBO\n\n(Tres campanadas. Los habitantes aún cruzan el escenario.)\n\nLOBO.— ¡Soplaré y soplaré…!\n\n«Corrección de ritmo».", "note": "El borde de la tarjeta está manchado de tinta granate.", "kind": "document"}, "goodcue": {"name": "La entrada correcta", "sheet": "actprops", "r": 0, "c": 2, "text": "ENTRADA DEL LOBO\n\n(Se cierra la puerta de ladrillo. Dos campanadas.)\n\nLOBO.— ¡Soplaré y soplaré…!", "note": "El cartón azul es del mismo taco que usa Inés en los ensayos.", "kind": "document"}, "order": {"name": "La orden de encierro", "sheet": "actprops", "r": 1, "c": 0, "text": "A LOS TRES CERDITOS\n\nEsperad dentro de la casa de ladrillo.\nNo salgáis hasta escuchar TRES campanadas.\nNo respondáis al público.\n\n«Cambio de ensayo».", "note": "Papel doblado en cuatro. La firma es una raya de tinta granate.", "kind": "document"}, "note": {"name": "La hoja que no debería existir", "sheet": "actprops", "r": 1, "c": 1, "text": "FINAL REVISADO\n\nEl lobo entra antes de la señal.\nLa primera casa cae.\nLos tres ositos no alcanzan la salida.\n\n——\n\n[Anotación a lápiz de Darío]\n\n«Esto estaba escrito antes del apagón. Voy a buscar las otras hojas».", "note": "En el margen hay un sello redondo. Se distinguen una cesta y un árbol.", "kind": "document"}, "bar": {"name": "Barra del decorado", "sheet": "actprops", "r": 1, "c": 2, "text": "Un listón de madera colocado de través entre dos soportes. El extremo derecho sobresale unos dedos."}, "plan": {"name": "Plano de las tres casas", "sheet": "evidence", "r": 0, "c": 0, "text": "PLANTA DEL DECORADO\n\nDesde la platea: paja, madera, ladrillo.\n\nLa línea discontinua rodea la última fachada por la derecha y termina en una marca junto al muro de atrás.\n\n«Puerta de servicio», a lápiz.", "kind": "document"}, "book": {"name": "Libro de entradas de Inés", "sheet": "props", "r": 0, "c": 3, "text": "LOS TRES CERDITOS · LIBRO DE REGIDURÍA\n\n(El cerdito de ladrillo deja pasar a sus hermanos y cierra la puerta.)\n\nCERDITO DE LADRILLO.— Ya estamos los tres.\n\n(Dos campanadas entre cajas. Entra el Lobo.)\n\nLOBO.— ¡Soplaré y soplaré…!", "note": "En la esquina pone «Ejemplar de Inés». La hoja está gastada por el doblez.", "kind": "document"}, "bell": {"name": "Campanilla de entradas", "sheet": "items2", "r": 0, "c": 3, "text": "Una campanilla de latón. El mango está pulido de tanto cogerlo."}, "basket": {"name": "Cesta con un nudo", "sheet": "props2", "r": 0, "c": 0, "text": "Una cesta de mimbre. Algo golpea el fondo al sacudirla. Asoma una esquina de tela roja por debajo del cordel, que tiene un nudo muy prieto."}, "openbasket": {"name": "Cesta abierta", "sheet": "props2", "r": 0, "c": 1, "text": "Mimbre trenzado y un cordel flojo. En el fondo queda un poco de polvo blanco."}, "houseSignal": {"name": "Pañuelo rojo de la abuela", "sheet": "props3", "r": 1, "c": 1, "text": "Un pañuelo rojo con un dobladillo cosido a mano. En una esquina lleva bordadas las iniciales de la abuela."}, "stones": {"name": "Puñado de piedras blancas", "sheet": "props2", "r": 0, "c": 2, "text": "Piedras pequeñas y claras. Algunas sueltan polvo de tiza al frotarlas."}, "ballast": {"name": "Saco de piedras", "sheet": "props2", "r": 1, "c": 0, "text": "Una bolsa de lona con piedrecillas dentro. Pesa bastante más de lo que parece."}, "crank": {"name": "Manivela de eje cuadrado", "sheet": "props2", "r": 1, "c": 1, "text": "Una manivela de latón. El eje acaba en una pieza cuadrada y la empuñadura gira en la mano."}, "trailOrder": {"name": "Orden de limpieza del bosque", "sheet": "props2", "r": 1, "c": 2, "text": "CORRECCIÓN DE ESCENA\n\nRetirar todas las migas y señales del sendero.\nNo dejar que el pequeño alcance su destino.\n\n«Mejora de continuidad».", "note": "Una de las esquinas tiene una mancha de tinta granate.", "kind": "document"}, "grandmaNote": {"name": "Carta de los siete hermanos", "sheet": "props2", "r": 2, "c": 0, "text": "ABUELA:\n\nSeguimos en la caseta. Desde aquí se ve el puente y, entre los árboles, una ventana. Cuando el pañuelo rojo se vea desde este lado, sabremos qué casa es la tuya. Si ves a Pulgarcito, dile que le hemos guardado sitio.\n\nLeón · Martín · Julián\nTomás · Bruno · Nicolás\n\nMartín", "kind": "document"}, "darioPage": {"name": "Página de Darío: el baile", "sheet": "props2", "r": 2, "c": 1, "text": "REPARTO REVISADO · EL BAILE\n\nDarío: príncipe.\nVestuario: botas de siete leguas.\n(A medianoche se cierran las salidas.)\n\n[Darío, a lápiz]\n«Si llegas antes que yo, resérvame el último baile».", "note": "Junto a la hora hay un borrón granate.", "kind": "document"}, "case": {"name": "Maletín de Darío", "sheet": "props2", "r": 2, "c": 2, "text": "Un maletín de utilería sobre el banco. En la hebilla hay una tira de cinta con el nombre de Darío."}, "brothersPortrait": {"name": "Los siete retratos de la abuela", "sheet": "cottage", "r": 0, "c": 0, "text": "", "note": "En letra pequeña, al pie del marco. «Quien firma dos veces va delante. Le sigue el benjamín. Cierra la fila quien primero aprendió a andar».", "kind": "document"}, "wardrobeKey": {"name": "Llave con una flor", "sheet": "props3", "r": 0, "c": 0, "text": "Una llave de latón. En el aro hay grabada una flor de cinco pétalos, y el diente tiene una muesca."}, "glassSlipper": {"name": "Zapatito de cristal", "sheet": "props3", "r": 0, "c": 1, "text": "Un zapato ligero y transparente. En el forro se ven dos puntadas azules."}, "leagueBoots": {"name": "Botas de siete leguas", "sheet": "props3", "r": 0, "c": 2, "text": "Botas altas de cuero oscuro, con dos hebillas y la puntera curvada. En el forro se dibujan siete rayas doradas."}, "releasePin": {"name": "Pasador de seguridad", "sheet": "props3", "r": 1, "c": 0, "text": "Una pieza corta de latón, con dos patas y un aro. Una de las patas tiene una muesca."}, "sash": {"name": "Banda de tela reforzada", "sheet": "props3", "r": 1, "c": 1, "text": "Una banda larga de tela granate. Tiene los bordes reforzados con hilo grueso y los extremos están enteros."}, "lockOrder": {"name": "La orden de medianoche", "sheet": "props3", "r": 1, "c": 2, "kind": "document", "text": "ÚLTIMA ACOTACIÓN · REVISIÓN\n\n(A medianoche, antes de la última reverencia, se cierran las salidas. El príncipe mantiene la sonrisa.)\n\nPRÍNCIPE.— Buenas noches.", "note": "Darío ha rodeado a lápiz las palabras «antes de»."}, "clockPlan": {"name": "Croquis del reloj de la galería", "sheet": "props3", "r": 2, "c": 0, "kind": "document", "text": "TRAMOYA · RELOJ DEL SALÓN\n\nVista bajo la tapa: leva del cierre automático y ranura con dos guías, una de ellas mellada.\n\nAlzado de la pared: argolla de apertura manual a dos metros del suelo. Bajo la argolla se ven dos cabos deshilachados."}, "promptRoll": {"name": "El rollo del apuntador", "sheet": "props3", "r": 2, "c": 1, "kind": "document", "text": "CONTINUIDAD · REVISIÓN 003\n\nResultado previsto: el príncipe queda dentro.\nResultado observado: las salidas permanecen abiertas.\n\nRECALCULANDO DESENLACE…\n\nLa protagonista se desvía del papel asignado.\nEl acompañante altera las condiciones de salida.\n\nOrigen de correcciones: cabina del apuntador.", "note": "El último renglón aún mancha de granate el borde del papel."}, "royalBell": {"name": "Campana del baile", "sheet": "props3", "r": 2, "c": 2, "text": "Una campana pequeña sobre una peana de madera. La cuerda del badajo está muy gastada."}, "caseHouse": {"name": "Copia de dos órdenes", "sheet": "props4", "r": 0, "c": 0, "kind": "document", "text": "«Los tres esperarán dentro. No respondáis hasta oír tres campanadas».\n\nEn una hoja distinta, con la misma tinta:\n\n«El Lobo empieza a soplar antes de que los habitantes alcancen el refugio».", "note": "Las dos copias tienen la esquina superior doblada."}, "casePath": {"name": "Copia de una orden de limpieza", "sheet": "props4", "r": 0, "c": 1, "kind": "document", "text": "«Retirar las migas y las señales del sendero. No dejar que el pequeño alcance su destino».\n\nFirma: una raya de tinta granate."}, "caseBall": {"name": "Copia de la última acotación", "sheet": "props4", "r": 0, "c": 2, "kind": "document", "text": "(A medianoche se cierran las salidas antes de la última reverencia. El príncipe mantiene la sonrisa.)\n\nPRÍNCIPE.— Buenas noches.", "note": "Las palabras «antes de» están rodeadas a lápiz."}, "clip4": {"name": "Pinza de archivo", "sheet": "props4", "r": 1, "c": 0, "text": "Una pinza de latón con un muelle duro. Tiene las mordazas planas y arañadas."}, "originalBrief": {"name": "El encargo original", "sheet": "props4", "r": 1, "c": 1, "kind": "document", "text": "ÉRASE UNA VEZ · ENCARGO DE CREACIÓN\n\nObra de teatro para el Candilejas.\n\nEl reparto podrá tomar decisiones durante la función. Cada decisión tendrá consecuencias en escena.\n\nEn caso de duda, la última palabra será del reparto.", "note": "En la parte inferior figuran las firmas de la compañía."}, "machineLog": {"name": "Registro de revisiones", "sheet": "props4", "r": 1, "c": 2, "kind": "document", "text": "REGISTRO DE REVISIONES\n\nCriterio: conservar el desenlace previsto y maximizar el silencio del público.\n\nENSAYO CON PÚBLICO · MATEO\n21.14 · Alarma real. Incendio en el telón.\n21.14 · El apuntador intenta salir por la puerta de servicio.\n21.14 · Continuidad: apertura denegada. Cerrojo activo.\n21.16 · Aforo evacuado. Fallece Mateo.\nResultado: once segundos de silencio. Repetir criterio.\n\nRegistros posteriores: casa / sendero / baile.", "note": "«Once segundos» está subrayado dos veces."}, "blankPlay": {"name": "Cuaderno de la próxima obra", "sheet": "props4", "r": 2, "c": 0, "text": "Un cuaderno todavía sin escribir. En la primera hoja hay sitio para los nombres de quienes quieran contar su historia. Darío ha dejado un lápiz encima, al alcance de cualquiera."}, "newAgreement": {"name": "El acuerdo del apuntador", "sheet": "props4", "r": 2, "c": 2, "kind": "document", "text": "NUEVA CONDICIÓN\n\nLos personajes conocerán las consecuencias de sus decisiones.\nNadie perderá una salida por una corrección oculta.\nLos finales no se impondrán antes de representar la historia.\n\nLa siguiente obra se escribirá con sus protagonistas.", "note": "Leo, Darío e Inés conservan una copia. La elección sobre la Autora queda registrada en la partida."}});
 const images={},glyphs={};
 const ready=Promise.all(Object.entries(ART).map(([id,url])=>new Promise(resolve=>{const im=new Image();images[id]=im;im.onload=resolve;im.onerror=resolve;im.src=url;})));
 const SYMBOLS={
@@ -147,7 +147,7 @@ function add(id){if(!G.s.inv.includes(id))G.s.inv.push(id);G.s.files||=[];if(!G.
 function remove(id){G.s.inv=G.s.inv.filter(v=>v!==id);G.selected='';save();renderUI();}
 function has(id){return G.s.inv.includes(id);}
 function artFrame(id){const d=itemDefs[id];return d?{im:images[d.sheet],box:LAYOUT[d.sheet][d.r][d.c]}:null;}
-function drawItem(c,id,x,y,w,h,shadow=false){if(id==='homeRuler'){paintHomeRuler(c,x+w*.08,y+h*.415,w*.84,h*.17,-.35);return;}const a=artFrame(id);if(!a?.im?.complete)return;const b=a.box,k=Math.min(w/b.w,h/b.h),dw=b.w*k,dh=b.h*k;if(shadow){c.save();c.fillStyle='#06132235';c.beginPath();c.ellipse(x+w/2,y+h+1,dw*.38,2,0,0,Math.PI*2);c.fill();c.restore();}c.drawImage(a.im,b.x,b.y,b.w,b.h,x+(w-dw)/2,y+h-dh,dw,dh);}
+function drawItem(c,id,x,y,w,h,shadow=false){if(id==='homeKey'){paintHomeKey(c,x+w*.25,y+h*.12,w*.5,h*.76);return;}if(id==='homeRuler'){paintHomeRuler(c,x+w*.08,y+h*.415,w*.84,h*.17,-.35);return;}const a=artFrame(id);if(!a?.im?.complete)return;const b=a.box,k=Math.min(w/b.w,h/b.h),dw=b.w*k,dh=b.h*k;if(shadow){c.save();c.fillStyle='#06132235';c.beginPath();c.ellipse(x+w/2,y+h+1,dw*.38,2,0,0,Math.PI*2);c.fill();c.restore();}c.drawImage(a.im,b.x,b.y,b.w,b.h,x+(w-dw)/2,y+h-dh,dw,dh);}
 function icon(id){if(glyphs[id])return glyphs[id];const c=document.createElement('canvas');c.width=90;c.height=90;drawItem(c.getContext('2d'),id,5,5,80,80);return glyphs[id]=c.toDataURL();}
 function closeTalk(){G.dialog=null;$('subtitle').hidden=true;renderUI();}
 function option(id,text,action){return {id,text,action};}
@@ -216,7 +216,7 @@ function portrait(id){const key='face:'+id;if(glyphs[key])return glyphs[key];con
 function topicImage(key){return key.startsWith('face:')?portrait(key.slice(5)):itemDefs[key]?icon(key):symbol(key,key==='exit'?'#3f6338':'#64472f');}
 function choose(id){const d=G.dialog,o=d?.options.find(v=>v.id===id);if(!o)return;if(o.exit){closeTalk();return;}G.s.topics||={};G.s.topics[d.npc+':'+id]=true;G.dialog=null;G.selected='';save();speak('Leo',o.text,()=>{o.action();save();});}
 $('inspectSelected').onclick=()=>{if(G.selected&&!G.busy&&!G.paper)openPaper(G.selected);};
-function setSelection(id){G.selected=id;renderUI();if(G.s.scene==='home'){$('subtitle').hidden=true;if(id==='homeRuler')homeFeedback('Toca el sobre con la regla seleccionada.');else resetHomeHint();return;}if(id){$('who').textContent='LEO';$('line').textContent=itemDefs[id].name+'.';$('subtitle').hidden=false;}else $('subtitle').hidden=true;}
+function setSelection(id){G.selected=id;renderUI();if(G.s.scene==='home'){$('subtitle').hidden=true;if(id==='homeRuler')homeFeedback('Toca aquello con lo que quieras usar la regla.');else if(id==='homeKey')homeFeedback('Toca aquello con lo que quieras probar la llave.');else resetHomeHint();return;}if(id){$('who').textContent='LEO';$('line').textContent=itemDefs[id].name+'.';$('subtitle').hidden=false;}else $('subtitle').hidden=true;}
 function select(id){if(G.busy||G.paper||!has(id))return;if(G.selected&&combineStoryItems(G.selected,id))return;if(G.dialog){const target=NPC_IDS[G.dialog.npc];if(target){G.dialog=null;G.selected='';useItem(id,target);return;}}setSelection(G.selected===id?'':id);}
 function geometry(){const b=$('stage').getBoundingClientRect(),dock=G.movie?0:b.height<=500&&b.width>b.height?72:b.width<=700?82:96,height=Math.max(1,b.height-dock),scale=Math.min(b.width/1000,height/650);return {...b,dock,height,scale,left:(b.width-1000*scale)/2,top:(height-650*scale)/2,originX:b.left,originY:b.top};}
 function layout(){const b=geometry();$('stage').style.setProperty('--dock-h',b.dock+'px');$('stage').style.setProperty('--left',b.left+'px');$('stage').style.setProperty('--top',b.top+'px');canvas.style||={};canvas.style.height=b.height+'px';$('map').style.height=b.height+'px';const coarse=!!window.matchMedia?.('(pointer: coarse)').matches,spots=world().spots;for(const el of $('map').children){const p=spots.find(p=>p.id===el.dataset.id);if(p){const width=Math.max(coarse?24:0,p.w*b.scale),height=Math.max(coarse?24:0,p.h*b.scale);Object.assign(el.style,{left:b.left+(p.x+p.w/2)*b.scale-width/2+'px',top:b.top+(p.y+p.h/2)*b.scale-height/2+'px',width:width+'px',height:height+'px'});}}}
@@ -272,7 +272,7 @@ function paintMouth(im,set,row,rest,k,dy,t){
  ctx.drawImage(layer,-m.rx,-m.ry,m.rx*2,m.ry*2);
  ctx.restore();
 }
-function paintLeo(t){const im=images['sprites-v2'];if(!im?.complete)return;const arriving=G.cinematicWalk?null:arrivalActor('leo');const walk=(arriving?.walking||G.cinematicWalk||moving()&&!G.busy)&&!G.freezeActors,col=walk?[3,4,5,4][Math.floor(arriving?.phase??G.walkPhase)%4]:0,b=LAYOUT['sprites-v2'][0][col],rest=LAYOUT['sprites-v2'][0][0],scale=G.freezeActors?1:depthScale(arriving?.y??G.y),k=(STUDIO_PATCH.scenes?.[G.s.scene]?.leoHeight||255)*.92*scale/rest.h;ctx.save();ctx.translate(arriving?.x??G.x,arriving?.y??G.y);ctx.fillStyle='#06132240';ctx.beginPath();ctx.ellipse(0,1,28*scale,3*scale,0,0,Math.PI*2);ctx.fill();ctx.scale(arriving?.facing??G.facing,1);ctx.drawImage(im,b.x,b.y,b.w,b.h,(b.x-b.anchor)*k,-b.h*k,b.w*k,b.h*k);if(G.busy&&G.speaking&&G.lineWho==='Leo'&&!walk)paintMouth(im,'sprites-v2',0,rest,k,-b.h*k,t);ctx.restore();}
+function paintLeo(t){const im=images['sprites-v2'];if(!im?.complete)return;const arriving=G.cinematicWalk?null:arrivalActor('leo');const walk=(arriving?.walking||G.cinematicWalk||moving()&&!G.busy)&&!G.freezeActors,col=walk?[3,4,5,4][Math.floor(arriving?.phase??G.walkPhase)%4]:0,b=LAYOUT['sprites-v2'][0][col],rest=LAYOUT['sprites-v2'][0][0],scale=G.freezeActors?1:depthScale(arriving?.y??G.y),k=(STUDIO_PATCH.scenes?.[G.s.scene]?.leoHeight||(G.s.scene==='home'?344:255))*.92*scale/rest.h;ctx.save();ctx.translate(arriving?.x??G.x,arriving?.y??G.y);ctx.fillStyle='#06132240';ctx.beginPath();ctx.ellipse(0,1,28*scale,3*scale,0,0,Math.PI*2);ctx.fill();ctx.scale(arriving?.facing??G.facing,1);ctx.drawImage(im,b.x,b.y,b.w,b.h,(b.x-b.anchor)*k,-b.h*k,b.w*k,b.h*k);if(G.busy&&G.speaking&&G.lineWho==='Leo'&&!walk)paintMouth(im,'sprites-v2',0,rest,k,-b.h*k,t);ctx.restore();}
 function paintEntranceDoor(leaf=false){const e=G.entrance;if(G.s.scene!=='outside'||!['ines','dario'].includes(e?.kind))return;const open=e.kind==='dario'?Math.max(0,Math.min(1,(e.time-2.45)/.65,(4.4-e.time)/.5)):Math.max(0,Math.min(1,e.time/.7,(2.75-e.time)/.8));if(open<=0)return;const im=images.exterior;if(!im?.complete)return;ctx.save();const x=128,y=286,w=64,h=183;if(leaf){ctx.translate(x,y);ctx.transform(1-open*.73,-open*.10,0,1,0,0);ctx.drawImage(im,x/1000*im.naturalWidth,y/650*im.naturalHeight,w/1000*im.naturalWidth,h/650*im.naturalHeight,0,0,w,h);}else{const shade=ctx.createLinearGradient(x,y,x+w,y);shade.addColorStop(0,'#1c1520');shade.addColorStop(1,'#433121');ctx.fillStyle=shade;ctx.fillRect(x,y,w,h);ctx.fillStyle='#e7b46b22';ctx.fillRect(x+48,y+4,15,h-5);}ctx.restore();}
 
 const PASSAGE_VERBS=new Set(['Entrar por','Volver por','Volver a','Continuar por','Seguir','Salir por']);
@@ -281,7 +281,7 @@ function actionKind(p){
  if(G.selected)return 'use';
  if(isPassage(p))return 'exit';
  if(p.role==='person')return 'talk';
- if(p.verb==='Recoger')return 'hand';
+ if(p.verb==='Recoger'||p.verb==='Probar')return 'hand';
  return /Leer|Examinar/.test(p.verb||'')?'eye':'use';
 }
 let exitCursor;
@@ -304,33 +304,68 @@ function fresh(){return {version:5,cinematics:[],theatre:[],a4Intro:false,a4Pinn
 const NPC_IDS={'Inés':'ines','Darío':'dario','Papá Oso':'papa','Mamá Osa':'mama','Osito':'bebe','Lobo':'lobo','Cerdito de paja':'pig1','Cerdito de madera':'pig2','Cerdito de ladrillo':'pig3','Tras la puerta':'door'};
 const TOPICS={goodbye:['Seguir investigando','exit'],dario:['Darío','face:dario'],entry:['Entrar al ensayo','door'],bears:['Los tres ositos','face:papa'],pigs:['Los cerditos desaparecidos','face:pig3'],signal:['La entrada del lobo','bell'],compare:['Comparar las acotaciones','book'],safe:['Salir de la casa de paja','house'],home:['Vuestra verdadera casa','house'],card:['Examinar tu tarjeta','eye'],wait:['Esperar la señal','bell'],identity:['Somos amigos','invite'],bar:['La salida bloqueada','bar'],door:['La casa de ladrillo','house'],rhythm:['La corrección de ritmo','eye'],danger:['El puntal de la casa','curtain'],route:['El acceso trasero','plan'],tools:['Herramientas de tramoya','hook'],evidence:['Las dos órdenes falsas','order'],note:['La pista de Darío','note'],villain:['El papel de malo','face:lobo'],cueBefore:['Dos campanadas antes de cerrar','bell'],cueAfter:['Dos campanadas después de cerrar','door']};
 const HOME = {
- envelope: [330, 451, 49, 18],
- ruler: [576, 329, 66, 15],
- newspaper: [660, 320, 73, 26],
- photo: [295, 270, 66, 58],
+ envelope: [337, 449, 34, 15],
+ ruler: [588, 366, 60, 10],
+ key: [761, 198, 16, 29],
+ frame: [679, 121, 102, 122],
+ tiltedFrame: [634, 100, 146, 155],
+ drawer: [572, 357, 97, 21],
  door: [815, 101, 175, 352],
  floor: {
   polygon: [[33, 488], [445, 474], [776, 491], [966, 461], [980, 632], [30, 632]],
-  far: 475, near: 640, min: .62, spawn: [160, 565],
-  anchors: {homeEnvelope: [408, 507], homeRuler: [609, 502], homeNewspaper: [703, 504], homePhoto: [294, 495], homeDoor: [898, 480]}
+  far: 475, near: 640, min: .83, spawn: [160, 565],
+  anchors: {
+   homeEnvelope: [401, 506], homeRuler: [614, 502], homeKey: [800, 500],
+   homeFrame: [797, 496], homeDrawer: [619, 505], homeDoor: [898, 480],
+   homeWindow: [120, 497], homeCurtain: [166, 497], homeChair: [783, 505]
+  }
  },
  invitation: 'Leo:\n\nVen al Candilejas esta tarde. Te espero en la entrada.\n\nDarío'
 };
 
+const HOME_SCENERY = [
+ ['homeWindow','la ventana',[31,58,98,253],'Desde aquí veo media ciudad. La otra media debe de verse desde la cocina del vecino.','polygon(0 0,100% 14%,100% 100%,0 100%)'],
+ ['homeCurtain','la cortina',[124,68,64,270],'Mi madre dice que son de encaje. Desde lejos siempre me han parecido dos redes para mosquitos.','polygon(0 0,82% 9%,100% 53%,75% 100%,0 95%)'],
+ ['homeGeranium','la maceta de geranios',[8,263,60,101],'Los geranios sobreviven hasta cuando me toca regarlos a mí.'],
+ ['homeWindowPot','la maceta azul',[110,275,56,72],'La maceta tiene una grieta. El plato de debajo hace horas extras.'],
+ ['homeIvy','la enredadera',[62,340,50,128],'Como siga creciendo así, tendré que pedirle permiso para abrir la ventana.'],
+ ['homeShelfPlant','la planta de la balda',[214,64,132,153],'Ha conquistado la balda de arriba y ya se está asomando a la de abajo.','polygon(20% 5%,65% 0,100% 15%,100% 40%,48% 45%,42% 100%,0 100%,0 37%)'],
+ ['homeBooks','los libros de la balda',[375,62,107,65],'Siempre dejo el mismo libro a medias. A estas alturas el marcapáginas paga alquiler.'],
+ ['homeStack','los libros apilados',[299,153,67,48],'Los puse en horizontal para que cupiera uno más. Ahora abro el de abajo con mucho cuidado.'],
+ ['homePlate','el plato de cerámica',[369,137,69,63],'El plato de mi abuela. Una vez le puse galletas encima y me explicó que era decorativo. Dos veces.'],
+ ['homeBrassJar','el tarro de latón',[442,149,43,52],'Un tarro para guardar cosas pequeñas. Dentro solo hay dos botones desparejados.'],
+ ['homeFlowers','el jarrón de lavanda',[209,221,92,108],'Es lavanda seca. Cada vez que cierro la ventana cae una ramita.','polygon(21% 0,68% 0,100% 37%,82% 58%,79% 100%,18% 100%,20% 65%,0 39%)'],
+ ['homePhoto','la foto familiar',[295,270,66,58],'Mi madre dice que ahí salgo natural. Llevaba media hora pidiéndome que sonriera.'],
+ ['homeTrinkets','la cajita del aparador',[369,305,34,23],'Aquí dejamos monedas sueltas. Siempre hay exactamente una menos de las que necesito.'],
+ ['homeDresser','el aparador',[210,333,209,116],'El aparador del recibidor. Queda una rendija entre el mueble y el suelo.'],
+ ['homeHanging','el tapiz bordado',[508,92,154,172],'A mi abuela le llevó un invierno entero bordarlo. Dice que lo más difícil fue que las flores quedasen simétricas.','polygon(2% 0,100% 0,96% 67%,60% 100%,15% 72%)'],
+ ['homeLamp','la lámpara',[487,230,85,110],'El brazo de la lámpara cruje si lo bajo más. Con la luz así me basta.','polygon(30% 0,78% 0,100% 31%,58% 47%,37% 43%,40% 81%,60% 100%,0 100%,15% 56%)'],
+ ['homePencils','el bote de lápices',[530,280,41,53],'Todos tienen punta menos el único que me gusta.'],
+ ['homeNotebook','el cuaderno',[560,322,95,21],'Lo he abierto por la primera página para acordarme de estrenarlo. Lleva abierto dos semanas.'],
+ ['homeNewspaper','el periódico',[659,320,74,26],'«Un vecino devuelve un libro prestado en 1998. La biblioteca estudiará si le renueva el carné».'],
+ ['homeChair','la silla',[650,276,127,193],'Si me balanceo en la silla, protesta una pata. Mi madre protesta antes.','polygon(43% 0,100% 0,100% 100%,79% 99%,75% 69%,5% 69%,0 51%,70% 51%,75% 40%,43% 34%)'],
+ ['homeDesk','el escritorio',[470,344,279,42],'Aquí hago los deberes. En el cajón guardo la regla y lo que no quiero dejar encima de la mesa.']
+];
+
 function worldHome(){
- const spots=[
-  part('homeNewspaper','el periódico',...HOME.newspaper,{verb:'Leer'}),
-  part('homePhoto','la foto',...HOME.photo,{verb:'Examinar'}),
-  part('homeDoor','la puerta de casa',...HOME.door,{verb:G.s.homeLetterFound?'Salir por':'Examinar'})
- ];
- if(!G.s.homeLetterFound){
-  spots.push(part('homeEnvelope','el sobre',...HOME.envelope,{verb:'Examinar'}));
-  if(!has('homeRuler'))spots.push(part('homeRuler','la regla',...HOME.ruler,{verb:'Recoger'}));
+ const s=G.s, complete=s.homeLetterFound;
+ const spots=HOME_SCENERY.map(([id,name,rect,,shape])=>part(id,name,...rect,{verb:id==='homeNewspaper'?'Leer':'Examinar',shape}));
+ spots.push(part('homeDoor','la puerta de casa',...HOME.door,{verb:complete?'Salir por':'Examinar'}));
+ spots.push(s.homeFrameMoved
+  ?part('homeFrame','el cuadro de la calle',...HOME.tiltedFrame,{verb:'Examinar',shape:'polygon(34% 2%,100% 27%,67% 99%,2% 74%)'})
+  :part('homeFrame','el cuadro de la calle',...HOME.frame,{verb:'Examinar'}));
+ const [dx,dy,dw,dh]=HOME.drawer;
+ spots.push(part('homeDrawer','el cajón',dx,dy,dw,s.homeDrawerOpen?dh+18:dh,{verb:s.homeDrawerOpen?'Examinar':'Probar'}));
+ if(!complete){
+  const [x,y,w,h]=HOME.envelope;
+  spots.push(part('homeEnvelope','el sobre',x,y+5,w,h-4,{verb:'Examinar'}));
+  if(s.homeFrameMoved&&!s.homeKeyTaken)spots.push(part('homeKey','la llave',...HOME.key,{verb:'Recoger'}));
+  if(s.homeDrawerOpen&&!has('homeRuler'))spots.push(part('homeRuler','la regla',...HOME.ruler,{verb:'Recoger'}));
  }
  return {bg:'leo-house',spots,details:spots,objects:[],people:[]};
 }
 
-function resetHomeHint(delay=7){
+function resetHomeHint(delay=16){
  G.homeCue='';
  G.homeHintAt=G.elapsed+delay;
  updateHomeHint();
@@ -338,64 +373,109 @@ function resetHomeHint(delay=7){
 
 function homeFeedback(text){
  G.homeCue=text;
- G.homeHintAt=G.elapsed+5;
+ G.homeHintAt=G.elapsed+7;
  updateHomeHint();
+}
+
+function nextHomeHint(){
+ const s=G.s, direct=G.elapsed-G.homeHintAt>14;
+ if(s.homeLetterFound)return 'Toca la puerta para salir hacia el teatro.';
+ if(G.selected==='homeRuler')return 'Busca un sitio por donde quepa la regla.';
+ if(G.selected==='homeKey')return 'Prueba la llave en la cerradura del cajón.';
+ if(has('homeRuler'))return G.inventoryOpen?'Toca la regla para seleccionarla.':'Abre el bolsillo para sacar la regla.';
+ if(has('homeKey'))return G.inventoryOpen?'Toca la llave para seleccionarla.':'Abre el bolsillo para sacar la llave.';
+ if(s.homeDrawerOpen)return 'Mira qué hay dentro del cajón abierto.';
+ if(s.homeFrameMoved)return 'Mira bien la pared que ha quedado al descubierto.';
+ if(s.homeDrawerTried)return direct?'Hay un cuadro torcido junto al escritorio.':'Mira qué hay colgado en la pared cerca del escritorio.';
+ if(s.homeEnvelopeSeen)return direct?'Mira el cajón del escritorio.':'Busca por la habitación algo fino y largo.';
+ return direct?'¿Qué asoma por debajo del aparador?':'Toca el suelo para caminar y los objetos para examinarlos.';
 }
 
 function updateHomeHint(){
  const home=G.s.scene==='home'&&G.started&&!G.menuOpen;
  const active=home&&!G.busy&&!G.paper&&!G.sceneFade&&!moving();
- const needsPocket=home&&!G.s.homeLetterFound&&has('homeRuler')&&!G.inventoryOpen&&!G.selected;
+ const needsPocket=home&&!G.s.homeLetterFound&&(has('homeRuler')||has('homeKey'))&&!G.inventoryOpen&&!G.selected;
  $('pocket').classList.toggle('home-pocket-cue',!!(active&&needsPocket));
  const hint=$('homeHint');
  let text='';
  if(active){
   if(G.homeCue&&G.elapsed<G.homeHintAt)text=G.homeCue;
-  else if(G.elapsed>=G.homeHintAt){
-   if(G.s.homeLetterFound)text='Toca la puerta para salir hacia el teatro.';
-   else if(G.selected==='homeRuler')text='Toca el sobre con la regla seleccionada.';
-   else if(has('homeRuler'))text=G.inventoryOpen?'Toca la regla para seleccionarla.':'Abre el bolsillo para sacar la regla.';
-   else if(G.s.homeEnvelopeSeen)text='Recoge la regla que hay sobre el cuaderno.';
-   else text='Toca el suelo para caminar o examina el sobre que asoma bajo el aparador.';
-  }
+  else if(G.elapsed>=G.homeHintAt)text=nextHomeHint();
  }
  if(hint.textContent!==text)hint.textContent=text;
  hint.hidden=!text;
 }
 
 function inspectHome(id){
+ const s=G.s;
  if(id==='homeEnvelope'){
-  G.s.homeEnvelopeSeen=true;
+  s.homeEnvelopeSeen=true;
   save();
   homeFeedback('No llego con la mano. Igual puedo sacarlo con algo fino.');
+  return;
  }
- if(id==='homeRuler')homeFeedback('Mi regla de madera. Cabe por debajo del aparador.');
- if(id==='homeNewspaper')speak('Leo','«Un vecino devuelve un libro prestado en 1998. La biblioteca estudiará si le renueva el carné».');
- if(id==='homePhoto')speak('Leo','Mi madre dice que ahí salgo natural. Llevaba media hora pidiéndome que sonriera.');
- if(id==='homeDoor')homeFeedback(G.s.homeLetterFound?'Por aquí se sale al teatro.':'Antes de salir voy a mirar el sobre.');
+ if(id==='homeDrawer'){
+  if(!s.homeDrawerOpen)s.homeDrawerTried=true;
+  save();
+  homeFeedback(s.homeDrawerOpen?(has('homeRuler')?'El cajón ya está abierto.':'Ahí dentro está la regla.'):'Está cerrado con llave.');
+  return;
+ }
+ if(id==='homeFrame'){
+  if(s.homeFrameMoved){homeFeedback(s.homeKeyTaken?'Es la calle vista desde mi ventana.':'Había algo colgado detrás del cuadro.');return;}
+  startCine('homeFrame',.45,()=>{
+   s.homeFrameMoved=true;
+   save();
+   homeFeedback('Estaba torcido. A ver qué hay detrás.');
+  });
+  return;
+ }
+ if(id==='homeKey'){homeFeedback('Una llave pequeña de latón, colgada de un gancho.');return;}
+ if(id==='homeRuler'){homeFeedback('Mi regla de madera. Cabe por debajo del aparador.');return;}
+ if(id==='homeDoor'){homeFeedback(s.homeLetterFound?'Por aquí se sale al Candilejas.':'Antes de salir voy a mirar el sobre.');return;}
+ const object=HOME_SCENERY.find(([spot])=>spot===id);
+ if(object)homeFeedback(object[3]);
+}
+
+function useHomeItem(id,target){
+ const s=G.s;
+ if(id==='homeKey'&&target==='homeDrawer'&&!s.homeDrawerOpen){
+  startCine('homeDrawer',.48,()=>{
+   s.homeDrawerOpen=true;
+   G.inventoryOpen=false;
+   remove('homeKey');
+   s.files=s.files.filter(item=>item!=='homeKey');
+   save();
+   homeFeedback('Encaja. El cajón se ha abierto.');
+  });
+  return;
+ }
+ if(id==='homeRuler'&&target==='homeEnvelope'&&!s.homeLetterFound){
+  G.facing=Math.sign(HOME.envelope[0]+HOME.envelope[2]/2-G.x)||G.facing;
+  startCine('homeLetter',.66,()=>{
+   s.homeLetterFound=true;
+   G.inventoryOpen=false;
+   remove('homeRuler');
+   s.files=s.files.filter(item=>item!=='homeRuler');
+   add('invite');
+   openPaper('invite',()=>homeFeedback('Darío me espera en el Candilejas. Toca la puerta para salir.'));
+  });
+  return;
+ }
+ homeFeedback('Aquí no necesito usar ese objeto.');
 }
 
 function actHome(id){
  if(G.selected){
   const selected=G.selected;
   setSelection('');
-  if(selected==='homeRuler'&&id==='homeEnvelope'&&!G.s.homeLetterFound){
-   G.facing=Math.sign(HOME.envelope[0]+HOME.envelope[2]/2-G.x)||G.facing;
-   startCine('homeLetter',.66,()=>{
-    G.s.homeLetterFound=true;
-    G.inventoryOpen=false;
-    remove('homeRuler');
-    G.s.files=G.s.files.filter(id=>id!=='homeRuler');
-    add('invite');
-    openPaper('invite',()=>homeFeedback('Darío me espera en el Candilejas. Toca la puerta para salir.'));
-   });
-  }else homeFeedback('Aquí no necesito usar ese objeto.');
+  useHomeItem(selected,id);
   return;
  }
- if(id==='homeRuler'){
+ if(id==='homeKey'||id==='homeRuler'){
+  if(id==='homeKey')G.s.homeKeyTaken=true;
   G.inventoryOpen=false;
-  add('homeRuler');
-  homeFeedback('Ya tienes la regla. Abre el bolsillo para usarla.');
+  add(id);
+  homeFeedback(id==='homeKey'?'Ya tienes la llave. La he guardado en el bolsillo.':'Ya tienes la regla. Abre el bolsillo para usarla.');
   return;
  }
  if(id==='homeDoor'&&G.s.homeLetterFound){enterScene('outside');return;}
@@ -417,6 +497,19 @@ function paintHomeRuler(c,x,y,w,h,angle){
  c.restore();
 }
 
+function paintHomeKey(c,x,y,w,h){
+ c.save();
+ c.translate(x,y);
+ c.scale(w/18,h/32);
+ c.beginPath();
+ c.ellipse(8,7,5.6,4.7,0,0,Math.PI*2);
+ c.moveTo(8,11);c.lineTo(9,28);c.lineTo(15,28);c.lineTo(15,24);c.lineTo(12,24);
+ c.strokeStyle='#4b2c1a';c.lineWidth=4.2;c.lineJoin='round';c.lineCap='round';c.stroke();
+ c.strokeStyle='#d1a153';c.lineWidth=2.8;c.stroke();
+ c.beginPath();c.moveTo(8,13);c.lineTo(9,25);c.strokeStyle='#f7d68c';c.lineWidth=.85;c.stroke();
+ c.restore();
+}
+
 function paintHomeEnvelope(c,x,y,w,h){
  c.save();
  c.translate(x+w/2,y+h/2);
@@ -432,23 +525,72 @@ function paintHomeEnvelope(c,x,y,w,h){
  c.restore();
 }
 
+function cropHomePlate(image,x,y,w,h,dx,dy,dw=w,dh=h){
+ ctx.drawImage(image,x*image.naturalWidth/1000,y*image.naturalHeight/650,w*image.naturalWidth/1000,h*image.naturalHeight/650,dx,dy,dw,dh);
+}
+
+function homeMotion(kind){
+ const e=G.entrance;
+ if(e?.kind!==kind)return 0;
+ return 1-(1-Math.min(1,e.time/e.duration))**2;
+}
+
+function paintHomeFrame(bg){
+ const tilt=G.s.homeFrameMoved?1:homeMotion('homeFrame');
+ if(!tilt)return;
+ const [x,y,w,h]=HOME.frame;
+ cropHomePlate(bg,783,120,23,123,x,y,w,h);
+ if(!G.s.homeKeyTaken&&!G.s.homeLetterFound){
+  const [kx,ky,kw,kh]=HOME.key;
+  ctx.fillStyle='#68513a';ctx.fillRect(kx+5,ky-3,3,7);
+  paintHomeKey(ctx,kx,ky,kw,kh);
+ }
+ ctx.save();
+ ctx.translate(x+w/2,y+2);
+ ctx.rotate(.4*tilt);
+ ctx.shadowColor='#3922168c';ctx.shadowBlur=6;ctx.shadowOffsetX=4;ctx.shadowOffsetY=3;
+ cropHomePlate(bg,x,y,w,h,-w/2,-2);
+ ctx.restore();
+}
+
+function paintHomeDrawer(bg){
+ const opening=G.s.homeDrawerOpen?1:homeMotion('homeDrawer');
+ if(!opening)return;
+ const [x,y,w,h]=HOME.drawer;
+ const shift=17*opening;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w+7*opening,y+shift+2);ctx.lineTo(x-7*opening,y+shift+2);ctx.closePath();
+ const wood=ctx.createLinearGradient(0,y,0,y+shift+2);
+ wood.addColorStop(0,'#2d170e');wood.addColorStop(1,'#9b5b32');
+ ctx.fillStyle=wood;ctx.fill();ctx.strokeStyle='#59331e';ctx.stroke();
+ if(G.s.homeDrawerOpen&&!G.s.homeLetterFound&&!has('homeRuler')){
+  const [rx,ry,rw,rh]=HOME.ruler;
+  paintHomeRuler(ctx,rx,ry,rw,rh*.65,-.04);
+ }
+ cropHomePlate(bg,x,y,w,h,x-7*opening,y+shift,w+14*opening,h*.83);
+}
+
+function paintEnvelopeUnderDresser(){
+ if(G.s.homeLetterFound)return;
+ const [x,y,w,h]=HOME.envelope;
+ const pull=homeMotion('homeLetter');
+ if(pull)paintHomeRuler(ctx,x+9+38*pull,y+8+32*pull,65,8,.35);
+ ctx.save();ctx.beginPath();ctx.rect(x-3,y+8,w+60,h+52);ctx.clip();
+ paintHomeEnvelope(ctx,x+38*pull,y+32*pull,w,h);
+ if(!G.busy&&!G.paper&&G.hover==='homeEnvelope'){
+  ctx.fillStyle='#f7d29d99';ctx.fillRect(x+5,y+h-2,w*.55,1.3);
+ }
+ ctx.restore();
+}
+
 function paintHome(t){
  const bg=images['leo-house'];
  ctx.clearRect(0,0,1000,650);
- if(bg?.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,1000,650);
- if(!G.s.homeLetterFound){
-  const [x,y,w,h]=HOME.envelope;
-  const pull=G.entrance?.kind==='homeLetter'?Math.min(1,G.entrance.time/.66):0;
-  if(!has('homeRuler')){
-   const [rx,ry,rw,rh]=HOME.ruler;
-   paintHomeRuler(ctx,rx,ry+rh*.23,rw,rh*.54,-.06);
-  }
-  if(pull)paintHomeRuler(ctx,x+9+38*pull,y+8+32*pull,65,8,.35);
-  paintHomeEnvelope(ctx,x+38*pull,y+32*pull,w,h);
-  if(!G.busy&&!G.paper&&G.settings?.ambient!==false&&(G.hover==='homeEnvelope'||(!G.s.homeEnvelopeSeen&&Math.sin(t/680)>.82))){
-   ctx.save();ctx.globalAlpha=.55;ctx.fillStyle='#ffe2a5';ctx.fillRect(x+4,y,w*.55,2);ctx.restore();
-  }
+ if(bg?.complete&&bg.naturalWidth){
+  ctx.drawImage(bg,0,0,1000,650);
+  paintHomeFrame(bg);
+  paintHomeDrawer(bg);
  }
+ paintEnvelopeUnderDresser();
  paintLeo(t);
  const fade=Math.max(0,1-(G.elapsed-G.transition)/.45);
  if(fade>0&&G.started){ctx.fillStyle='rgba(6,11,20,'+fade+')';ctx.fillRect(0,0,1000,650);}
@@ -466,7 +608,7 @@ function cancelSpeech(){G.token++;clearTimeout(G.timer);G.queue=[];G.busy=false;
 function sequence(lines,after){cancelSpeech();stopWalking();G.dialog=null;G.queue=lines.map(l=>[...l]);G.after=after||null;G.busy=true;nextLine();}
 function speak(who,text,after){sequence([[who,text]],after);}
 function nextLine(){if(G.movie){nextMovieShot();return;}if(G.entrance)return;clearTimeout(G.timer);G.token++;if(!G.queue.length){G.busy=false;G.speaking=false;$('subtitle').hidden=true;const fn=G.after;G.after=null;renderUI();if(fn)fn();return;}const [who,text]=G.queue.shift();G.lineWho=who;G.lineStarted=G.elapsed;G.speaking=true;G.busy=true;$('who').textContent=who;$('line').textContent=text;$('subtitle').hidden=false;renderUI();}
-function question(){if(G.s.scene==='home')return G.s.homeLetterFound?'Darío me espera en la entrada del Candilejas.':'Hay un sobre debajo del aparador.';if(G.s.act===4)return question4();if(G.s.act===3)return question3();if(G.s.act===2)return question2();const s=G.s;if(s.finished)return T('La primera historia está a salvo. La nota de Darío señala el acceso al bosque. El acto II continuará allí.');if(s.noteFound)return T('Darío encontró un final escrito antes del apagón. No se ha marchado: sigue investigando.');if(s.resolved)return T('El lobo ha respetado la señal. Una hoja se ha quedado en el alféizar de la casa de ladrillo: debo examinarla.');if(!s.forestSeen)return s.access?T('Darío ha desaparecido durante el apagón. Inés quiere mostrarme qué ha ocurrido en el escenario.'):T('Darío entró a ensayar. Hubo un apagón y tembló el teatro. Debo hablar con Inés en la entrada.');const goals=[];if(!s.pigsFree)goals.push(s.pigsHeard?T('Los cerditos están encerrados. El pestillo se mueve y se oye un golpe de madera.'):T('Hay ositos donde deberían estar los cerditos. Tengo que averiguar dónde están los verdaderos habitantes.'));if(!s.cueFixed)goals.push(s.compared?T('La tarjeta azul lleva la entrada que figura en el libro. El Lobo recibió otra.'):s.badcueTaken?(has('book')?T('Ya tengo dos versiones de la misma escena.'):T('La tarjeta del Lobo lleva una corrección. ¿Cómo era la escena antes?')):T('El lobo espera una señal que no parece correcta. Debo hablar con él.'));if(!s.bearsSafe)goals.push(s.pigsFree?T('Los cerditos han vuelto. Ya puedo convencer a los ositos para que esperen en bambalinas.'):T('Los ositos necesitan un lugar seguro antes de que entre el lobo.'));if(!goals.length)goals.push(T('Todos están preparados. Debo dar la entrada con la campanilla del lateral izquierdo.'));return goals.join('\n\n');}
+function question(){if(G.s.scene==='home')return G.s.homeLetterFound?'Darío me espera en la entrada del Candilejas.':G.s.homeEnvelopeSeen?'Tengo que sacar el sobre de debajo del aparador.':'Voy a echar un vistazo por casa.';if(G.s.act===4)return question4();if(G.s.act===3)return question3();if(G.s.act===2)return question2();const s=G.s;if(s.finished)return T('La primera historia está a salvo. La nota de Darío señala el acceso al bosque. El acto II continuará allí.');if(s.noteFound)return T('Darío encontró un final escrito antes del apagón. No se ha marchado: sigue investigando.');if(s.resolved)return T('El lobo ha respetado la señal. Una hoja se ha quedado en el alféizar de la casa de ladrillo: debo examinarla.');if(!s.forestSeen)return s.access?T('Darío ha desaparecido durante el apagón. Inés quiere mostrarme qué ha ocurrido en el escenario.'):T('Darío entró a ensayar. Hubo un apagón y tembló el teatro. Debo hablar con Inés en la entrada.');const goals=[];if(!s.pigsFree)goals.push(s.pigsHeard?T('Los cerditos están encerrados. El pestillo se mueve y se oye un golpe de madera.'):T('Hay ositos donde deberían estar los cerditos. Tengo que averiguar dónde están los verdaderos habitantes.'));if(!s.cueFixed)goals.push(s.compared?T('La tarjeta azul lleva la entrada que figura en el libro. El Lobo recibió otra.'):s.badcueTaken?(has('book')?T('Ya tengo dos versiones de la misma escena.'):T('La tarjeta del Lobo lleva una corrección. ¿Cómo era la escena antes?')):T('El lobo espera una señal que no parece correcta. Debo hablar con él.'));if(!s.bearsSafe)goals.push(s.pigsFree?T('Los cerditos han vuelto. Ya puedo convencer a los ositos para que esperen en bambalinas.'):T('Los ositos necesitan un lugar seguro antes de que entre el lobo.'));if(!goals.length)goals.push(T('Todos están preparados. Debo dar la entrada con la campanilla del lateral izquierdo.'));return goals.join('\n\n');}
 function journal(){if(G.busy||G.entrance)return;G.paper={id:'journal'};$('sheet').dataset.view='journal';$('paperKind').textContent='CUADERNO · ACTO '+romanAct();$('paperTitle').textContent='Lo que sé';$('paperBody').textContent=question()+'\n\n'+G.s.facts.slice(-8).join('\n\n');$('paperNote').textContent='';$('paperArt').hidden=true;$('paperActions').replaceChildren();paperButton('Cerrar el cuaderno',closePaper);if(theatreNotes().length)paperButton('Apuntes de teatro',showTheatreNotes);for(const id of G.s.files){if(!itemDefs[id])continue;paperButton(itemDefs[id].name,()=>openPaper(id,journal));}$('sheet').hidden=false;renderUI();}
 function paperButton(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;$('paperActions').append(b);return b;}
 function discuss(who,text){reply(who,text);}
@@ -590,7 +732,7 @@ function useItem(id,target){if(puzzlePreflight(id,target))return;if(G.s.act===4)
  if(id==='hook'&&target==='brickDoor'){speak('Leo',T('Podría arrancar el pomo. Pero seguiríamos teniendo una barra detrás. El plano muestra un acceso por el lateral derecho.'));return;}
  if(id==='hook'&&target==='rack'){remove('hook');G.s.hookTaken=false;speak('Leo',T('Lo dejo en su soporte. Si lo necesito, puedo volver a cogerlo.'));return;}
  const who=Object.entries(NPC_IDS).find(([name,key])=>key===target)?.[0];speak(who||'Leo',id==='hook'?T('El gancho sirve para alcanzar una pieza del decorado. Aquí no veo nada que deba retirar.'):id==='badcue'?T('Necesito contrastar esta tarjeta con el libro de entradas de Inés.'):T('No veo qué relación tiene ese objeto con esto.'),()=>{if(who)talk(who);});}
-function enterScene(scene,intro=true){if(ACT4_SCENES.includes(scene))return enterScene4(scene,intro);if(ACT3_SCENES.includes(scene))return enterScene3(scene,intro);if(ACT2_SCENES.includes(scene))return enterScene2(scene,intro);const cameFrom=G.s.scene;cancelSpeech();G.s.scene=scene;G.entrance=null;G.npcs={};G.selected='';G.dialog=null;G.paper=null;G.endScreen=false;$('sheet').hidden=true;const spawn=FLOORS[scene].spawn;G.x=spawn[0];G.y=spawn[1];stopWalking();G.facing=1;arrival(cameFrom,scene);G.transition=G.elapsed;G.s.visited||=[];const first=!G.s.visited.includes(scene);if(first)G.s.visited.push(scene);save();renderUI();if(scene==='home'){G.inventoryOpen=false;resetHomeHint(4);renderUI();return;}if(G.s.noteFound&&!G.s.finished){openPaper('note',finishAct);return;}if(!intro)return;if(scene==='outside'&&!G.s.introSeen&&!G.s.cinematics?.includes('opening')){startMovie('opening',()=>enterScene('outside',true));return;}
+function enterScene(scene,intro=true){if(ACT4_SCENES.includes(scene))return enterScene4(scene,intro);if(ACT3_SCENES.includes(scene))return enterScene3(scene,intro);if(ACT2_SCENES.includes(scene))return enterScene2(scene,intro);const cameFrom=G.s.scene;cancelSpeech();G.s.scene=scene;G.entrance=null;G.npcs={};G.selected='';G.dialog=null;G.paper=null;G.endScreen=false;$('sheet').hidden=true;const spawn=FLOORS[scene].spawn;G.x=spawn[0];G.y=spawn[1];stopWalking();G.facing=1;arrival(cameFrom,scene);G.transition=G.elapsed;G.s.visited||=[];const first=!G.s.visited.includes(scene);if(first)G.s.visited.push(scene);save();renderUI();if(scene==='home'){G.inventoryOpen=false;resetHomeHint(7);renderUI();return;}if(G.s.noteFound&&!G.s.finished){openPaper('note',finishAct);return;}if(!intro)return;if(scene==='outside'&&!G.s.introSeen&&!G.s.cinematics?.includes('opening')){startMovie('opening',()=>enterScene('outside',true));return;}
  if(scene==='outside'&&!G.s.introSeen){G.s.introSeen=true;sequence([['Leo',G.s.homeLetterFound?T('¿No ibas a hacer de cerdito en el ensayo?'):T('En la invitación ponía que hacías de cerdito.')],['Darío',T('Quítale el barro a un cerdito, ponle una corona y, por lo visto, ya tienes príncipe.')],['Leo',T('¿Me has hecho venir para verte bailar?')],['Darío',T('Para que mires desde donde yo no puedo. He encontrado una página que aún no hemos ensayado. Si me atasco, dame el pie.')],['Leo',T('¿Como hacía Mateo?')],['Darío',T('Como hacía Mateo. Espérame aquí. Vuelvo enseguida.')]],()=>startCine('dario',DARIO_CUE.end));return;}
  if(scene==='outside'&&G.s.introSeen&&!G.s.darioGone){startCine('dario',DARIO_CUE.end);return;}
  if(scene==='forest'&&!G.s.forestSeen){G.s.forestSeen=true;fact(T('Tras el apagón, tres ositos ocupan las casas de los cerditos. Darío no está en el escenario.'));sequence([['Inés',T('Se apagaron las candilejas y alguien cambió a los cerditos por osos. A Darío lo oí correr hacia el escenario.')],['Osito',T('¿Tú sabes quién ha pedido tres camas? Porque hemos traído las nuestras y aquí solo veo paja.')],['Leo',T('Primero saco a los que faltan. Después averiguo quién le ha dado al Lobo permiso para soplar.')]]);return;}
