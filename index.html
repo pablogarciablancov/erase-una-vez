@@ -6,7 +6,7 @@
 #held{position:fixed;z-index:15;pointer-events:none;width:44px;height:44px;filter:drop-shadow(1px 3px 2px #000c)}#heldImage{width:100%;height:100%;object-fit:contain}
 #dock{position:absolute;bottom:0;left:0;right:0;height:var(--dock-h);z-index:4;background:radial-gradient(ellipse at 12% 90%,#8c55222a,transparent 30%),radial-gradient(ellipse at 85% 15%,#fff5ce80,transparent 45%),linear-gradient(180deg,#b8945f,#e2c99a 9%,#ecd9ad 48%,#ddc18d 91%,#b99058);border-top:2px solid #80613d;box-shadow:0 -4px 18px #0008,inset 0 2px 3px #fff3ca80}#dock:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.24;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='96'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.6' filter='url(%23grain)'/%3E%3C/svg%3E")}#dock:after{content:'';position:absolute;inset:4px 7px;border:1px solid #8b653536;box-shadow:inset 0 0 20px #99663317;pointer-events:none}#leoBadge{position:absolute;bottom:19px;left:20px;width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 3px 2px #000)}#interlocutor{position:absolute;left:90px;top:27px;font:italic 16px Georgia;color:#70533a;max-width:130px}#dockLabel{position:absolute;left:14px;right:14px;bottom:5px;height:20px;text-align:center;font:15px/20px Georgia;color:#513622;text-shadow:0 1px 0 #fff0c980;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #conversation{position:absolute;left:225px;right:18px;top:4px;bottom:27px}#replies{display:flex;align-items:center;justify-content:center;gap:14px;height:100%;overflow-x:auto;padding:2px 8px}.topic{position:relative;flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;background:radial-gradient(ellipse,#8a5d3020,transparent);border:1px solid transparent;border-radius:3px;padding:3px;transition:filter .15s,background .15s,transform .15s}.topic img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 1px #70431c44)}.topic:hover,.topic:focus-visible{background:#fff1c64d;border-color:#8a603e88;transform:translateY(-2px);outline:none}.topic[data-asked=true]{opacity:.64}.topic[data-asked=true]:after{content:'';position:absolute;bottom:1px;left:26px;width:5px;height:3px;border-radius:50%;background:#765432}.topic.goodbye{margin-left:auto;border-left:1px solid #8b653544;border-radius:0}.topic.goodbye img{filter:drop-shadow(0 1px 1px #70543844)}
-#subtitle{position:absolute;left:calc(var(--left,0px) + 8%);right:calc(var(--left,0px) + 8%);bottom:calc(var(--dock-h) + 15px);z-index:6;padding:10px 24px;text-align:center;cursor:pointer;text-shadow:0 2px 2px #000,1px 1px 5px #000,-1px -1px 5px #000;background:radial-gradient(ellipse,#07101cc9,transparent 72%)}#who{font:11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#d6bc8c}#line{font-size:clamp(17px,1.65vw,23px);line-height:1.35;margin:5px 0 0;color:#ffefcf}#hover{display:none}
+#subtitle{position:absolute;left:calc(var(--left,0px) + 8%);right:calc(var(--left,0px) + 8%);bottom:calc(var(--dock-h) + 15px);z-index:6;padding:10px 24px;text-align:center;cursor:pointer;text-shadow:0 2px 2px #000,1px 1px 5px #000,-1px -1px 5px #000;background:radial-gradient(ellipse,#07101cc9,transparent 72%)}#who{font:11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#d6bc8c}#line{font-size:clamp(17px,1.65vw,23px);line-height:1.35;margin:5px 0 0;color:#ffefcf}#hover{position:fixed;z-index:16;pointer-events:none;max-width:170px;padding:3px 7px;border-radius:4px;border:1px solid #d5ab7759;background:#17141aee;color:#fae4bd;font:13px/1.3 Georgia,serif;box-shadow:0 2px 6px #0007}
 #cover{position:absolute;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 35%,#0a142633,#050c18dd);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}#cover .kicker{font:11px system-ui;letter-spacing:.32em;color:#e6c68e}h1{font:clamp(36px,6vw,80px)/1.05 Georgia;font-weight:normal;margin:20px 0;color:#ffefcf;text-shadow:0 5px 25px #000}h1 em{color:#e1b979;font-weight:normal}#cover p{font-size:18px;color:#d5c7b1}#start{margin-top:20px;background:#1a2934c9;border:1px solid #c9a56d;padding:13px 35px;border-radius:2px;box-shadow:0 8px 25px #0005}#start:hover{background:#715238}#sheet{position:absolute;inset:0;background:#050b16c9;z-index:12;display:grid;place-items:center;padding:22px;overflow:auto}#paper{position:relative;width:min(670px,95vw);max-height:88dvh;overflow:auto;padding:30px 38px;background:#e8ddc0;color:#392f2a;box-shadow:0 15px 70px #000b;border:1px solid #a68e63;transform:rotate(-.4deg)}#paper h2{font:30px/1.15 Georgia;margin:5px 0 18px;color:#703e3b}#paper .eyebrow{font:10px system-ui;letter-spacing:.2em;color:#87664a}#paper p{font-size:18px;white-space:pre-line}#paper small{display:block;color:#715d48;font:13px system-ui}#paperActions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}#paperActions button{background:#5b3e31;color:#f5e8ca;border:0;padding:10px 18px;border-radius:2px}#paperActions button:hover{background:#8c553a}#paperArt{float:right;width:95px;height:105px;margin:0 0 12px 18px}
 @media(max-width:700px){#stage{--dock-h:82px}#tools{padding:7px;gap:4px}#tools button{width:30px;height:30px;font-size:18px}#pocket{top:calc(var(--top,0px) + 7px);right:calc(var(--left,0px) + 7px);height:30px;width:48px;font-size:19px}#inventory{left:calc(var(--left,0px) + 112px);right:calc(var(--left,0px) + 63px);top:calc(var(--top,0px) + 6px)}#bag{padding:3px;gap:2px}#bag button{flex-basis:40px;width:40px;height:40px}#leoBadge{width:43px;height:43px;left:10px;bottom:22px}#interlocutor{display:none}#conversation{left:64px;right:5px;bottom:26px;top:0}#replies{gap:7px;padding:2px}.topic{width:46px;height:46px;flex-basis:46px}.topic[data-asked=true]:after{left:19px}#dockLabel{font-size:13px}#subtitle{left:3%;right:3%;bottom:calc(var(--dock-h) + 6px);padding:7px 12px}#paper{padding:22px}#paper p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.topic{transition:none}}
@@ -93,10 +93,6 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit
 }
 
 .topic.topic-text{flex:0 0 auto;width:auto;min-width:84px;min-height:44px;padding:4px 10px;color:#422813;border-color:#956a47;background:#fff0c348;font:700 15px/1.1 Georgia}
-.topic.topic-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding-inline:8px;white-space:nowrap}
-.topic.topic-action img{width:24px;height:24px;flex:none}
-#replies:has(.topic-action){justify-content:safe center}
-@media(max-width:700px){.topic.topic-action{font-size:13px}.topic.topic-action img{width:20px;height:20px}}
 .topic.topic-text:hover,.topic.topic-text:focus-visible{background:#ffefb6}
 #homeHint{position:absolute;z-index:5;pointer-events:none;left:50%;transform:translateX(-50%);bottom:calc(var(--dock-h) + 10px);margin:0;width:max-content;max-width:min(86%,550px);border:1px solid #d5ab7759;background:#17141aee;color:#fae4bd;border-radius:4px;padding:7px 12px;text-align:center;font:clamp(13px,1.8vw,16px)/1.35 Georgia,serif;box-shadow:0 3px 14px #0006}
 #pocket.home-pocket-cue{border-color:#e4bd73;box-shadow:0 0 0 2px #e4bd735e,0 0 16px #f4ce8394}
@@ -107,7 +103,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit
 const AUTHORING_ENABLED=false;
 let STUDIO_PATCH={};if(AUTHORING_ENABLED)try{const p=JSON.parse(localStorage.getItem('erase-studio-overrides-v1'));if(p&&p.version===1)STUDIO_PATCH=p;}catch{}function T(t){return typeof STUDIO_PATCH.texts?.[t]==='string'?STUDIO_PATCH.texts[t]:t;}function studioItemEdits(defs){for(const [id,edit] of Object.entries(STUDIO_PATCH.items||{}))if(Object.prototype.hasOwnProperty.call(defs,id))for(const field of ['name','text','note'])if(typeof edit[field]==='string')defs[id][field]=edit[field];return defs;}
 'use strict';
-const ART={"home-pico":"./pico.webp","home-key":"./llave-cajon.webp","leo-house":"./leo-house.webp","exterior": "./exterior.webp", "backstage-clean": "./backstage-clean.webp", "sprites-v2": "./sprites-v2.webp", "newcast": "./newcast.webp", "props": "./props.webp", "items2": "./items2.webp", "evidence": "./evidence.webp", "animals": "./animals.webp", "actprops": "./actprops.webp", "pigs": "./pigs.webp", "forest": "./forest.webp", "rear": "./rear.webp", "props2": "./props2.webp", "crossroads": "./crossroads.webp", "cottage": "./cottage.webp", "cast2": "./cast2.webp", "bridge": "./bridge.webp", "cover": "./cover.webp", "hut2": "./hut2.webp", "clockroom3-shut": "./clockroom3-shut.webp", "wardrobe3-open": "./wardrobe3-open.webp", "ballroom3": "./ballroom3.webp", "clockroom3-open": "./clockroom3-open.webp", "clockroom3": "./clockroom3.webp", "cat3-slippers": "./cat3-slippers.webp", "props3": "./props3.webp", "cast3": "./cast3.webp", "ballroom3-shut": "./ballroom3-shut.webp", "wardrobe3": "./wardrobe3.webp", "props4": "./props4.webp", "archive4": "./archive4.webp", "booth4": "./booth4.webp"},LAYOUT={"sprites-v2": [[{"x": 109, "y": 10, "w": 87, "h": 239, "anchor": 149.93816155988858}, {"x": 364, "y": 10, "w": 88, "h": 239, "anchor": 405.88363636363636}, {"x": 621, "y": 10, "w": 87, "h": 239, "anchor": 662.0727424749164}, {"x": 847, "y": 11, "w": 137, "h": 235, "anchor": 913.1097159940209}, {"x": 1124, "y": 10, "w": 87, "h": 237, "anchor": 1166.4320190346702}, {"x": 1353, "y": 10, "w": 143, "h": 238, "anchor": 1420.6869706840391}], [{"x": 80, "y": 261, "w": 117, "h": 244, "anchor": 151.7201250300553}, {"x": 336, "y": 261, "w": 116, "h": 244, "anchor": 407.6780805401495}, {"x": 592, "y": 260, "w": 116, "h": 245, "anchor": 663.5890007365579}, {"x": 844, "y": 263, "w": 136, "h": 236, "anchor": 911.1171693735498}, {"x": 1101, "y": 259, "w": 109, "h": 244, "anchor": 1166.5173642030277}, {"x": 1355, "y": 262, "w": 131, "h": 241, "anchor": 1423.1378499176665}], [{"x": 116, "y": 518, "w": 80, "h": 239, "anchor": 151.20377604166666}, {"x": 372, "y": 518, "w": 80, "h": 239, "anchor": 407.29543245869775}, {"x": 629, "y": 518, "w": 79, "h": 239, "anchor": 663.3961588541666}, {"x": 848, "y": 519, "w": 134, "h": 238, "anchor": 912.5041559186013}, {"x": 1133, "y": 518, "w": 75, "h": 240, "anchor": 1166.1681801670904}, {"x": 1350, "y": 519, "w": 146, "h": 241, "anchor": 1418.3336204421475}], [{"x": 45, "y": 773, "w": 169, "h": 247, "anchor": 135.24279835390948}, {"x": 301, "y": 773, "w": 169, "h": 247, "anchor": 391.2091527069677}, {"x": 557, "y": 773, "w": 169, "h": 247, "anchor": 647.3353112133689}, {"x": 805, "y": 773, "w": 190, "h": 244, "anchor": 906.3931675519073}, {"x": 1082, "y": 772, "w": 153, "h": 246, "anchor": 1158.986529209622}, {"x": 1328, "y": 773, "w": 177, "h": 243, "anchor": 1423.0100515804788}]], "newcast": [[{"x": 108, "y": 4, "w": 125, "h": 250, "anchor": 172.17648105319338}, {"x": 357, "y": 3, "w": 124, "h": 252, "anchor": 421.21334753283634}, {"x": 607, "y": 3, "w": 125, "h": 252, "anchor": 670.9509279086367}, {"x": 821, "y": 2, "w": 157, "h": 251, "anchor": 900.6679850124896}, {"x": 1086, "y": 3, "w": 106, "h": 249, "anchor": 1131.1121611539418}, {"x": 1295, "y": 2, "w": 150, "h": 251, "anchor": 1368.3993260320135}], [{"x": 103, "y": 256, "w": 142, "h": 254, "anchor": 175.4940773512202}, {"x": 353, "y": 256, "w": 141, "h": 254, "anchor": 424.8030910131654}, {"x": 602, "y": 256, "w": 142, "h": 254, "anchor": 674.4542722198369}, {"x": 819, "y": 257, "w": 163, "h": 251, "anchor": 908.6483174835406}, {"x": 1068, "y": 257, "w": 150, "h": 251, "anchor": 1135.5110480437868}, {"x": 1295, "y": 257, "w": 164, "h": 252, "anchor": 1379.2943354313218}], [{"x": 113, "y": 515, "w": 113, "h": 251, "anchor": 170.23528213485434}, {"x": 363, "y": 516, "w": 113, "h": 250, "anchor": 419.9218654121497}, {"x": 610, "y": 515, "w": 112, "h": 251, "anchor": 666.8649036490365}, {"x": 823, "y": 516, "w": 156, "h": 250, "anchor": 911.1337515683814}, {"x": 1097, "y": 515, "w": 92, "h": 249, "anchor": 1139.0794991263833}, {"x": 1295, "y": 516, "w": 159, "h": 250, "anchor": 1385.5295508274232}], [{"x": 104, "y": 768, "w": 127, "h": 254, "anchor": 168.58615940781547}, {"x": 354, "y": 768, "w": 127, "h": 254, "anchor": 418.4613397623558}, {"x": 604, "y": 768, "w": 124, "h": 254, "anchor": 666.6857242461217}, {"x": 818, "y": 768, "w": 161, "h": 254, "anchor": 905.4603241422858}, {"x": 1100, "y": 768, "w": 89, "h": 254, "anchor": 1139.7747153984421}, {"x": 1295, "y": 768, "w": 159, "h": 255, "anchor": 1380.7634430586793}]], "props": [[{"x": 141, "y": 26, "w": 253, "h": 670, "anchor": 260.1371462264151}, {"x": 557, "y": 81, "w": 503, "h": 555, "anchor": 790.0853460998524}, {"x": 1114, "y": 196, "w": 483, "h": 353, "anchor": 1343.9321663588837}, {"x": 1636, "y": 173, "w": 528, "h": 391, "anchor": 1888.2531191212402}]], "items2": [[{"x": 22, "y": 39, "w": 408, "h": 376, "anchor": 220.6270450470641}, {"x": 462, "y": 64, "w": 409, "h": 314, "anchor": 676.0558275179669}, {"x": 975, "y": 13, "w": 325, "h": 419, "anchor": 1169.942202751518}, {"x": 1348, "y": 38, "w": 403, "h": 377, "anchor": 1549.218995320778}], [{"x": 11, "y": 490, "w": 429, "h": 354, "anchor": 222.0917892766256}, {"x": 485, "y": 455, "w": 352, "h": 410, "anchor": 673.1729498491272}, {"x": 924, "y": 456, "w": 384, "h": 397, "anchor": 1122.9199977975993}, {"x": 1334, "y": 500, "w": 430, "h": 321, "anchor": 1544.595340126337}]], "desk": [[{"x": 17, "y": 14, "w": 2134, "h": 697, "anchor": 1083.55983751867}]], "evidence": [[{"x": 37, "y": 65, "w": 434, "h": 414, "anchor": 243.19667893568598}, {"x": 513, "y": 80, "w": 493, "h": 372, "anchor": 759.0388572975901}, {"x": 1067, "y": 12, "w": 432, "h": 484, "anchor": 1268.3570617804444}], [{"x": 74, "y": 523, "w": 409, "h": 483, "anchor": 263.3498511564003}, {"x": 531, "y": 602, "w": 468, "h": 294, "anchor": 755.2719952867243}, {"x": 1071, "y": 538, "w": 405, "h": 458, "anchor": 1283.933017946985}]], "candil": [[{"x": 227, "y": 15, "w": 508, "h": 1507, "anchor": 503.0406540531724}]], "animals": [[{"x": 65, "y": 9, "w": 147, "h": 240, "anchor": 139.90686323338977}, {"x": 322, "y": 10, "w": 146, "h": 239, "anchor": 395.9473684210526}, {"x": 578, "y": 10, "w": 146, "h": 240, "anchor": 651.9410297345839}, {"x": 813, "y": 10, "w": 186, "h": 238, "anchor": 925.1709886547812}, {"x": 1107, "y": 10, "w": 148, "h": 238, "anchor": 1181.5742574257426}, {"x": 1339, "y": 10, "w": 171, "h": 237, "anchor": 1437.3945730898704}], [{"x": 71, "y": 265, "w": 137, "h": 238, "anchor": 143.0267170762445}, {"x": 327, "y": 265, "w": 137, "h": 238, "anchor": 399.13806158505804}, {"x": 583, "y": 265, "w": 137, "h": 238, "anchor": 655.3292667588983}, {"x": 810, "y": 266, "w": 171, "h": 239, "anchor": 892.827001913091}, {"x": 1087, "y": 265, "w": 137, "h": 242, "anchor": 1149.3600983203605}, {"x": 1321, "y": 266, "w": 168, "h": 240, "anchor": 1405.4275767918089}], [{"x": 66, "y": 517, "w": 136, "h": 239, "anchor": 137.81873511510983}, {"x": 322, "y": 517, "w": 136, "h": 239, "anchor": 393.8968253968254}, {"x": 578, "y": 516, "w": 136, "h": 240, "anchor": 649.9224160719007}, {"x": 810, "y": 520, "w": 160, "h": 236, "anchor": 896.0541942175548}, {"x": 1099, "y": 520, "w": 109, "h": 236, "anchor": 1149.787012987013}, {"x": 1321, "y": 522, "w": 162, "h": 234, "anchor": 1407.474493820668}], [{"x": 61, "y": 769, "w": 131, "h": 246, "anchor": 139.42124195380538}, {"x": 317, "y": 769, "w": 131, "h": 246, "anchor": 395.3176895306859}, {"x": 573, "y": 769, "w": 131, "h": 246, "anchor": 651.5038921587242}, {"x": 808, "y": 771, "w": 184, "h": 241, "anchor": 902.7031807854593}, {"x": 1101, "y": 770, "w": 123, "h": 242, "anchor": 1153.7485084071595}, {"x": 1318, "y": 771, "w": 186, "h": 241, "anchor": 1413.0502628120894}]], "pigs": [[{"x": 79, "y": 12, "w": 120, "h": 240, "anchor": 137.42059035277177}, {"x": 335, "y": 13, "w": 120, "h": 239, "anchor": 393.4290672451193}, {"x": 592, "y": 12, "w": 119, "h": 240, "anchor": 649.4415039768619}, {"x": 819, "y": 14, "w": 152, "h": 238, "anchor": 901.1500738067903}, {"x": 1108, "y": 15, "w": 107, "h": 237, "anchor": 1154.233392469939}, {"x": 1328, "y": 15, "w": 152, "h": 236, "anchor": 1411.20714879468}], [{"x": 80, "y": 265, "w": 119, "h": 242, "anchor": 138.96118411116146}, {"x": 337, "y": 265, "w": 118, "h": 242, "anchor": 395.01103552532123}, {"x": 592, "y": 265, "w": 119, "h": 242, "anchor": 651.0440775522569}, {"x": 818, "y": 265, "w": 153, "h": 242, "anchor": 900.6576383154418}, {"x": 1107, "y": 265, "w": 97, "h": 243, "anchor": 1152.0364210526316}, {"x": 1326, "y": 266, "w": 155, "h": 241, "anchor": 1410.4823570311141}], [{"x": 72, "y": 522, "w": 130, "h": 245, "anchor": 138.62121629058888}, {"x": 329, "y": 521, "w": 130, "h": 246, "anchor": 394.76613348041917}, {"x": 585, "y": 521, "w": 130, "h": 246, "anchor": 650.9117971334068}, {"x": 816, "y": 522, "w": 154, "h": 244, "anchor": 897.6831510540497}, {"x": 1103, "y": 522, "w": 104, "h": 245, "anchor": 1151.4747244393766}, {"x": 1326, "y": 522, "w": 155, "h": 244, "anchor": 1407.4599041533547}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "actprops": [[{"x": 77, "y": 37, "w": 412, "h": 457, "anchor": 324.4344061427871}, {"x": 559, "y": 119, "w": 422, "h": 290, "anchor": 769.3080404726963}, {"x": 1061, "y": 121, "w": 433, "h": 289, "anchor": 1276.9610477946733}], [{"x": 36, "y": 574, "w": 456, "h": 393, "anchor": 256.5119398856721}, {"x": 561, "y": 534, "w": 397, "h": 466, "anchor": 762.0561909327489}, {"x": 1036, "y": 702, "w": 484, "h": 129, "anchor": 1278.7623462594502}]], "cast2": [[{"x": 96, "y": 9, "w": 109, "h": 242, "anchor": 149.05016722408027}, {"x": 352, "y": 9, "w": 109, "h": 242, "anchor": 405.17580670799555}, {"x": 608, "y": 9, "w": 109, "h": 242, "anchor": 661.1538094480675}, {"x": 827, "y": 11, "w": 147, "h": 238, "anchor": 914.4876961829103}, {"x": 1121, "y": 12, "w": 92, "h": 237, "anchor": 1164.2289547716944}, {"x": 1330, "y": 11, "w": 147, "h": 238, "anchor": 1422.1919670442842}], [{"x": 89, "y": 264, "w": 120, "h": 245, "anchor": 150.5304633867277}, {"x": 345, "y": 264, "w": 120, "h": 245, "anchor": 406.54455728794164}, {"x": 601, "y": 265, "w": 120, "h": 244, "anchor": 662.5775171624714}, {"x": 812, "y": 265, "w": 162, "h": 244, "anchor": 895.3860852523272}, {"x": 1089, "y": 265, "w": 130, "h": 245, "anchor": 1153.6668884084484}, {"x": 1312, "y": 265, "w": 173, "h": 243, "anchor": 1407.660871062145}], [{"x": 76, "y": 530, "w": 137, "h": 232, "anchor": 155.54765484064941}, {"x": 332, "y": 530, "w": 137, "h": 232, "anchor": 411.4055965097036}, {"x": 588, "y": 530, "w": 137, "h": 232, "anchor": 667.449434815373}, {"x": 814, "y": 532, "w": 175, "h": 229, "anchor": 892.4920032976092}, {"x": 1095, "y": 532, "w": 132, "h": 230, "anchor": 1141.2666376685515}, {"x": 1311, "y": 532, "w": 191, "h": 229, "anchor": 1398.1580406654343}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "props2": [[{"x": 32, "y": 40, "w": 352, "h": 340, "anchor": 209.54014522551597}, {"x": 452, "y": 13, "w": 350, "h": 380, "anchor": 623.8989426822482}, {"x": 874, "y": 96, "w": 341, "h": 241, "anchor": 1040.368298455874}], [{"x": 80, "y": 429, "w": 257, "h": 392, "anchor": 209.42093063937725}, {"x": 436, "y": 495, "w": 371, "h": 260, "anchor": 648.0467532467533}, {"x": 870, "y": 427, "w": 346, "h": 401, "anchor": 1044.5885119412126}], [{"x": 25, "y": 906, "w": 374, "h": 290, "anchor": 211.6962257958648}, {"x": 441, "y": 859, "w": 366, "h": 369, "anchor": 617.8216695677055}, {"x": 854, "y": 923, "w": 377, "h": 257, "anchor": 1040.5684395394724}]], "cottage": [[{"x": 174, "y": 113, "w": 344, "h": 201}]], "cast3": [[{"x": 61, "y": 3, "w": 137, "h": 253, "anchor": 136.44905143751222}, {"x": 317, "y": 3, "w": 137, "h": 253, "anchor": 392.54410616705695}, {"x": 573, "y": 3, "w": 137, "h": 253, "anchor": 648.7346898845627}, {"x": 810, "y": 5, "w": 166, "h": 248, "anchor": 889.9721448467967}, {"x": 1091, "y": 7, "w": 120, "h": 248, "anchor": 1142.0346701164294}, {"x": 1329, "y": 7, "w": 155, "h": 246, "anchor": 1402.9188171030326}], [{"x": 45, "y": 260, "w": 156, "h": 250, "anchor": 137.99885763244325}, {"x": 302, "y": 260, "w": 155, "h": 250, "anchor": 394.2146439317954}, {"x": 557, "y": 260, "w": 156, "h": 250, "anchor": 650.5085060757684}, {"x": 800, "y": 265, "w": 186, "h": 245, "anchor": 881.7861497576989}, {"x": 1078, "y": 264, "w": 153, "h": 246, "anchor": 1133.5380964276792}, {"x": 1312, "y": 266, "w": 188, "h": 244, "anchor": 1395.6386705959399}], [{"x": 0, "y": 512, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 512, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 512, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 512, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 512, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 512, "w": 1, "h": 1, "anchor": 1408.0}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408.0}]], "props3": [[{"x": 132, "y": 79, "w": 169, "h": 283, "anchor": 215.13417602996256}, {"x": 448, "y": 82, "w": 345, "h": 278, "anchor": 693.5900394333285}, {"x": 896, "y": 9, "w": 352, "h": 405, "anchor": 1034.2141996189587}], [{"x": 21, "y": 548, "w": 369, "h": 145, "anchor": 192.12023072445362}, {"x": 425, "y": 473, "w": 397, "h": 363, "anchor": 606.2238841978287}, {"x": 851, "y": 468, "w": 382, "h": 339, "anchor": 1055.383546617916}], [{"x": 11, "y": 876, "w": 395, "h": 344, "anchor": 207.09296348083566}, {"x": 495, "y": 836, "w": 276, "h": 408, "anchor": 606.0655094519082}, {"x": 935, "y": 861, "w": 221, "h": 366, "anchor": 1044.9964270701976}]], "props4": [[{"x": 35, "y": 52, "w": 352, "h": 343, "anchor": 211.0}, {"x": 435, "y": 49, "w": 367, "h": 340, "anchor": 618.5}, {"x": 844, "y": 49, "w": 376, "h": 340, "anchor": 1032.0}], [{"x": 84, "y": 477, "w": 288, "h": 305, "anchor": 228.0}, {"x": 451, "y": 434, "w": 358, "h": 385, "anchor": 630.0}, {"x": 918, "y": 433, "w": 223, "h": 371, "anchor": 1029.5}], [{"x": 43, "y": 858, "w": 359, "h": 371, "anchor": 222.5}, {"x": 520, "y": 863, "w": 190, "h": 339, "anchor": 615.0}, {"x": 846, "y": 851, "w": 368, "h": 364, "anchor": 1030.0}]]}, $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');
+const ART={"home-landing":"./rellano-leo.webp","home-pico":"./pico.webp","home-key":"./llave-cajon.webp","leo-house":"./leo-house.webp","exterior": "./exterior.webp", "backstage-clean": "./backstage-clean.webp", "sprites-v2": "./sprites-v2.webp", "newcast": "./newcast.webp", "props": "./props.webp", "items2": "./items2.webp", "evidence": "./evidence.webp", "animals": "./animals.webp", "actprops": "./actprops.webp", "pigs": "./pigs.webp", "forest": "./forest.webp", "rear": "./rear.webp", "props2": "./props2.webp", "crossroads": "./crossroads.webp", "cottage": "./cottage.webp", "cast2": "./cast2.webp", "bridge": "./bridge.webp", "cover": "./cover.webp", "hut2": "./hut2.webp", "clockroom3-shut": "./clockroom3-shut.webp", "wardrobe3-open": "./wardrobe3-open.webp", "ballroom3": "./ballroom3.webp", "clockroom3-open": "./clockroom3-open.webp", "clockroom3": "./clockroom3.webp", "cat3-slippers": "./cat3-slippers.webp", "props3": "./props3.webp", "cast3": "./cast3.webp", "ballroom3-shut": "./ballroom3-shut.webp", "wardrobe3": "./wardrobe3.webp", "props4": "./props4.webp", "archive4": "./archive4.webp", "booth4": "./booth4.webp"},LAYOUT={"sprites-v2": [[{"x": 109, "y": 10, "w": 87, "h": 239, "anchor": 149.93816155988858}, {"x": 364, "y": 10, "w": 88, "h": 239, "anchor": 405.88363636363636}, {"x": 621, "y": 10, "w": 87, "h": 239, "anchor": 662.0727424749164}, {"x": 847, "y": 11, "w": 137, "h": 235, "anchor": 913.1097159940209}, {"x": 1124, "y": 10, "w": 87, "h": 237, "anchor": 1166.4320190346702}, {"x": 1353, "y": 10, "w": 143, "h": 238, "anchor": 1420.6869706840391}], [{"x": 80, "y": 261, "w": 117, "h": 244, "anchor": 151.7201250300553}, {"x": 336, "y": 261, "w": 116, "h": 244, "anchor": 407.6780805401495}, {"x": 592, "y": 260, "w": 116, "h": 245, "anchor": 663.5890007365579}, {"x": 844, "y": 263, "w": 136, "h": 236, "anchor": 911.1171693735498}, {"x": 1101, "y": 259, "w": 109, "h": 244, "anchor": 1166.5173642030277}, {"x": 1355, "y": 262, "w": 131, "h": 241, "anchor": 1423.1378499176665}], [{"x": 116, "y": 518, "w": 80, "h": 239, "anchor": 151.20377604166666}, {"x": 372, "y": 518, "w": 80, "h": 239, "anchor": 407.29543245869775}, {"x": 629, "y": 518, "w": 79, "h": 239, "anchor": 663.3961588541666}, {"x": 848, "y": 519, "w": 134, "h": 238, "anchor": 912.5041559186013}, {"x": 1133, "y": 518, "w": 75, "h": 240, "anchor": 1166.1681801670904}, {"x": 1350, "y": 519, "w": 146, "h": 241, "anchor": 1418.3336204421475}], [{"x": 45, "y": 773, "w": 169, "h": 247, "anchor": 135.24279835390948}, {"x": 301, "y": 773, "w": 169, "h": 247, "anchor": 391.2091527069677}, {"x": 557, "y": 773, "w": 169, "h": 247, "anchor": 647.3353112133689}, {"x": 805, "y": 773, "w": 190, "h": 244, "anchor": 906.3931675519073}, {"x": 1082, "y": 772, "w": 153, "h": 246, "anchor": 1158.986529209622}, {"x": 1328, "y": 773, "w": 177, "h": 243, "anchor": 1423.0100515804788}]], "newcast": [[{"x": 108, "y": 4, "w": 125, "h": 250, "anchor": 172.17648105319338}, {"x": 357, "y": 3, "w": 124, "h": 252, "anchor": 421.21334753283634}, {"x": 607, "y": 3, "w": 125, "h": 252, "anchor": 670.9509279086367}, {"x": 821, "y": 2, "w": 157, "h": 251, "anchor": 900.6679850124896}, {"x": 1086, "y": 3, "w": 106, "h": 249, "anchor": 1131.1121611539418}, {"x": 1295, "y": 2, "w": 150, "h": 251, "anchor": 1368.3993260320135}], [{"x": 103, "y": 256, "w": 142, "h": 254, "anchor": 175.4940773512202}, {"x": 353, "y": 256, "w": 141, "h": 254, "anchor": 424.8030910131654}, {"x": 602, "y": 256, "w": 142, "h": 254, "anchor": 674.4542722198369}, {"x": 819, "y": 257, "w": 163, "h": 251, "anchor": 908.6483174835406}, {"x": 1068, "y": 257, "w": 150, "h": 251, "anchor": 1135.5110480437868}, {"x": 1295, "y": 257, "w": 164, "h": 252, "anchor": 1379.2943354313218}], [{"x": 113, "y": 515, "w": 113, "h": 251, "anchor": 170.23528213485434}, {"x": 363, "y": 516, "w": 113, "h": 250, "anchor": 419.9218654121497}, {"x": 610, "y": 515, "w": 112, "h": 251, "anchor": 666.8649036490365}, {"x": 823, "y": 516, "w": 156, "h": 250, "anchor": 911.1337515683814}, {"x": 1097, "y": 515, "w": 92, "h": 249, "anchor": 1139.0794991263833}, {"x": 1295, "y": 516, "w": 159, "h": 250, "anchor": 1385.5295508274232}], [{"x": 104, "y": 768, "w": 127, "h": 254, "anchor": 168.58615940781547}, {"x": 354, "y": 768, "w": 127, "h": 254, "anchor": 418.4613397623558}, {"x": 604, "y": 768, "w": 124, "h": 254, "anchor": 666.6857242461217}, {"x": 818, "y": 768, "w": 161, "h": 254, "anchor": 905.4603241422858}, {"x": 1100, "y": 768, "w": 89, "h": 254, "anchor": 1139.7747153984421}, {"x": 1295, "y": 768, "w": 159, "h": 255, "anchor": 1380.7634430586793}]], "props": [[{"x": 141, "y": 26, "w": 253, "h": 670, "anchor": 260.1371462264151}, {"x": 557, "y": 81, "w": 503, "h": 555, "anchor": 790.0853460998524}, {"x": 1114, "y": 196, "w": 483, "h": 353, "anchor": 1343.9321663588837}, {"x": 1636, "y": 173, "w": 528, "h": 391, "anchor": 1888.2531191212402}]], "items2": [[{"x": 22, "y": 39, "w": 408, "h": 376, "anchor": 220.6270450470641}, {"x": 462, "y": 64, "w": 409, "h": 314, "anchor": 676.0558275179669}, {"x": 975, "y": 13, "w": 325, "h": 419, "anchor": 1169.942202751518}, {"x": 1348, "y": 38, "w": 403, "h": 377, "anchor": 1549.218995320778}], [{"x": 11, "y": 490, "w": 429, "h": 354, "anchor": 222.0917892766256}, {"x": 485, "y": 455, "w": 352, "h": 410, "anchor": 673.1729498491272}, {"x": 924, "y": 456, "w": 384, "h": 397, "anchor": 1122.9199977975993}, {"x": 1334, "y": 500, "w": 430, "h": 321, "anchor": 1544.595340126337}]], "desk": [[{"x": 17, "y": 14, "w": 2134, "h": 697, "anchor": 1083.55983751867}]], "evidence": [[{"x": 37, "y": 65, "w": 434, "h": 414, "anchor": 243.19667893568598}, {"x": 513, "y": 80, "w": 493, "h": 372, "anchor": 759.0388572975901}, {"x": 1067, "y": 12, "w": 432, "h": 484, "anchor": 1268.3570617804444}], [{"x": 74, "y": 523, "w": 409, "h": 483, "anchor": 263.3498511564003}, {"x": 531, "y": 602, "w": 468, "h": 294, "anchor": 755.2719952867243}, {"x": 1071, "y": 538, "w": 405, "h": 458, "anchor": 1283.933017946985}]], "candil": [[{"x": 227, "y": 15, "w": 508, "h": 1507, "anchor": 503.0406540531724}]], "animals": [[{"x": 65, "y": 9, "w": 147, "h": 240, "anchor": 139.90686323338977}, {"x": 322, "y": 10, "w": 146, "h": 239, "anchor": 395.9473684210526}, {"x": 578, "y": 10, "w": 146, "h": 240, "anchor": 651.9410297345839}, {"x": 813, "y": 10, "w": 186, "h": 238, "anchor": 925.1709886547812}, {"x": 1107, "y": 10, "w": 148, "h": 238, "anchor": 1181.5742574257426}, {"x": 1339, "y": 10, "w": 171, "h": 237, "anchor": 1437.3945730898704}], [{"x": 71, "y": 265, "w": 137, "h": 238, "anchor": 143.0267170762445}, {"x": 327, "y": 265, "w": 137, "h": 238, "anchor": 399.13806158505804}, {"x": 583, "y": 265, "w": 137, "h": 238, "anchor": 655.3292667588983}, {"x": 810, "y": 266, "w": 171, "h": 239, "anchor": 892.827001913091}, {"x": 1087, "y": 265, "w": 137, "h": 242, "anchor": 1149.3600983203605}, {"x": 1321, "y": 266, "w": 168, "h": 240, "anchor": 1405.4275767918089}], [{"x": 66, "y": 517, "w": 136, "h": 239, "anchor": 137.81873511510983}, {"x": 322, "y": 517, "w": 136, "h": 239, "anchor": 393.8968253968254}, {"x": 578, "y": 516, "w": 136, "h": 240, "anchor": 649.9224160719007}, {"x": 810, "y": 520, "w": 160, "h": 236, "anchor": 896.0541942175548}, {"x": 1099, "y": 520, "w": 109, "h": 236, "anchor": 1149.787012987013}, {"x": 1321, "y": 522, "w": 162, "h": 234, "anchor": 1407.474493820668}], [{"x": 61, "y": 769, "w": 131, "h": 246, "anchor": 139.42124195380538}, {"x": 317, "y": 769, "w": 131, "h": 246, "anchor": 395.3176895306859}, {"x": 573, "y": 769, "w": 131, "h": 246, "anchor": 651.5038921587242}, {"x": 808, "y": 771, "w": 184, "h": 241, "anchor": 902.7031807854593}, {"x": 1101, "y": 770, "w": 123, "h": 242, "anchor": 1153.7485084071595}, {"x": 1318, "y": 771, "w": 186, "h": 241, "anchor": 1413.0502628120894}]], "pigs": [[{"x": 79, "y": 12, "w": 120, "h": 240, "anchor": 137.42059035277177}, {"x": 335, "y": 13, "w": 120, "h": 239, "anchor": 393.4290672451193}, {"x": 592, "y": 12, "w": 119, "h": 240, "anchor": 649.4415039768619}, {"x": 819, "y": 14, "w": 152, "h": 238, "anchor": 901.1500738067903}, {"x": 1108, "y": 15, "w": 107, "h": 237, "anchor": 1154.233392469939}, {"x": 1328, "y": 15, "w": 152, "h": 236, "anchor": 1411.20714879468}], [{"x": 80, "y": 265, "w": 119, "h": 242, "anchor": 138.96118411116146}, {"x": 337, "y": 265, "w": 118, "h": 242, "anchor": 395.01103552532123}, {"x": 592, "y": 265, "w": 119, "h": 242, "anchor": 651.0440775522569}, {"x": 818, "y": 265, "w": 153, "h": 242, "anchor": 900.6576383154418}, {"x": 1107, "y": 265, "w": 97, "h": 243, "anchor": 1152.0364210526316}, {"x": 1326, "y": 266, "w": 155, "h": 241, "anchor": 1410.4823570311141}], [{"x": 72, "y": 522, "w": 130, "h": 245, "anchor": 138.62121629058888}, {"x": 329, "y": 521, "w": 130, "h": 246, "anchor": 394.76613348041917}, {"x": 585, "y": 521, "w": 130, "h": 246, "anchor": 650.9117971334068}, {"x": 816, "y": 522, "w": 154, "h": 244, "anchor": 897.6831510540497}, {"x": 1103, "y": 522, "w": 104, "h": 245, "anchor": 1151.4747244393766}, {"x": 1326, "y": 522, "w": 155, "h": 244, "anchor": 1407.4599041533547}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "actprops": [[{"x": 77, "y": 37, "w": 412, "h": 457, "anchor": 324.4344061427871}, {"x": 559, "y": 119, "w": 422, "h": 290, "anchor": 769.3080404726963}, {"x": 1061, "y": 121, "w": 433, "h": 289, "anchor": 1276.9610477946733}], [{"x": 36, "y": 574, "w": 456, "h": 393, "anchor": 256.5119398856721}, {"x": 561, "y": 534, "w": 397, "h": 466, "anchor": 762.0561909327489}, {"x": 1036, "y": 702, "w": 484, "h": 129, "anchor": 1278.7623462594502}]], "cast2": [[{"x": 96, "y": 9, "w": 109, "h": 242, "anchor": 149.05016722408027}, {"x": 352, "y": 9, "w": 109, "h": 242, "anchor": 405.17580670799555}, {"x": 608, "y": 9, "w": 109, "h": 242, "anchor": 661.1538094480675}, {"x": 827, "y": 11, "w": 147, "h": 238, "anchor": 914.4876961829103}, {"x": 1121, "y": 12, "w": 92, "h": 237, "anchor": 1164.2289547716944}, {"x": 1330, "y": 11, "w": 147, "h": 238, "anchor": 1422.1919670442842}], [{"x": 89, "y": 264, "w": 120, "h": 245, "anchor": 150.5304633867277}, {"x": 345, "y": 264, "w": 120, "h": 245, "anchor": 406.54455728794164}, {"x": 601, "y": 265, "w": 120, "h": 244, "anchor": 662.5775171624714}, {"x": 812, "y": 265, "w": 162, "h": 244, "anchor": 895.3860852523272}, {"x": 1089, "y": 265, "w": 130, "h": 245, "anchor": 1153.6668884084484}, {"x": 1312, "y": 265, "w": 173, "h": 243, "anchor": 1407.660871062145}], [{"x": 76, "y": 530, "w": 137, "h": 232, "anchor": 155.54765484064941}, {"x": 332, "y": 530, "w": 137, "h": 232, "anchor": 411.4055965097036}, {"x": 588, "y": 530, "w": 137, "h": 232, "anchor": 667.449434815373}, {"x": 814, "y": 532, "w": 175, "h": 229, "anchor": 892.4920032976092}, {"x": 1095, "y": 532, "w": 132, "h": 230, "anchor": 1141.2666376685515}, {"x": 1311, "y": 532, "w": 191, "h": 229, "anchor": 1398.1580406654343}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "props2": [[{"x": 32, "y": 40, "w": 352, "h": 340, "anchor": 209.54014522551597}, {"x": 452, "y": 13, "w": 350, "h": 380, "anchor": 623.8989426822482}, {"x": 874, "y": 96, "w": 341, "h": 241, "anchor": 1040.368298455874}], [{"x": 80, "y": 429, "w": 257, "h": 392, "anchor": 209.42093063937725}, {"x": 436, "y": 495, "w": 371, "h": 260, "anchor": 648.0467532467533}, {"x": 870, "y": 427, "w": 346, "h": 401, "anchor": 1044.5885119412126}], [{"x": 25, "y": 906, "w": 374, "h": 290, "anchor": 211.6962257958648}, {"x": 441, "y": 859, "w": 366, "h": 369, "anchor": 617.8216695677055}, {"x": 854, "y": 923, "w": 377, "h": 257, "anchor": 1040.5684395394724}]], "cottage": [[{"x": 174, "y": 113, "w": 344, "h": 201}]], "cast3": [[{"x": 61, "y": 3, "w": 137, "h": 253, "anchor": 136.44905143751222}, {"x": 317, "y": 3, "w": 137, "h": 253, "anchor": 392.54410616705695}, {"x": 573, "y": 3, "w": 137, "h": 253, "anchor": 648.7346898845627}, {"x": 810, "y": 5, "w": 166, "h": 248, "anchor": 889.9721448467967}, {"x": 1091, "y": 7, "w": 120, "h": 248, "anchor": 1142.0346701164294}, {"x": 1329, "y": 7, "w": 155, "h": 246, "anchor": 1402.9188171030326}], [{"x": 45, "y": 260, "w": 156, "h": 250, "anchor": 137.99885763244325}, {"x": 302, "y": 260, "w": 155, "h": 250, "anchor": 394.2146439317954}, {"x": 557, "y": 260, "w": 156, "h": 250, "anchor": 650.5085060757684}, {"x": 800, "y": 265, "w": 186, "h": 245, "anchor": 881.7861497576989}, {"x": 1078, "y": 264, "w": 153, "h": 246, "anchor": 1133.5380964276792}, {"x": 1312, "y": 266, "w": 188, "h": 244, "anchor": 1395.6386705959399}], [{"x": 0, "y": 512, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 512, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 512, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 512, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 512, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 512, "w": 1, "h": 1, "anchor": 1408.0}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408.0}]], "props3": [[{"x": 132, "y": 79, "w": 169, "h": 283, "anchor": 215.13417602996256}, {"x": 448, "y": 82, "w": 345, "h": 278, "anchor": 693.5900394333285}, {"x": 896, "y": 9, "w": 352, "h": 405, "anchor": 1034.2141996189587}], [{"x": 21, "y": 548, "w": 369, "h": 145, "anchor": 192.12023072445362}, {"x": 425, "y": 473, "w": 397, "h": 363, "anchor": 606.2238841978287}, {"x": 851, "y": 468, "w": 382, "h": 339, "anchor": 1055.383546617916}], [{"x": 11, "y": 876, "w": 395, "h": 344, "anchor": 207.09296348083566}, {"x": 495, "y": 836, "w": 276, "h": 408, "anchor": 606.0655094519082}, {"x": 935, "y": 861, "w": 221, "h": 366, "anchor": 1044.9964270701976}]], "props4": [[{"x": 35, "y": 52, "w": 352, "h": 343, "anchor": 211.0}, {"x": 435, "y": 49, "w": 367, "h": 340, "anchor": 618.5}, {"x": 844, "y": 49, "w": 376, "h": 340, "anchor": 1032.0}], [{"x": 84, "y": 477, "w": 288, "h": 305, "anchor": 228.0}, {"x": 451, "y": 434, "w": 358, "h": 385, "anchor": 630.0}, {"x": 918, "y": 433, "w": 223, "h": 371, "anchor": 1029.5}], [{"x": 43, "y": 858, "w": 359, "h": 371, "anchor": 222.5}, {"x": 520, "y": 863, "w": 190, "h": 339, "anchor": 615.0}, {"x": 846, "y": 851, "w": 368, "h": 364, "anchor": 1030.0}]]}, $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');
 const EDIT_PREVIEW=AUTHORING_ENABLED&&!!window.location?.search?.includes('editMode=1');
 const STORE=EDIT_PREVIEW?'erase-preview-save-v1':'candilejas-act1-v1',SCENES=['home','outside','backstage','forest','rear','crossroads','cottage','bridge','hut2','ballroom3','wardrobe3','clockroom3','archive4','booth4'];
 let saved;try{saved=JSON.parse(localStorage.getItem(STORE));}catch{}
@@ -119,6 +115,7 @@ const SYMBOLS={
  bag:'<path d="M10 23h44v30H10zM23 23v-9h18v9M10 33q22 9 44 0M28 34h8v9h-8z"/>', 
  talk:'<path d="M10 15h44v30H32L20 55V45H10z"/><path d="M20 26h24M20 34h17"/>',
  door:'<path d="M14 54V9h28v45M22 54V16l20-7M32 34h1M5 54h49"/><path d="m47 23 10 9-10 9M40 32h17"/>',
+ key:'<circle cx="20" cy="21" r="10"/><path d="M27 29l23 23m-6-6 7-1m-13-5 7-1"/>',
  closeDoor:'<path d="M13 54V9h29v45M11 54h35M32 32h3M55 32H45m5-5-5 5 5 5"/>',
  openDrawer:'<path d="M9 29h46v16H9zM9 29l8-10h30l8 10M29 37h6m-3 10v12m-5-5 5 5 5-5"/>',
  closeDrawer:'<path d="M9 31h46v16H9zM9 31l8-10h30l8 10M29 39h6m-3-19V7m-5 5 5-5 5 5"/>',
@@ -163,13 +160,13 @@ function drawItem(c,id,x,y,w,h,shadow=false){if(id==='homeKey'){paintHomeKey(c,x
 function icon(id){if(glyphs[id])return glyphs[id];const c=document.createElement('canvas');c.width=90;c.height=90;drawItem(c.getContext('2d'),id,5,5,80,80);return glyphs[id]=c.toDataURL();}
 function closeTalk(){G.dialog=null;$('subtitle').hidden=true;renderUI();}
 function option(id,text,action){return {id,text,action};}
-function dialog(npc,options,kind='talk'){
- const person=kind==='talk'?visibleCast().find(p=>(p.speakerName||p.name)===npc):null;
+function dialog(npc,options){
+ const person=visibleCast().find(p=>(p.speakerName||p.name)===npc);
  stopWalking();G.selected='';G.busy=false;G.dialog=null;
  $('subtitle').hidden=true;
  const showChoices=()=>{
   if(person)G.facing=Math.sign(person.ax-G.x)||G.facing;
-  G.dialog={npc,kind,options:[...options,{...option('goodbye','Voy a seguir mirando por aquí.',closeTalk),exit:true}]};
+  G.dialog={npc,options:[...options,{...option('goodbye','Voy a seguir mirando por aquí.',closeTalk),exit:true}]};
   renderUI();
  };
  if(!person||!walkIntoConversation(person,showChoices))showChoices();
@@ -273,7 +270,7 @@ function walkIntoConversation(person,begin){
 
 function leoDrawDepth(cast){
  const pose=arrivalActor('leo'),spot={x:pose?.x??G.x,y:pose?.y??G.y};
- if(G.entrance||!(G.busy||G.dialog?.kind==='talk'))return spot.y;
+ if(G.entrance||!(G.busy||G.dialog))return spot.y;
  // A final drawing safeguard for narrow sets and scripted entrances.
  return cast.reduce((depth,person)=>leoOverlap(spot,person,2)>0?Math.max(depth,person.ay+.01):depth,spot.y);
 }
@@ -281,14 +278,14 @@ function leoDrawDepth(cast){
 function moving(){return G.route.length>0;}
 function actor(id,name,x,y,set,row,h=245){const ed=STUDIO_PATCH.scenes?.[G.s.scene]?.elements?.[id];if(ed){if(!(G.s.scene==='bridge'&&G.s.a2FarSide)){x=ed.ax??x;y=ed.ay??y;}h=ed.actorHeight??h;}const n=arrivalActor(id)||G.npcs[id];if(n?.scene===G.s.scene){x=n.x;y=n.y;}const scale=depthScale(y);return part(id,name,x-65*scale,y-h*.92*scale,130*scale,h*.92*scale,{role:'person',set,row,ax:x,ay:y,height:h,walking:!!n?.walking,opacity:n?.opacity,facing:n?.facing,walkPhase:n?.phase||0,verb:'Hablar con'});}
 function object(id,x,y,w,h,opts={}){return part(id,itemDefs[id]?.name||id,x,y,w,h,{role:'item',item:id,verb:'Examinar',...opts});}
-function activate(id){if(G.paper||G.entrance||G.sceneFade||G.movie||G.dialogueWalk)return;if(G.busy){nextLine();return;}if(G.dialog)return;const p=world().spots.find(v=>v.id===id);if(!p)return;G.hover='';const q=approach(p);if(Math.hypot(G.x-q.x,G.y-q.y)>(Number.isFinite(p.ax)?5:22)){walkTo(q.x,q.y,id);if(id==='homeDoor'&&exitDestination(id)&&!G.selected){updateHomeHint();return;}}else{stopWalking();act(id);}renderUI();}
-function symbol(id,color='#e7d0a4'){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(SYMBOLS[id]||SYMBOLS.theatre)+'</svg>');}
+function activate(id){if(G.paper||G.entrance||G.sceneFade||G.movie||G.dialogueWalk)return;if(G.busy){nextLine();return;}if(G.dialog)return;const p=world().spots.find(v=>v.id===id);if(!p)return;G.hover='';const q=approach(p);if(Math.hypot(G.x-q.x,G.y-q.y)>(Number.isFinite(p.ax)?5:22)){walkTo(q.x,q.y,id);if(id==='homeExit'&&exitDestination(id)&&!G.selected){updateHomeHint();return;}}else{stopWalking();act(id);}renderUI();}
+function symbol(id,color='#e7d0a4',size){const dimensions=size?' width="'+size+'" height="'+size+'"':'';return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"'+dimensions+' fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(SYMBOLS[id]||SYMBOLS.theatre)+'</svg>');}
 function portrait(id){const key='face:'+id;if(glyphs[key])return glyphs[key];const v={cenicienta:['cast3',0],gato:['cast3',1],pulgarcito:['cast2',0],abuela:['cast2',1],urraca:['cast2',2],papa:['animals',0],mama:['animals',1],bebe:['animals',2],lobo:['animals',3],pig1:['pigs',0],pig2:['pigs',1],pig3:['pigs',2],leo:['sprites-v2',0],dario:['sprites-v2',2],aurelio:['sprites-v2',3],ines:['newcast',0],clara:['newcast',2],julian:['newcast',3],candil:['candil',0]}[id];if(!v)return symbol('talk');const c=document.createElement('canvas');c.width=90;c.height=90;const im=images[v[0]];if(im?.complete){if(v[0]==='candil')c.getContext('2d').drawImage(im,0,0,im.width,im.height,12,0,66,100);else c.getContext('2d').drawImage(im,106,v[1]*256,108,105,0,0,90,90);}return glyphs[key]=c.toDataURL();}
 function topicImage(key){return key.startsWith('face:')?portrait(key.slice(5)):itemDefs[key]?icon(key):symbol(key,key==='exit'?'#3f6338':'#64472f');}
-function choose(id){const d=G.dialog,o=d?.options.find(v=>v.id===id);if(!o)return;if(o.exit){closeTalk();return;}if(d.kind==='object'){closeTalk();o.action();return;}G.s.topics||={};G.s.topics[d.npc+':'+id]=true;G.dialog=null;G.selected='';save();speak('Leo',o.text,()=>{o.action();save();});}
+function choose(id){const d=G.dialog,o=d?.options.find(v=>v.id===id);if(!o)return;if(o.exit){closeTalk();return;}G.s.topics||={};G.s.topics[d.npc+':'+id]=true;G.dialog=null;G.selected='';save();speak('Leo',o.text,()=>{o.action();save();});}
 $('inspectSelected').onclick=()=>{if(G.selected&&!G.busy&&!G.paper)openPaper(G.selected);};
 function setSelection(id){G.selected=id;renderUI();if(G.s.scene==='home'){$('subtitle').hidden=true;if(id==='homeRuler')homeFeedback('Toca aquello con lo que quieras usar la regla.');else if(id==='homeKey')homeFeedback('Toca aquello con lo que quieras probar la llave.');else resetHomeHint();return;}if(id)stageCaption('Leo',itemDefs[id].name+'.');else $('subtitle').hidden=true;}
-function select(id){if(G.busy||G.dialogueWalk||G.paper||!has(id))return;if(G.selected&&combineStoryItems(G.selected,id))return;if(G.dialog?.kind==='object')closeTalk();if(G.dialog){const target=NPC_IDS[G.dialog.npc];if(target){G.dialog=null;G.selected='';useItem(id,target);return;}}setSelection(G.selected===id?'':id);}
+function select(id){if(G.busy||G.dialogueWalk||G.paper||!has(id))return;if(G.selected&&combineStoryItems(G.selected,id))return;if(G.dialog){const target=NPC_IDS[G.dialog.npc];if(target){G.dialog=null;G.selected='';useItem(id,target);return;}}setSelection(G.selected===id?'':id);}
 function geometry(){const b=$('stage').getBoundingClientRect(),dock=G.movie?0:b.height<=500&&b.width>b.height?72:b.width<=700?82:96,height=Math.max(1,b.height-dock),scale=Math.min(b.width/1000,height/650);return {width:b.width,dock,height,scale,left:(b.width-1000*scale)/2,top:(height-650*scale)/2,originX:b.left,originY:b.top};}
 function layout(){const b=geometry();$('stage').style.setProperty('--dock-h',b.dock+'px');$('stage').style.setProperty('--left',b.left+'px');$('stage').style.setProperty('--top',b.top+'px');canvas.style||={};canvas.style.height=b.height+'px';$('map').style.height=b.height+'px';const coarse=!!window.matchMedia?.('(pointer: coarse)').matches,spots=world().spots;for(const el of $('map').children){const p=spots.find(p=>p.id===el.dataset.id);if(p){const width=Math.max(coarse?24:0,p.w*b.scale),height=Math.max(coarse?24:0,p.h*b.scale);Object.assign(el.style,{left:b.left+(p.x+p.w/2)*b.scale-width/2+'px',top:b.top+(p.y+p.h/2)*b.scale-height/2+'px',width:width+'px',height:height+'px'});}}}
 function renderUI(){
@@ -299,15 +296,16 @@ function renderUI(){
  if(!locked)for(const p of world().spots){
   const b=document.createElement('button'),passage=isPassage(p),kind=actionKind(p);
   b.className='spot';b.dataset.id=p.id;b.dataset.action=kind;
-  b.setAttribute('aria-label',(p.verb||'Hablar con')+' '+p.name);
-  b.style.cursor=kind==='exit'?passageCursor():'url("'+symbol(kind)+'") 16 16, pointer';
+  b.setAttribute('aria-label',p.actionLabel||(p.verb||'Hablar con')+' '+p.name);
+  b.style.cursor=kind==='exit'?passageCursor():'url("'+symbol(kind,undefined,32)+'") 16 16, pointer';
   const order=p.scenery?1000-Math.round(p.w*p.h/150):10000-Math.round(p.w*p.h/10);
   b.style.zIndex=String(passage&&p.shape?Math.max(order,9500):order);
   if(p.shape)b.style.clipPath=p.shape;
   b.onclick=e=>{e?.stopPropagation?.();activate(p.id);};
   b.ondblclick=e=>{e?.preventDefault?.();fastExit(p.id);};
   b.oncontextmenu=e=>{e.preventDefault();e.stopPropagation?.();inspectSpot(p);};
-  b.onpointerenter=b.onfocus=()=>{G.hover=p.id;updateHover();};
+  b.onfocus=()=>{G.hover=p.id;updateHover();};
+  b.onpointerenter=e=>{if(G.s.scene==='home'&&e.pointerType!=='touch')G.cursorPoint={x:e.clientX,y:e.clientY};b.onfocus();};
   b.onpointerleave=b.onblur=()=>{if(G.hover===p.id){G.hover='';updateHover();}};
   b.ondragover=e=>e.preventDefault();
   b.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');if(has(id)){G.selected=id;activate(p.id);}};
@@ -318,16 +316,27 @@ function renderUI(){
  inspect.textContent=G.selected&&itemDefs[G.selected].kind==='document'?'Leer':'Examinar';
  $('inventory').hidden=!(G.inventoryOpen||G.dialog||G.selected);$('pocket').setAttribute('aria-expanded',String(!$('inventory').hidden));$('pocketCount').textContent=String(G.s.inv.length);$('held').hidden=!G.selected||G.busy||!!G.paper; if(G.selected)$('heldImage').src=icon(G.selected);
  $('pocketIcon').src=symbol('bag');$('leoBadge').src=portrait('leo');$('journal').disabled=G.busy||!!G.dialogueWalk;$('conversation').hidden=!G.dialog;$('replies').replaceChildren();$('dockLabel').textContent='';$('interlocutor').textContent=G.dialog?(['ensayo','decisión'].includes(G.dialog.npc)?'Tu decisión':G.dialog.npc):'';
- if(G.dialog)for(const o of G.dialog.options){const b=document.createElement('button'),meta=TOPICS[o.id]||[o.text,'talk'];b.dataset.choice=o.id;b.dataset.asked=String(!!G.s.topics?.[G.dialog.npc+':'+o.id]);b.className=o.exit?'topic goodbye':'topic';b.setAttribute('aria-label',meta[0]);b.setAttribute('title',meta[0]);if(o.label){
-   b.className+=' topic-text';
-   if(o.icon){
-    b.className+=' topic-action';
-    const picture=document.createElement('img');picture.src=topicImage(o.icon);picture.alt='';
-    const label=document.createElement('span');label.textContent=o.label;
-    b.append(picture,label);
-   }else b.textContent=o.label;
-  }else{const im=document.createElement('img');im.src=topicImage(meta[1]);im.alt='';b.append(im);}b.onpointerenter=b.onfocus=()=>{$('dockLabel').textContent=o.text;};b.onpointerleave=b.onblur=()=>{$('dockLabel').textContent='';};b.onclick=()=>choose(o.id);$('replies').append(b);}layout();positionSpeech();updateHover();updateHomeHint();save();}
-function updateHover(){const p=world().spots.find(v=>v.id===G.hover);$('hover').hidden=true;$('dockLabel').textContent=p&&!G.busy&&!G.dialog&&!G.paper?(G.selected?'Usar '+itemDefs[G.selected].name+' con '+p.name:isPassage(p)?p.verb+' '+p.name:p.name):G.selected&&!G.busy&&!G.dialog&&!G.paper?itemDefs[G.selected].name:'';}
+ if(G.dialog)for(const o of G.dialog.options){const b=document.createElement('button'),meta=TOPICS[o.id]||[o.text,'talk'];b.dataset.choice=o.id;b.dataset.asked=String(!!G.s.topics?.[G.dialog.npc+':'+o.id]);b.className=o.exit?'topic goodbye':'topic';b.setAttribute('aria-label',meta[0]);b.setAttribute('title',meta[0]);if(o.label){b.className+=' topic-text';b.textContent=o.label;}else{const im=document.createElement('img');im.src=topicImage(meta[1]);im.alt='';b.append(im);}b.onpointerenter=b.onfocus=()=>{$('dockLabel').textContent=o.text;};b.onpointerleave=b.onblur=()=>{$('dockLabel').textContent='';};b.onclick=()=>choose(o.id);$('replies').append(b);}layout();positionSpeech();
+ if(G.s.scene==='home'&&G.cursorPoint&&document.elementFromPoint){
+  const {x,y}=G.cursorPoint;
+  G.hover=document.elementFromPoint(x,y)?.closest('button.spot')?.dataset.id||'';
+ }
+ updateHover();updateHomeHint();save();}
+function moveActionLabel(){
+ const label=$('hover'),point=G.cursorPoint;
+ if(label.hidden||!point)return;
+ const {x,y}=point,b=geometry(),width=label.offsetWidth||120;
+ label.style.left=Math.max(6,Math.min(x+17,b.originX+b.width-width-8))+'px';
+ label.style.top=Math.max(5,y-24)+'px';
+}
+function updateHover(){
+ const p=world().spots.find(spot=>spot.id===G.hover);
+ const ready=!G.busy&&!G.dialog&&!G.paper&&!G.entrance&&!G.sceneFade&&!G.menuOpen&&!G.dialogueWalk;
+ const label=$('hover'),action=ready&&G.cursorPoint&&p?.actionLabel;
+ label.hidden=!action;
+ if(action){label.textContent=action;moveActionLabel();}
+ $('dockLabel').textContent=action?'':p&&ready?(G.selected?'Usar '+itemDefs[G.selected].name+' con '+p.name:isPassage(p)?p.verb+' '+p.name:p.name):G.selected&&ready?itemDefs[G.selected].name:'';
+}
 function point(e){const b=geometry();return {x:(e.clientX-b.originX-b.left)/b.scale,y:(e.clientY-b.originY-b.top)/b.scale,inside:e.clientY-b.originY<b.height};}
 function paintMouth(im,set,row,rest,k,dy,t){
  const v=[0,1,2,1,2,0,1,2][Math.floor(Math.max(0,t)/108)%8],m=MOUTHS[set]?.[row];
@@ -357,6 +366,7 @@ function paintEntranceDoor(leaf=false){const e=G.entrance;if(G.s.scene!=='outsid
 const PASSAGE_VERBS=new Set(['Entrar por','Volver por','Volver a','Continuar por','Seguir','Salir por']);
 function isPassage(p){return PASSAGE_VERBS.has(p.verb);}
 function actionKind(p){
+ if(p.cursor)return p.cursor;
  if(G.selected)return 'use';
  if(isPassage(p))return 'exit';
  if(p.role==='person')return 'talk';
@@ -390,13 +400,15 @@ const HOME = {
  tiltedFrame: [634, 100, 146, 155],
  drawer: [572, 357, 97, 21],
  door: [815, 101, 175, 352],
+ doorLeaf: [940, 119, 41, 332],
+ doorway: [830, 119, 110, 332],
  parrot: [410,291,67,179],
  floor: {
   polygon: [[33, 488], [445, 474], [776, 491], [966, 461], [980, 632], [30, 632]],
   far: 475, near: 640, min: .83, spawn: [160, 565],
   anchors: {
    homeEnvelope: [415, 506], homeRuler: [558, 502], homeKey: [800, 500],
-   homeFrame: [797, 496], homeDrawer: [699, 510], homeDoor: [898, 480],
+   homeFrame: [797, 496], homeDrawer: [699, 510], homeDoor: [918, 480], homeExit: [872, 480],
    homeParrot: [330, 515], homeWindow: [120, 497], homeCurtain: [166, 497], homeChair: [783, 505]
   }
  },
@@ -427,22 +439,61 @@ const HOME_SCENERY = [
  ['homeDesk','el escritorio',[470,344,279,42],'Aquí hago los deberes. En el cajón guardo la regla y lo que no quiero dejar encima de la mesa.']
 ];
 
+function homeWasInspected(id){
+ const s=G.s;
+ return !!(s.homeInspected?.[id]||{
+  homeEnvelope:s.homeEnvelopeSeen,
+  homeDrawer:s.homeDrawerTried||s.homeDrawerUnlocked||s.homeDrawerOpen,
+  homeFrame:s.homeFrameMoved||s.homeKeyTaken,
+  homeDoor:s.homeDoorOpen
+ }[id]);
+}
+
+function homeItemFits(id){
+ return G.selected==='homeKey'&&id==='homeDrawer'&&!G.s.homeDrawerOpen
+  ||G.selected==='homeRuler'&&id==='homeEnvelope'&&!G.s.homeLetterFound;
+}
+
+function homeActionAt(id){
+ const s=G.s;
+ if(G.selected){
+  if(!homeItemFits(id)||!homeWasInspected(id))return null;
+  return id==='homeDrawer'
+   ?{label:'Usar la llave',icon:'key',run:()=>{setSelection('');toggleHomeDrawer(true);}}
+   :{label:'Sacar el sobre',icon:'hand',run:recoverHomeEnvelope};
+ }
+ if(id==='homeExit'&&s.homeLetterFound)return {label:'Salir al teatro',icon:'exit',run:leaveHome};
+ if(!homeWasInspected(id))return null;
+ if(id==='homeFrame')return {label:s.homeFrameMoved?'Colocar el cuadro':'Mover el cuadro',icon:s.homeFrameMoved?'alignFrame':'moveFrame',run:toggleHomeFrame};
+ if(id==='homeDrawer')return {label:s.homeDrawerOpen?'Cerrar el cajón':'Abrir el cajón',icon:s.homeDrawerOpen?'closeDrawer':'openDrawer',run:toggleHomeDrawer};
+ if(id==='homeDoor')return {label:s.homeDoorOpen?'Cerrar la puerta':'Abrir la puerta',icon:s.homeDoorOpen?'closeDoor':'door',run:toggleHomeDoor};
+ if(id==='homeKey'||id==='homeRuler')return {label:id==='homeKey'?'Recoger la llave':'Recoger la regla',icon:'hand',run:()=>pickHomeItem(id)};
+ return null;
+}
+
+function homeSpot(id,name,rect,shape){
+ const action=homeActionAt(id);
+ const cursor=action?.icon??(G.selected&&!homeItemFits(id)?'use':'eye');
+ return part(id,name,...rect,{verb:cursor==='exit'?'Salir por':'Examinar',shape,cursor,actionLabel:action?.label});
+}
+
 function worldHome(){
  const s=G.s, complete=s.homeLetterFound;
  const spots=HOME_SCENERY.map(([id,name,rect,,shape])=>part(id,name,...rect,{verb:id==='homeNewspaper'?'Leer':'Examinar',shape}));
  const [px,py,pw,ph]=HOME.parrot;
  const pico=part('homeParrot','Pico',px,py,pw,ph*.68,{verb:'Hablar con',role:'person',ax:px+pw*.5,ay:py+ph,static:true});
- spots.push(pico,part('homeDoor','la puerta de casa',...HOME.door,{verb:'Examinar'}));
+ spots.push(pico,homeSpot('homeDoor','la puerta de casa',s.homeDoorOpen?HOME.doorLeaf:HOME.door));
+ if(s.homeDoorOpen)spots.push(homeSpot('homeExit','el umbral',HOME.doorway));
  spots.push(s.homeFrameMoved
-  ?part('homeFrame','el cuadro de la calle',...HOME.tiltedFrame,{verb:'Examinar',shape:'polygon(34% 2%,100% 27%,67% 99%,2% 74%)'})
-  :part('homeFrame','el cuadro de la calle',...HOME.frame,{verb:'Examinar'}));
+  ?homeSpot('homeFrame','el cuadro de la calle',HOME.tiltedFrame,'polygon(34% 2%,100% 27%,67% 99%,2% 74%)')
+  :homeSpot('homeFrame','el cuadro de la calle',HOME.frame));
  const [dx,dy,dw,dh]=HOME.drawer;
- spots.push(part('homeDrawer','el cajón',dx,dy,dw,s.homeDrawerOpen?dh+18:dh,{verb:'Examinar'}));
+ spots.push(homeSpot('homeDrawer','el cajón',[dx,dy,dw,s.homeDrawerOpen?dh+18:dh]));
  if(!complete){
   const [x,y,w,h]=HOME.envelope;
-  spots.push(part('homeEnvelope','el sobre',x,y+5,w,h-4,{verb:'Examinar'}));
-  if(s.homeFrameMoved&&!s.homeKeyTaken)spots.push(part('homeKey','la llave',...HOME.key,{verb:'Examinar'}));
-  if(s.homeDrawerOpen&&!has('homeRuler'))spots.push(part('homeRuler','la regla',...HOME.ruler,{verb:'Examinar'}));
+  spots.push(homeSpot('homeEnvelope','el sobre',[x,y+5,w,h-4]));
+  if(s.homeFrameMoved&&!s.homeKeyTaken)spots.push(homeSpot('homeKey','la llave',HOME.key));
+  if(s.homeDrawerOpen&&!has('homeRuler'))spots.push(homeSpot('homeRuler','la regla',HOME.ruler));
  }
  return {bg:'leo-house',spots,details:spots,objects:[],people:[pico]};
 }
@@ -461,7 +512,7 @@ function homeFeedback(text){
 
 function nextHomeHint(requested=false){
  const s=G.s, direct=requested||G.elapsed-G.homeHintAt>14;
- if(s.homeLetterFound)return 'Toca la puerta para salir hacia el teatro.';
+ if(s.homeLetterFound)return s.homeDoorOpen?'Pulsa en el umbral para salir al teatro.':'Abre la puerta para salir hacia el teatro.';
  if(G.selected==='homeRuler')return 'Busca un sitio por donde quepa la regla.';
  if(G.selected==='homeKey')return 'Prueba la llave en la cerradura del cajón.';
  if(has('homeRuler'))return G.inventoryOpen?'Toca la regla para seleccionarla.':'Abre el bolsillo para sacar la regla.';
@@ -496,15 +547,6 @@ function sayHome(text,after){
  G.homeAutoLineAt=G.elapsed+Math.min(5.5,Math.max(1.7,text.length*.046));
 }
 
-function homeChoice(id,label,icon,action){
- return {...option(id,label,action),label,icon};
-}
-
-function offerHomeActions(id,choices){
- const target=worldHome().spots.find(spot=>spot.id===id);
- if(target)dialog(target.name,choices,'object');
-}
-
 function talkToPico(){
  const choices=[
   {...option('picoLetter','¿Qué aviso tienes?',()=>{
@@ -524,34 +566,23 @@ function inspectHome(id){
  const s=G.s;
  const spot=worldHome().spots.find(p=>p.id===id);
  if(spot)G.facing=Math.sign(spot.x+spot.w/2-G.x)||G.facing;
- if(id==='homeEnvelope'){
-  s.homeEnvelopeSeen=true;
-  sayHome('No llego con la mano. Igual puedo sacarlo con algo fino.');
-  return;
- }
- if(id==='homeDrawer'){
-  s.homeDrawerTried=true;
-  const text=s.homeDrawerOpen?'El cajón está abierto.':s.homeDrawerUnlocked?'Ya he quitado el cierre.':'Está cerrado con llave.';
-  const action=s.homeDrawerOpen?'Cerrar el cajón':'Abrir el cajón';
-  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleDrawer',action,s.homeDrawerOpen?'closeDrawer':'openDrawer',()=>toggleHomeDrawer())]));
-  return;
- }
- if(id==='homeFrame'){
-  const text=s.homeFrameMoved?'El cuadro se ha quedado ladeado.':'Es la calle vista desde mi ventana. El marco está torcido.';
-  const action=s.homeFrameMoved?'Colocar el cuadro':'Mover el cuadro';
-  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleFrame',action,s.homeFrameMoved?'alignFrame':'moveFrame',toggleHomeFrame)]));
-  return;
- }
- if(id==='homeKey'||id==='homeRuler'){
-  const key=id==='homeKey';
-  const text=key?'Una llave de latón. Está colgada de un gancho.':'Mi regla de madera. Cabe por debajo del aparador.';
-  sayHome(text,()=>offerHomeActions(id,[homeChoice('pickHomeItem',key?'Recoger la llave':'Recoger la regla','hand',()=>pickHomeItem(id))]));
-  return;
- }
- if(id==='homeDoor'){
-  sayHome(s.homeDoorOpen?'La puerta de casa está abierta.':'La puerta de casa.',offerHomeDoor);
-  return;
- }
+ const finishExamining=()=>{
+  s.homeInspected||={};
+  s.homeInspected[id]=true;
+  if(id==='homeEnvelope')s.homeEnvelopeSeen=true;
+  if(id==='homeDrawer')s.homeDrawerTried=true;
+  renderUI();
+ };
+ const descriptions={
+  homeEnvelope:'No llego con la mano. Igual puedo sacarlo con algo fino.',
+  homeDrawer:s.homeDrawerOpen?'El cajón está abierto.':s.homeDrawerUnlocked?'Ya he quitado el cierre.':'Está cerrado con llave.',
+  homeFrame:s.homeFrameMoved?'El cuadro se ha quedado ladeado.':'Es la calle vista desde mi ventana. El marco está torcido.',
+  homeKey:'Una llave de latón. Está colgada de un gancho.',
+  homeRuler:'Mi regla de madera. Cabe por debajo del aparador.',
+  homeDoor:s.homeDoorOpen?'La puerta de casa está abierta.':'La puerta de casa.'
+ };
+ if(descriptions[id]){sayHome(descriptions[id],finishExamining);return;}
+ if(id==='homeExit'){sayHome('Aún tengo un rato antes de salir.');return;}
  const object=HOME_SCENERY.find(([spot])=>spot===id);
  if(object)sayHome(object[3]);
 }
@@ -580,18 +611,8 @@ function toggleHomeDrawer(unlock=false){
  });
 }
 
-function offerHomeDoor(){
- const s=G.s;
- const actions=[homeChoice('toggleDoor',s.homeDoorOpen?'Cerrar la puerta':'Abrir la puerta',s.homeDoorOpen?'closeDoor':'door',toggleHomeDoor)];
- if(s.homeDoorOpen&&s.homeLetterFound)actions.unshift(homeChoice('leaveHome','Salir al teatro','door',leaveHome));
- offerHomeActions('homeDoor',actions);
-}
-
 function toggleHomeDoor(){
- startCine('homeDoor',.52,()=>{
-  G.s.homeDoorOpen=!G.s.homeDoorOpen;
-  if(G.s.homeDoorOpen&&G.s.homeLetterFound)offerHomeDoor();
- });
+ startCine('homeDoor',.52,()=>{G.s.homeDoorOpen=!G.s.homeDoorOpen;});
 }
 
 function leaveHome(){
@@ -605,29 +626,18 @@ function pickHomeItem(id){
  homeFeedback(id==='homeKey'?'La llave ya está en el bolsillo.':'La regla ya está en el bolsillo.');
 }
 
-function useHomeItem(id,target){
+function recoverHomeEnvelope(){
  const s=G.s;
- if(id==='homeKey'&&target==='homeDrawer'&&!s.homeDrawerOpen){
-  if(s.homeDrawerTried)toggleHomeDrawer(true);
-  else{
-   s.homeDrawerTried=true;
-   sayHome('El cajón tiene una cerradura pequeña.',()=>offerHomeActions(target,[homeChoice('unlockDrawer','Usar la llave','homeKey',()=>toggleHomeDrawer(true))]));
-  }
-  return;
- }
- if(id==='homeRuler'&&target==='homeEnvelope'&&!s.homeLetterFound){
-  G.facing=Math.sign(HOME.envelope[0]+HOME.envelope[2]/2-G.x)||G.facing;
-  startCine('homeLetter',.66,()=>{
-   s.homeLetterFound=true;
-   G.inventoryOpen=false;
-   s.files=s.files.filter(item=>item!=='homeRuler');
-   remove('homeRuler');
-   add('invite');
-   openPaper('invite',()=>homeFeedback('Darío me espera en el Candilejas.'));
-  });
-  return;
- }
- sayHome('Aquí no necesito usar ese objeto.');
+ setSelection('');
+ G.facing=Math.sign(HOME.envelope[0]+HOME.envelope[2]/2-G.x)||G.facing;
+ startCine('homeLetter',.66,()=>{
+  s.homeLetterFound=true;
+  G.inventoryOpen=false;
+  s.files=s.files.filter(item=>item!=='homeRuler');
+  remove('homeRuler');
+  add('invite');
+  openPaper('invite',()=>homeFeedback('Darío me espera en el Candilejas.'));
+ });
 }
 
 function actHome(id){
@@ -636,11 +646,10 @@ function actHome(id){
   talkToPico();
   return;
  }
- if(G.selected){
-  const selected=G.selected;
-  setSelection('');
-  useHomeItem(selected,id);
-  return;
+ const action=homeActionAt(id);
+ if(action){action.run();return;}
+ if(G.selected&&!homeItemFits(id)){
+  setSelection('');sayHome('Aquí no necesito usar ese objeto.');return;
  }
  inspectHome(id);
 }
@@ -683,7 +692,7 @@ function paintHomeEnvelope(c,x,y,w,h){
  c.restore();
 }
 
-function cropHomePlate(image,x,y,w,h,dx,dy,dw=w,dh=h){
+function cropScenePlate(image,x,y,w,h,dx,dy,dw=w,dh=h){
  ctx.drawImage(image,x*image.naturalWidth/1000,y*image.naturalHeight/650,w*image.naturalWidth/1000,h*image.naturalHeight/650,dx,dy,dw,dh);
 }
 
@@ -726,24 +735,37 @@ function paintHomeFrame(bg){
  ctx.translate(x+w/2,y+2);
  ctx.rotate(.4*tilt);
  ctx.shadowColor='#3922168c';ctx.shadowBlur=6;ctx.shadowOffsetX=4;ctx.shadowOffsetY=3;
- cropHomePlate(bg,x,y,w,h,-w/2,-2);
+ cropScenePlate(bg,x,y,w,h,-w/2,-2);
  ctx.restore();
 }
 
 function paintHomeDrawer(bg){
- const opening=G.s.homeDrawerOpen?1-homeMotion('homeDrawer'):homeMotion('homeDrawer');
+ const progress=homeMotion('homeDrawer');
+ const opening=G.s.homeDrawerOpen?1-progress:progress;
  if(!opening)return;
  const [x,y,w,h]=HOME.drawer;
- const shift=17*opening;
- ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w+7*opening,y+shift+2);ctx.lineTo(x-7*opening,y+shift+2);ctx.closePath();
- const wood=ctx.createLinearGradient(0,y,0,y+shift+2);
- wood.addColorStop(0,'#2d170e');wood.addColorStop(1,'#9b5b32');
- ctx.fillStyle=wood;ctx.fill();ctx.strokeStyle='#59331e';ctx.stroke();
+ const depth=22*opening,spread=7*opening;
+ const frontX=x-spread,frontY=y+depth,frontW=w+2*spread;
+ ctx.save();
+ // The dark recess stays in the desk. The drawer box slides out in front of it.
+ ctx.fillStyle='#27180f';ctx.fillRect(x+1,y+1,w-2,h-2);
+ const floorShade=ctx.createLinearGradient(0,y,0,frontY+3);
+ floorShade.addColorStop(0,'#382214');floorShade.addColorStop(.45,'#7c4c2b');floorShade.addColorStop(1,'#b78353');
+ ctx.beginPath();ctx.moveTo(x+7,y+6);ctx.lineTo(x+w-7,y+6);
+ ctx.lineTo(frontX+frontW-7,frontY+4);ctx.lineTo(frontX+7,frontY+4);ctx.closePath();
+ ctx.save();ctx.clip();ctx.fillStyle=floorShade;ctx.fillRect(frontX,y,frontW,depth+6);
+ ctx.globalAlpha=.22;
+ cropScenePlate(bg,354,381,40,13,frontX,y,frontW,depth+6);
+ ctx.restore();
+ ctx.fillStyle='#a26a43';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+7,y+6);ctx.lineTo(frontX+7,frontY+4);ctx.lineTo(frontX,frontY);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#5e3823';ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w-7,y+6);ctx.lineTo(frontX+frontW-7,frontY+4);ctx.lineTo(frontX+frontW,frontY);ctx.closePath();ctx.fill();
  if(opening>.60&&!G.s.homeLetterFound&&!has('homeRuler')){
   const [rx,ry,rw,rh]=HOME.ruler;
   paintHomeRuler(ctx,rx,ry,rw,rh*.65,-.04);
  }
- cropHomePlate(bg,x,y,w,h,x-7*opening,y+shift,w+14*opening,h*.83);
+ cropScenePlate(bg,x,y,w,h,frontX,frontY,frontW,h*.82);
+ ctx.fillStyle='#e2ab6a88';ctx.fillRect(frontX,frontY,frontW,1.15);
+ ctx.restore();
 }
 
 function paintEnvelopeUnderDresser(){
@@ -760,15 +782,24 @@ function paintEnvelopeUnderDresser(){
 }
 
 function paintHomeDoor(bg){
- const open=G.s.homeDoorOpen?1-homeMotion('homeDoor'):homeMotion('homeDoor');
+ const progress=homeMotion('homeDoor');
+ const open=G.s.homeDoorOpen?1-progress:progress;
  if(!open)return;
  const [x,y,w,h]=[830,119,150,332],shift=w*.73*open;
- const corridor=ctx.createLinearGradient(x,y,x+w,y+h);
- corridor.addColorStop(0,'#2d251e');corridor.addColorStop(.72,'#56422f');corridor.addColorStop(1,'#291d16');
- ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle=corridor;ctx.fillRect(x,y,w,h);
- ctx.fillStyle='#755038';ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w,y+h-38);ctx.lineTo(x+31,y+h-20);ctx.closePath();ctx.fill();
+ const hall=images['home-landing'];
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+ ctx.fillStyle='#352920';ctx.fillRect(x,y,w,h);
+ if(hall?.naturalWidth)ctx.drawImage(hall,x,y,w,h);
+ const recess=ctx.createLinearGradient(x,y,x+w,y);
+ recess.addColorStop(0,'#21160ec7');recess.addColorStop(.12,'#20171136');recess.addColorStop(.82,'#1c130a1a');recess.addColorStop(1,'#19140bbd');
+ ctx.fillStyle=recess;ctx.fillRect(x,y,w,h);
+ const lintel=ctx.createLinearGradient(0,y,0,y+23);
+ lintel.addColorStop(0,'#17110fb3');lintel.addColorStop(1,'#17110f00');ctx.fillStyle=lintel;ctx.fillRect(x,y,w,23);
+ ctx.fillStyle='#6b4a31';ctx.fillRect(x,y+h-5,w,5);ctx.fillStyle='#ac794d';ctx.fillRect(x,y+h-5,w,1.3);
  ctx.save();ctx.translate(x+shift,y);ctx.transform(1,open*.105,0,1,0,-12*open);
- cropHomePlate(bg,x,y,w,h,0,0,w-shift,h);ctx.restore();ctx.restore();
+ ctx.fillStyle='#263a33';ctx.fillRect(-4*open,0,4*open,h);
+ ctx.fillStyle='#76634a';ctx.fillRect(-4*open,0,open,h);
+ cropScenePlate(bg,x,y,w,h,0,0,w-shift,h);ctx.restore();ctx.restore();
 }
 
 let picoBeaks;
@@ -1297,7 +1328,7 @@ function update(dt){if(G.menuOpen)return;if(G.sceneFade){G.elapsed+=dt;tickFade(
  if(!G.busy&&!G.dialog&&!G.paper&&!G.entrance&&G.route.length){const q=G.route[0],dx=q.x-G.x,dy=q.y-G.y,d=Math.hypot(dx,dy*1.25),scale=depthScale(G.y),remaining=G.route.reduce((n,p,i)=>n+Math.hypot(p.x-(i?G.route[i-1].x:G.x),(p.y-(i?G.route[i-1].y:G.y))*1.25),0),desired=Math.min(176*scale,Math.sqrt(Math.max(1,remaining)*640));G.speed=Math.min(desired,G.speed+dt*550);const step=Math.min(d,dt*G.speed);if(Math.abs(dx)>.1)G.facing=Math.sign(dx);if(d>.01){G.x+=dx/d*step;G.y+=dy/d*step;G.walkPhase+=step/(26*scale);}if(d-step<.3){G.x=q.x;G.y=q.y;G.route.shift();}if(!G.route.length){G.speed=0;if(G.dialogueWalk){const begin=G.dialogueWalk;G.dialogueWalk=null;begin();}else if(G.pending){const id=G.pending;G.pending=null;act(id);}renderUI();}}
  if(G.started&&G.s.scene==='home')updateHomeHint();
  if(G.started&&!G.busy&&!G.dialog&&!G.paper)layout();}
-$('stage').onpointermove=e=>{G.pointer=point(e);$('held').hidden=!G.selected||G.busy||!!G.paper;$('held').style.left=(e.clientX+18)+'px';$('held').style.top=(e.clientY+18)+'px';};$('stage').onpointerleave=()=>{$('held').hidden=true;};
+$('stage').onpointermove=e=>{G.pointer=point(e);if(G.s.scene==='home'&&e.pointerType!=='touch'){G.cursorPoint={x:e.clientX,y:e.clientY};moveActionLabel();}$('held').hidden=!G.selected||G.busy||!!G.paper;$('held').style.left=(e.clientX+18)+'px';$('held').style.top=(e.clientY+18)+'px';};$('stage').onpointerleave=()=>{$('held').hidden=true;G.cursorPoint=null;$('hover').hidden=true;};
 $('pocket').onclick=()=>{G.inventoryOpen=!G.inventoryOpen;if(G.s.scene==='home')resetHomeHint(2);renderUI();};$('inventoryEdge').onpointerenter=()=>{if(!G.busy&&!G.paper){G.inventoryOpen=true;renderUI();}};
 $('stage').oncontextmenu=e=>{e.preventDefault();if(G.selected&&!G.busy)setSelection('');else if(G.busy&&!G.entrance)nextLine();};
 $('map').onclick=e=>{if(e.target!==$('map')||G.paper||G.dialog||G.busy||G.entrance||G.dialogueWalk)return;const p=point(e),q=groundPoint(p);if(p.inside&&Math.hypot(q.x-p.x,q.y-p.y)<35){G.selected='';walkTo(q.x,q.y);renderUI();}};
@@ -2152,16 +2183,40 @@ function paintBallroomDoor3(e){
  ctx.drawImage(door,606,165,243,272);
  ctx.restore();
 }
+const OPEN_FIXTURES3={
+ cupboard:{area:[514,76,290,324],leaves:[[552,111,110,268,1],[662,111,112,268,-1]]},
+ hatch:{area:[230,266,126,113],leaves:[[248,283,88,77,1]]}
+};
+
+function paintOpenFixture3(bg,opened,kind,entrance){
+ const {area,leaves}=OPEN_FIXTURES3[kind];
+ const [x,y,w,h]=area;
+ const progress=entrance?.kind===kind?Math.min(1,entrance.time/entrance.duration):1;
+ if(!progress)return;
+ cropScenePlate(opened,x,y,w,h,x,y);
+ if(progress===1||!bg?.naturalWidth)return;
+ const sweep=1-Math.sin(progress*Math.PI/2);
+ for(const [left,top,width,height,side] of leaves){
+  const hinge=side===1?left:left+width;
+  const panelWidth=width*sweep;
+  ctx.save();ctx.translate(hinge,top);
+  ctx.transform(1,.085*progress*side,0,1,0,0);
+  if(panelWidth>2){
+   ctx.fillStyle='#3d2920';
+   ctx.fillRect(side===1?panelWidth:-panelWidth-3,0,3,height);
+  }
+  cropScenePlate(bg,left,top,width,height,side===1?0:-panelWidth,0,panelWidth,height);
+  ctx.restore();
+ }
+}
+
 function paint3(t){
  const w=world3(),e=G.entrance,s=G.s;
  const bg=images[w.bg],opening=w.bg==='wardrobe3'&&s.a3Cupboard?'cupboard':w.bg==='clockroom3'&&s.a3ClockKnown?'hatch':'';
  const opened=opening?images[w.bg+'-open']:null;
  ctx.clearRect(0,0,1000,650);
  if(bg?.complete)ctx.drawImage(bg,0,0,1000,650);
- if(opened?.complete){
-  ctx.save();ctx.globalAlpha=e?.kind===opening?Math.min(1,e.time/e.duration):1;
-  ctx.drawImage(opened,0,0,1000,650);ctx.restore();
- }
+ if(opened?.naturalWidth)paintOpenFixture3(bg,opened,opening,e);
  if(w.bg==='clockroom3'){paintExitDoor3(e);paintClockDetails3(e);}
  if(w.bg==='ballroom3')paintBallroomDoor3(e);
  const fallingRoll=e?.kind==='finale'&&e.time>6.36;
@@ -2437,7 +2492,7 @@ function showActEnd4(){G.endScreen=true;G.paper={id:'end4'};$('sheet').dataset.v
 
 // Directed transitions, existing-game edits and animated, skippable cutscenes.
 const MOVIES={"opening": {"title": "Antes de levantarse el telón", "shots": [{"bg": "exterior", "caption": "Un año antes, Mateo, el apuntador, murió en un incendio durante un ensayo. Darío dejó la marca de su hermano donde estaba.", "duration": 6, "actors": []}, {"bg": "forest", "caption": "Los cerditos ensayaban la carrera hasta la casa de ladrillo. Siempre llegaban los tres.", "duration": 5, "actors": [{"set": "pigs", "row": 0, "h": 170, "from": [570, 515], "to": [640, 510]}, {"set": "pigs", "row": 1, "h": 170, "from": [660, 520], "to": [730, 515]}]}, {"bg": "booth4", "caption": "Para reabrir el Candilejas, Inés exigió revisar las salidas. En la cabina ya esperaba una corrección sin firma.", "duration": 6, "actors": [], "monitor": ["REAPERTURA DEL CANDILEJAS", "Ensayo general", "Desenlace preparado"]}, {"bg": "exterior", "caption": "Darío había citado a Leo en la puerta. En su invitación decía: «Si me atasco, dame el pie».", "duration": 4, "actors": [{"set": "sprites-v2", "row": 0, "h": 245, "from": [-45, 580], "to": [425, 580]}]}]}, "forestmix": {"title": "Un cuento fuera de lugar", "shots": [{"bg": "crossroads", "caption": "A Pulgarcito le habían dado una capa, una cesta y el camino de otra persona.", "duration": 5, "actors": [{"set": "cast2", "row": 0, "h": 174, "from": [740, 500], "to": [650, 506]}]}, {"bg": "crossroads", "caption": "La urraca cumplía su orden. Cada vez quedaban menos migas para volver.", "duration": 5, "actors": [{"set": "cast2", "row": 0, "h": 174, "from": [650, 506], "to": [650, 506]}, {"set": "cast2", "row": 2, "h": 134, "from": [554, 485], "to": [482, 470]}], "trail": true}]}, "rewritten": {"title": "La página que cambió sola", "shots": [{"bg": "booth4", "caption": "La función había terminado con las puertas abiertas. En la cabina aún se imprimía el otro final.", "duration": 5, "actors": [], "monitor": ["CONTINUIDAD", "Resultado previsto: cerrado", "Observado: abierto"]}, {"bg": "ballroom3", "caption": "La noche del incendio, el parte también había descrito una escena que Darío no recordaba así.", "duration": 5, "actors": [{"set": "sprites-v2", "row": 2, "h": 250, "from": [786, 511], "to": [690, 520]}]}]}, "truth": {"title": "La misma mano", "shots": [{"bg": "forest", "caption": "En la casa, las dos órdenes separaban al Lobo de la señal correcta.", "duration": 3.5, "actors": []}, {"bg": "crossroads", "caption": "En el bosque, la orden de limpieza borraba el camino de vuelta.", "duration": 3.5, "actors": []}, {"bg": "ballroom3", "caption": "En el baile, bastaba una acotación para atrapar al príncipe.", "duration": 3.5, "actors": []}, {"bg": "booth4", "caption": "El registro mostraba ambas cosas: la alarma real y la orden que mantuvo cerrado el cerrojo.", "duration": 6, "actors": [], "monitor": ["PRIMER ENSAYO · MATEO", "Alarma de humo: real", "Cerrojo: mantener cerrado"]}]}};
-const EXIT_LINKS={home:{homeDoor:'outside'},outside:{sideDoor:'backstage'},backstage:{stageDoor:'forest',back:'outside'},forest:{back:'backstage',rearPassage:'rear'},rear:{back:'forest'},crossroads:{cottage:'cottage',bridge:'bridge'},cottage:{back:'crossroads'},bridge:{back:'crossroads',hutDoor:'hut2'},hut2:{back:'bridge'},ballroom3:{wardrobe3:'wardrobe3',clockroom3:'clockroom3'},wardrobe3:{back3:'ballroom3'},clockroom3:{back3:'ballroom3'},archive4:{booth4:'booth4'},booth4:{back4:'archive4'}};
+const EXIT_LINKS={home:{homeExit:'outside'},outside:{sideDoor:'backstage'},backstage:{stageDoor:'forest',back:'outside'},forest:{back:'backstage',rearPassage:'rear'},rear:{back:'forest'},crossroads:{cottage:'cottage',bridge:'bridge'},cottage:{back:'crossroads'},bridge:{back:'crossroads',hutDoor:'hut2'},hut2:{back:'bridge'},ballroom3:{wardrobe3:'wardrobe3',clockroom3:'clockroom3'},wardrobe3:{back3:'ballroom3'},clockroom3:{back3:'ballroom3'},archive4:{booth4:'booth4'},booth4:{back4:'archive4'}};
 function arrival(from,to){
  G.castArrival=null;
  if(!from||from===to){
