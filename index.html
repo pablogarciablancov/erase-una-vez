@@ -96,11 +96,14 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit
 .topic.topic-text:hover,.topic.topic-text:focus-visible{background:#ffefb6}
 #homeHint{position:absolute;z-index:5;pointer-events:none;left:50%;transform:translateX(-50%);bottom:calc(var(--dock-h) + 10px);margin:0;width:max-content;max-width:min(86%,550px);border:1px solid #d5ab7759;background:#17141aee;color:#fae4bd;border-radius:4px;padding:7px 12px;text-align:center;font:clamp(13px,1.8vw,16px)/1.35 Georgia,serif;box-shadow:0 3px 14px #0006}
 #pocket.home-pocket-cue{border-color:#e4bd73;box-shadow:0 0 0 2px #e4bd735e,0 0 16px #f4ce8394}
+#stage #subtitle.speaker-line{top:var(--speech-y);left:var(--speech-x);right:auto;bottom:auto;transform:translate(-50%,-100%);width:max-content;max-width:var(--speech-width);padding:3px 6px;background:none;color:#fff4d4;filter:drop-shadow(0 1px 3px #100a07);text-shadow:1px 1px 1px #110b08,-1px -1px 1px #110b08,0 2px 6px #000}
+#subtitle.speaker-line #who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#subtitle.speaker-line #line{font-size:clamp(15px,2.4vw,var(--dialogue-size,22px));line-height:1.24;margin:0}
 </style></head><body><main id="stage"><canvas id="scene" width="1000" height="650" aria-label="Escenario de la aventura"></canvas><div id="map"></div><p id="homeHint" role="status" hidden></p><div id="letterbox"></div><div id="sceneFadeOverlay" hidden></div><div id="movieTools" hidden><span id="movieTitle"></span><button id="movieNext">Siguiente plano</button><button id="movieSkip">Saltar cinemática</button></div><nav id="tools"><button id="journal" aria-label="Abrir el cuaderno de Leo" title="Cuaderno">▤</button><button id="restart" aria-label="Empezar otra partida" title="Otra partida">↺</button></nav><div id="inventoryEdge"></div><button id="pocket" aria-label="Abrir o cerrar el bolsillo" aria-expanded="false" title="Bolsillo"><img id="pocketIcon" alt=""><span id="pocketCount"></span></button><div id="inventory" hidden><div id="bag" role="group" aria-label="Objetos del bolsillo"></div><button id="inspectSelected" type="button" hidden>Examinar</button></div><div id="held" hidden><img id="heldImage" alt="Objeto seleccionado"></div><div id="hover" hidden></div><div id="subtitle" aria-live="polite" hidden><span id="who"></span><p id="line"></p></div><footer id="dock"><img id="leoBadge" alt="Leo"><span id="interlocutor"></span><section id="conversation" aria-label="Temas de conversación" hidden><div id="replies"></div></section><div id="dockLabel" aria-live="polite"></div></footer><div id="sheet" hidden><article id="paper" role="dialog" aria-modal="true" aria-labelledby="paperTitle"><button id="paperClose" aria-label="Volver a la escena">×</button><canvas id="paperArt" width="320" height="320"></canvas><span class="eyebrow" id="paperKind"></span><h2 id="paperTitle"></h2><div id="paperCopy"><p id="paperBody"></p><small id="paperNote"></small></div><div id="paperActions"></div></article></div><section id="cover" aria-label="Menú principal"><div id="menuContent"><div class="kicker">MISTERIO EN EL CANDILEJAS</div><h1>Érase<br><em>una vez</em></h1><p id="menuHeading"></p><nav id="menuActions" aria-label="Opciones de partida"></nav><p id="menuDetail"></p></div></section></main><script>
 const AUTHORING_ENABLED=false;
 let STUDIO_PATCH={};if(AUTHORING_ENABLED)try{const p=JSON.parse(localStorage.getItem('erase-studio-overrides-v1'));if(p&&p.version===1)STUDIO_PATCH=p;}catch{}function T(t){return typeof STUDIO_PATCH.texts?.[t]==='string'?STUDIO_PATCH.texts[t]:t;}function studioItemEdits(defs){for(const [id,edit] of Object.entries(STUDIO_PATCH.items||{}))if(Object.prototype.hasOwnProperty.call(defs,id))for(const field of ['name','text','note'])if(typeof edit[field]==='string')defs[id][field]=edit[field];return defs;}
 'use strict';
-const ART={"leo-house":"./leo-house.webp","exterior": "./exterior.webp", "backstage-clean": "./backstage-clean.webp", "sprites-v2": "./sprites-v2.webp", "newcast": "./newcast.webp", "props": "./props.webp", "items2": "./items2.webp", "evidence": "./evidence.webp", "animals": "./animals.webp", "actprops": "./actprops.webp", "pigs": "./pigs.webp", "forest": "./forest.webp", "rear": "./rear.webp", "props2": "./props2.webp", "crossroads": "./crossroads.webp", "cottage": "./cottage.webp", "cast2": "./cast2.webp", "bridge": "./bridge.webp", "cover": "./cover.webp", "hut2": "./hut2.webp", "clockroom3-shut": "./clockroom3-shut.webp", "wardrobe3-open": "./wardrobe3-open.webp", "ballroom3": "./ballroom3.webp", "clockroom3-open": "./clockroom3-open.webp", "clockroom3": "./clockroom3.webp", "cat3-slippers": "./cat3-slippers.webp", "props3": "./props3.webp", "cast3": "./cast3.webp", "ballroom3-shut": "./ballroom3-shut.webp", "wardrobe3": "./wardrobe3.webp", "props4": "./props4.webp", "archive4": "./archive4.webp", "booth4": "./booth4.webp"},LAYOUT={"sprites-v2": [[{"x": 109, "y": 10, "w": 87, "h": 239, "anchor": 149.93816155988858}, {"x": 364, "y": 10, "w": 88, "h": 239, "anchor": 405.88363636363636}, {"x": 621, "y": 10, "w": 87, "h": 239, "anchor": 662.0727424749164}, {"x": 847, "y": 11, "w": 137, "h": 235, "anchor": 913.1097159940209}, {"x": 1124, "y": 10, "w": 87, "h": 237, "anchor": 1166.4320190346702}, {"x": 1353, "y": 10, "w": 143, "h": 238, "anchor": 1420.6869706840391}], [{"x": 80, "y": 261, "w": 117, "h": 244, "anchor": 151.7201250300553}, {"x": 336, "y": 261, "w": 116, "h": 244, "anchor": 407.6780805401495}, {"x": 592, "y": 260, "w": 116, "h": 245, "anchor": 663.5890007365579}, {"x": 844, "y": 263, "w": 136, "h": 236, "anchor": 911.1171693735498}, {"x": 1101, "y": 259, "w": 109, "h": 244, "anchor": 1166.5173642030277}, {"x": 1355, "y": 262, "w": 131, "h": 241, "anchor": 1423.1378499176665}], [{"x": 116, "y": 518, "w": 80, "h": 239, "anchor": 151.20377604166666}, {"x": 372, "y": 518, "w": 80, "h": 239, "anchor": 407.29543245869775}, {"x": 629, "y": 518, "w": 79, "h": 239, "anchor": 663.3961588541666}, {"x": 848, "y": 519, "w": 134, "h": 238, "anchor": 912.5041559186013}, {"x": 1133, "y": 518, "w": 75, "h": 240, "anchor": 1166.1681801670904}, {"x": 1350, "y": 519, "w": 146, "h": 241, "anchor": 1418.3336204421475}], [{"x": 45, "y": 773, "w": 169, "h": 247, "anchor": 135.24279835390948}, {"x": 301, "y": 773, "w": 169, "h": 247, "anchor": 391.2091527069677}, {"x": 557, "y": 773, "w": 169, "h": 247, "anchor": 647.3353112133689}, {"x": 805, "y": 773, "w": 190, "h": 244, "anchor": 906.3931675519073}, {"x": 1082, "y": 772, "w": 153, "h": 246, "anchor": 1158.986529209622}, {"x": 1328, "y": 773, "w": 177, "h": 243, "anchor": 1423.0100515804788}]], "newcast": [[{"x": 108, "y": 4, "w": 125, "h": 250, "anchor": 172.17648105319338}, {"x": 357, "y": 3, "w": 124, "h": 252, "anchor": 421.21334753283634}, {"x": 607, "y": 3, "w": 125, "h": 252, "anchor": 670.9509279086367}, {"x": 821, "y": 2, "w": 157, "h": 251, "anchor": 900.6679850124896}, {"x": 1086, "y": 3, "w": 106, "h": 249, "anchor": 1131.1121611539418}, {"x": 1295, "y": 2, "w": 150, "h": 251, "anchor": 1368.3993260320135}], [{"x": 103, "y": 256, "w": 142, "h": 254, "anchor": 175.4940773512202}, {"x": 353, "y": 256, "w": 141, "h": 254, "anchor": 424.8030910131654}, {"x": 602, "y": 256, "w": 142, "h": 254, "anchor": 674.4542722198369}, {"x": 819, "y": 257, "w": 163, "h": 251, "anchor": 908.6483174835406}, {"x": 1068, "y": 257, "w": 150, "h": 251, "anchor": 1135.5110480437868}, {"x": 1295, "y": 257, "w": 164, "h": 252, "anchor": 1379.2943354313218}], [{"x": 113, "y": 515, "w": 113, "h": 251, "anchor": 170.23528213485434}, {"x": 363, "y": 516, "w": 113, "h": 250, "anchor": 419.9218654121497}, {"x": 610, "y": 515, "w": 112, "h": 251, "anchor": 666.8649036490365}, {"x": 823, "y": 516, "w": 156, "h": 250, "anchor": 911.1337515683814}, {"x": 1097, "y": 515, "w": 92, "h": 249, "anchor": 1139.0794991263833}, {"x": 1295, "y": 516, "w": 159, "h": 250, "anchor": 1385.5295508274232}], [{"x": 104, "y": 768, "w": 127, "h": 254, "anchor": 168.58615940781547}, {"x": 354, "y": 768, "w": 127, "h": 254, "anchor": 418.4613397623558}, {"x": 604, "y": 768, "w": 124, "h": 254, "anchor": 666.6857242461217}, {"x": 818, "y": 768, "w": 161, "h": 254, "anchor": 905.4603241422858}, {"x": 1100, "y": 768, "w": 89, "h": 254, "anchor": 1139.7747153984421}, {"x": 1295, "y": 768, "w": 159, "h": 255, "anchor": 1380.7634430586793}]], "props": [[{"x": 141, "y": 26, "w": 253, "h": 670, "anchor": 260.1371462264151}, {"x": 557, "y": 81, "w": 503, "h": 555, "anchor": 790.0853460998524}, {"x": 1114, "y": 196, "w": 483, "h": 353, "anchor": 1343.9321663588837}, {"x": 1636, "y": 173, "w": 528, "h": 391, "anchor": 1888.2531191212402}]], "items2": [[{"x": 22, "y": 39, "w": 408, "h": 376, "anchor": 220.6270450470641}, {"x": 462, "y": 64, "w": 409, "h": 314, "anchor": 676.0558275179669}, {"x": 975, "y": 13, "w": 325, "h": 419, "anchor": 1169.942202751518}, {"x": 1348, "y": 38, "w": 403, "h": 377, "anchor": 1549.218995320778}], [{"x": 11, "y": 490, "w": 429, "h": 354, "anchor": 222.0917892766256}, {"x": 485, "y": 455, "w": 352, "h": 410, "anchor": 673.1729498491272}, {"x": 924, "y": 456, "w": 384, "h": 397, "anchor": 1122.9199977975993}, {"x": 1334, "y": 500, "w": 430, "h": 321, "anchor": 1544.595340126337}]], "desk": [[{"x": 17, "y": 14, "w": 2134, "h": 697, "anchor": 1083.55983751867}]], "evidence": [[{"x": 37, "y": 65, "w": 434, "h": 414, "anchor": 243.19667893568598}, {"x": 513, "y": 80, "w": 493, "h": 372, "anchor": 759.0388572975901}, {"x": 1067, "y": 12, "w": 432, "h": 484, "anchor": 1268.3570617804444}], [{"x": 74, "y": 523, "w": 409, "h": 483, "anchor": 263.3498511564003}, {"x": 531, "y": 602, "w": 468, "h": 294, "anchor": 755.2719952867243}, {"x": 1071, "y": 538, "w": 405, "h": 458, "anchor": 1283.933017946985}]], "candil": [[{"x": 227, "y": 15, "w": 508, "h": 1507, "anchor": 503.0406540531724}]], "animals": [[{"x": 65, "y": 9, "w": 147, "h": 240, "anchor": 139.90686323338977}, {"x": 322, "y": 10, "w": 146, "h": 239, "anchor": 395.9473684210526}, {"x": 578, "y": 10, "w": 146, "h": 240, "anchor": 651.9410297345839}, {"x": 813, "y": 10, "w": 186, "h": 238, "anchor": 925.1709886547812}, {"x": 1107, "y": 10, "w": 148, "h": 238, "anchor": 1181.5742574257426}, {"x": 1339, "y": 10, "w": 171, "h": 237, "anchor": 1437.3945730898704}], [{"x": 71, "y": 265, "w": 137, "h": 238, "anchor": 143.0267170762445}, {"x": 327, "y": 265, "w": 137, "h": 238, "anchor": 399.13806158505804}, {"x": 583, "y": 265, "w": 137, "h": 238, "anchor": 655.3292667588983}, {"x": 810, "y": 266, "w": 171, "h": 239, "anchor": 892.827001913091}, {"x": 1087, "y": 265, "w": 137, "h": 242, "anchor": 1149.3600983203605}, {"x": 1321, "y": 266, "w": 168, "h": 240, "anchor": 1405.4275767918089}], [{"x": 66, "y": 517, "w": 136, "h": 239, "anchor": 137.81873511510983}, {"x": 322, "y": 517, "w": 136, "h": 239, "anchor": 393.8968253968254}, {"x": 578, "y": 516, "w": 136, "h": 240, "anchor": 649.9224160719007}, {"x": 810, "y": 520, "w": 160, "h": 236, "anchor": 896.0541942175548}, {"x": 1099, "y": 520, "w": 109, "h": 236, "anchor": 1149.787012987013}, {"x": 1321, "y": 522, "w": 162, "h": 234, "anchor": 1407.474493820668}], [{"x": 61, "y": 769, "w": 131, "h": 246, "anchor": 139.42124195380538}, {"x": 317, "y": 769, "w": 131, "h": 246, "anchor": 395.3176895306859}, {"x": 573, "y": 769, "w": 131, "h": 246, "anchor": 651.5038921587242}, {"x": 808, "y": 771, "w": 184, "h": 241, "anchor": 902.7031807854593}, {"x": 1101, "y": 770, "w": 123, "h": 242, "anchor": 1153.7485084071595}, {"x": 1318, "y": 771, "w": 186, "h": 241, "anchor": 1413.0502628120894}]], "pigs": [[{"x": 79, "y": 12, "w": 120, "h": 240, "anchor": 137.42059035277177}, {"x": 335, "y": 13, "w": 120, "h": 239, "anchor": 393.4290672451193}, {"x": 592, "y": 12, "w": 119, "h": 240, "anchor": 649.4415039768619}, {"x": 819, "y": 14, "w": 152, "h": 238, "anchor": 901.1500738067903}, {"x": 1108, "y": 15, "w": 107, "h": 237, "anchor": 1154.233392469939}, {"x": 1328, "y": 15, "w": 152, "h": 236, "anchor": 1411.20714879468}], [{"x": 80, "y": 265, "w": 119, "h": 242, "anchor": 138.96118411116146}, {"x": 337, "y": 265, "w": 118, "h": 242, "anchor": 395.01103552532123}, {"x": 592, "y": 265, "w": 119, "h": 242, "anchor": 651.0440775522569}, {"x": 818, "y": 265, "w": 153, "h": 242, "anchor": 900.6576383154418}, {"x": 1107, "y": 265, "w": 97, "h": 243, "anchor": 1152.0364210526316}, {"x": 1326, "y": 266, "w": 155, "h": 241, "anchor": 1410.4823570311141}], [{"x": 72, "y": 522, "w": 130, "h": 245, "anchor": 138.62121629058888}, {"x": 329, "y": 521, "w": 130, "h": 246, "anchor": 394.76613348041917}, {"x": 585, "y": 521, "w": 130, "h": 246, "anchor": 650.9117971334068}, {"x": 816, "y": 522, "w": 154, "h": 244, "anchor": 897.6831510540497}, {"x": 1103, "y": 522, "w": 104, "h": 245, "anchor": 1151.4747244393766}, {"x": 1326, "y": 522, "w": 155, "h": 244, "anchor": 1407.4599041533547}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "actprops": [[{"x": 77, "y": 37, "w": 412, "h": 457, "anchor": 324.4344061427871}, {"x": 559, "y": 119, "w": 422, "h": 290, "anchor": 769.3080404726963}, {"x": 1061, "y": 121, "w": 433, "h": 289, "anchor": 1276.9610477946733}], [{"x": 36, "y": 574, "w": 456, "h": 393, "anchor": 256.5119398856721}, {"x": 561, "y": 534, "w": 397, "h": 466, "anchor": 762.0561909327489}, {"x": 1036, "y": 702, "w": 484, "h": 129, "anchor": 1278.7623462594502}]], "cast2": [[{"x": 96, "y": 9, "w": 109, "h": 242, "anchor": 149.05016722408027}, {"x": 352, "y": 9, "w": 109, "h": 242, "anchor": 405.17580670799555}, {"x": 608, "y": 9, "w": 109, "h": 242, "anchor": 661.1538094480675}, {"x": 827, "y": 11, "w": 147, "h": 238, "anchor": 914.4876961829103}, {"x": 1121, "y": 12, "w": 92, "h": 237, "anchor": 1164.2289547716944}, {"x": 1330, "y": 11, "w": 147, "h": 238, "anchor": 1422.1919670442842}], [{"x": 89, "y": 264, "w": 120, "h": 245, "anchor": 150.5304633867277}, {"x": 345, "y": 264, "w": 120, "h": 245, "anchor": 406.54455728794164}, {"x": 601, "y": 265, "w": 120, "h": 244, "anchor": 662.5775171624714}, {"x": 812, "y": 265, "w": 162, "h": 244, "anchor": 895.3860852523272}, {"x": 1089, "y": 265, "w": 130, "h": 245, "anchor": 1153.6668884084484}, {"x": 1312, "y": 265, "w": 173, "h": 243, "anchor": 1407.660871062145}], [{"x": 76, "y": 530, "w": 137, "h": 232, "anchor": 155.54765484064941}, {"x": 332, "y": 530, "w": 137, "h": 232, "anchor": 411.4055965097036}, {"x": 588, "y": 530, "w": 137, "h": 232, "anchor": 667.449434815373}, {"x": 814, "y": 532, "w": 175, "h": 229, "anchor": 892.4920032976092}, {"x": 1095, "y": 532, "w": 132, "h": 230, "anchor": 1141.2666376685515}, {"x": 1311, "y": 532, "w": 191, "h": 229, "anchor": 1398.1580406654343}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "props2": [[{"x": 32, "y": 40, "w": 352, "h": 340, "anchor": 209.54014522551597}, {"x": 452, "y": 13, "w": 350, "h": 380, "anchor": 623.8989426822482}, {"x": 874, "y": 96, "w": 341, "h": 241, "anchor": 1040.368298455874}], [{"x": 80, "y": 429, "w": 257, "h": 392, "anchor": 209.42093063937725}, {"x": 436, "y": 495, "w": 371, "h": 260, "anchor": 648.0467532467533}, {"x": 870, "y": 427, "w": 346, "h": 401, "anchor": 1044.5885119412126}], [{"x": 25, "y": 906, "w": 374, "h": 290, "anchor": 211.6962257958648}, {"x": 441, "y": 859, "w": 366, "h": 369, "anchor": 617.8216695677055}, {"x": 854, "y": 923, "w": 377, "h": 257, "anchor": 1040.5684395394724}]], "cottage": [[{"x": 174, "y": 113, "w": 344, "h": 201}]], "cast3": [[{"x": 61, "y": 3, "w": 137, "h": 253, "anchor": 136.44905143751222}, {"x": 317, "y": 3, "w": 137, "h": 253, "anchor": 392.54410616705695}, {"x": 573, "y": 3, "w": 137, "h": 253, "anchor": 648.7346898845627}, {"x": 810, "y": 5, "w": 166, "h": 248, "anchor": 889.9721448467967}, {"x": 1091, "y": 7, "w": 120, "h": 248, "anchor": 1142.0346701164294}, {"x": 1329, "y": 7, "w": 155, "h": 246, "anchor": 1402.9188171030326}], [{"x": 45, "y": 260, "w": 156, "h": 250, "anchor": 137.99885763244325}, {"x": 302, "y": 260, "w": 155, "h": 250, "anchor": 394.2146439317954}, {"x": 557, "y": 260, "w": 156, "h": 250, "anchor": 650.5085060757684}, {"x": 800, "y": 265, "w": 186, "h": 245, "anchor": 881.7861497576989}, {"x": 1078, "y": 264, "w": 153, "h": 246, "anchor": 1133.5380964276792}, {"x": 1312, "y": 266, "w": 188, "h": 244, "anchor": 1395.6386705959399}], [{"x": 0, "y": 512, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 512, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 512, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 512, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 512, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 512, "w": 1, "h": 1, "anchor": 1408.0}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408.0}]], "props3": [[{"x": 132, "y": 79, "w": 169, "h": 283, "anchor": 215.13417602996256}, {"x": 448, "y": 82, "w": 345, "h": 278, "anchor": 693.5900394333285}, {"x": 896, "y": 9, "w": 352, "h": 405, "anchor": 1034.2141996189587}], [{"x": 21, "y": 548, "w": 369, "h": 145, "anchor": 192.12023072445362}, {"x": 425, "y": 473, "w": 397, "h": 363, "anchor": 606.2238841978287}, {"x": 851, "y": 468, "w": 382, "h": 339, "anchor": 1055.383546617916}], [{"x": 11, "y": 876, "w": 395, "h": 344, "anchor": 207.09296348083566}, {"x": 495, "y": 836, "w": 276, "h": 408, "anchor": 606.0655094519082}, {"x": 935, "y": 861, "w": 221, "h": 366, "anchor": 1044.9964270701976}]], "props4": [[{"x": 35, "y": 52, "w": 352, "h": 343, "anchor": 211.0}, {"x": 435, "y": 49, "w": 367, "h": 340, "anchor": 618.5}, {"x": 844, "y": 49, "w": 376, "h": 340, "anchor": 1032.0}], [{"x": 84, "y": 477, "w": 288, "h": 305, "anchor": 228.0}, {"x": 451, "y": 434, "w": 358, "h": 385, "anchor": 630.0}, {"x": 918, "y": 433, "w": 223, "h": 371, "anchor": 1029.5}], [{"x": 43, "y": 858, "w": 359, "h": 371, "anchor": 222.5}, {"x": 520, "y": 863, "w": 190, "h": 339, "anchor": 615.0}, {"x": 846, "y": 851, "w": 368, "h": 364, "anchor": 1030.0}]]}, $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');
+const ART={"home-pico":"./pico.webp","home-key":"./llave-cajon.webp","leo-house":"./leo-house.webp","exterior": "./exterior.webp", "backstage-clean": "./backstage-clean.webp", "sprites-v2": "./sprites-v2.webp", "newcast": "./newcast.webp", "props": "./props.webp", "items2": "./items2.webp", "evidence": "./evidence.webp", "animals": "./animals.webp", "actprops": "./actprops.webp", "pigs": "./pigs.webp", "forest": "./forest.webp", "rear": "./rear.webp", "props2": "./props2.webp", "crossroads": "./crossroads.webp", "cottage": "./cottage.webp", "cast2": "./cast2.webp", "bridge": "./bridge.webp", "cover": "./cover.webp", "hut2": "./hut2.webp", "clockroom3-shut": "./clockroom3-shut.webp", "wardrobe3-open": "./wardrobe3-open.webp", "ballroom3": "./ballroom3.webp", "clockroom3-open": "./clockroom3-open.webp", "clockroom3": "./clockroom3.webp", "cat3-slippers": "./cat3-slippers.webp", "props3": "./props3.webp", "cast3": "./cast3.webp", "ballroom3-shut": "./ballroom3-shut.webp", "wardrobe3": "./wardrobe3.webp", "props4": "./props4.webp", "archive4": "./archive4.webp", "booth4": "./booth4.webp"},LAYOUT={"sprites-v2": [[{"x": 109, "y": 10, "w": 87, "h": 239, "anchor": 149.93816155988858}, {"x": 364, "y": 10, "w": 88, "h": 239, "anchor": 405.88363636363636}, {"x": 621, "y": 10, "w": 87, "h": 239, "anchor": 662.0727424749164}, {"x": 847, "y": 11, "w": 137, "h": 235, "anchor": 913.1097159940209}, {"x": 1124, "y": 10, "w": 87, "h": 237, "anchor": 1166.4320190346702}, {"x": 1353, "y": 10, "w": 143, "h": 238, "anchor": 1420.6869706840391}], [{"x": 80, "y": 261, "w": 117, "h": 244, "anchor": 151.7201250300553}, {"x": 336, "y": 261, "w": 116, "h": 244, "anchor": 407.6780805401495}, {"x": 592, "y": 260, "w": 116, "h": 245, "anchor": 663.5890007365579}, {"x": 844, "y": 263, "w": 136, "h": 236, "anchor": 911.1171693735498}, {"x": 1101, "y": 259, "w": 109, "h": 244, "anchor": 1166.5173642030277}, {"x": 1355, "y": 262, "w": 131, "h": 241, "anchor": 1423.1378499176665}], [{"x": 116, "y": 518, "w": 80, "h": 239, "anchor": 151.20377604166666}, {"x": 372, "y": 518, "w": 80, "h": 239, "anchor": 407.29543245869775}, {"x": 629, "y": 518, "w": 79, "h": 239, "anchor": 663.3961588541666}, {"x": 848, "y": 519, "w": 134, "h": 238, "anchor": 912.5041559186013}, {"x": 1133, "y": 518, "w": 75, "h": 240, "anchor": 1166.1681801670904}, {"x": 1350, "y": 519, "w": 146, "h": 241, "anchor": 1418.3336204421475}], [{"x": 45, "y": 773, "w": 169, "h": 247, "anchor": 135.24279835390948}, {"x": 301, "y": 773, "w": 169, "h": 247, "anchor": 391.2091527069677}, {"x": 557, "y": 773, "w": 169, "h": 247, "anchor": 647.3353112133689}, {"x": 805, "y": 773, "w": 190, "h": 244, "anchor": 906.3931675519073}, {"x": 1082, "y": 772, "w": 153, "h": 246, "anchor": 1158.986529209622}, {"x": 1328, "y": 773, "w": 177, "h": 243, "anchor": 1423.0100515804788}]], "newcast": [[{"x": 108, "y": 4, "w": 125, "h": 250, "anchor": 172.17648105319338}, {"x": 357, "y": 3, "w": 124, "h": 252, "anchor": 421.21334753283634}, {"x": 607, "y": 3, "w": 125, "h": 252, "anchor": 670.9509279086367}, {"x": 821, "y": 2, "w": 157, "h": 251, "anchor": 900.6679850124896}, {"x": 1086, "y": 3, "w": 106, "h": 249, "anchor": 1131.1121611539418}, {"x": 1295, "y": 2, "w": 150, "h": 251, "anchor": 1368.3993260320135}], [{"x": 103, "y": 256, "w": 142, "h": 254, "anchor": 175.4940773512202}, {"x": 353, "y": 256, "w": 141, "h": 254, "anchor": 424.8030910131654}, {"x": 602, "y": 256, "w": 142, "h": 254, "anchor": 674.4542722198369}, {"x": 819, "y": 257, "w": 163, "h": 251, "anchor": 908.6483174835406}, {"x": 1068, "y": 257, "w": 150, "h": 251, "anchor": 1135.5110480437868}, {"x": 1295, "y": 257, "w": 164, "h": 252, "anchor": 1379.2943354313218}], [{"x": 113, "y": 515, "w": 113, "h": 251, "anchor": 170.23528213485434}, {"x": 363, "y": 516, "w": 113, "h": 250, "anchor": 419.9218654121497}, {"x": 610, "y": 515, "w": 112, "h": 251, "anchor": 666.8649036490365}, {"x": 823, "y": 516, "w": 156, "h": 250, "anchor": 911.1337515683814}, {"x": 1097, "y": 515, "w": 92, "h": 249, "anchor": 1139.0794991263833}, {"x": 1295, "y": 516, "w": 159, "h": 250, "anchor": 1385.5295508274232}], [{"x": 104, "y": 768, "w": 127, "h": 254, "anchor": 168.58615940781547}, {"x": 354, "y": 768, "w": 127, "h": 254, "anchor": 418.4613397623558}, {"x": 604, "y": 768, "w": 124, "h": 254, "anchor": 666.6857242461217}, {"x": 818, "y": 768, "w": 161, "h": 254, "anchor": 905.4603241422858}, {"x": 1100, "y": 768, "w": 89, "h": 254, "anchor": 1139.7747153984421}, {"x": 1295, "y": 768, "w": 159, "h": 255, "anchor": 1380.7634430586793}]], "props": [[{"x": 141, "y": 26, "w": 253, "h": 670, "anchor": 260.1371462264151}, {"x": 557, "y": 81, "w": 503, "h": 555, "anchor": 790.0853460998524}, {"x": 1114, "y": 196, "w": 483, "h": 353, "anchor": 1343.9321663588837}, {"x": 1636, "y": 173, "w": 528, "h": 391, "anchor": 1888.2531191212402}]], "items2": [[{"x": 22, "y": 39, "w": 408, "h": 376, "anchor": 220.6270450470641}, {"x": 462, "y": 64, "w": 409, "h": 314, "anchor": 676.0558275179669}, {"x": 975, "y": 13, "w": 325, "h": 419, "anchor": 1169.942202751518}, {"x": 1348, "y": 38, "w": 403, "h": 377, "anchor": 1549.218995320778}], [{"x": 11, "y": 490, "w": 429, "h": 354, "anchor": 222.0917892766256}, {"x": 485, "y": 455, "w": 352, "h": 410, "anchor": 673.1729498491272}, {"x": 924, "y": 456, "w": 384, "h": 397, "anchor": 1122.9199977975993}, {"x": 1334, "y": 500, "w": 430, "h": 321, "anchor": 1544.595340126337}]], "desk": [[{"x": 17, "y": 14, "w": 2134, "h": 697, "anchor": 1083.55983751867}]], "evidence": [[{"x": 37, "y": 65, "w": 434, "h": 414, "anchor": 243.19667893568598}, {"x": 513, "y": 80, "w": 493, "h": 372, "anchor": 759.0388572975901}, {"x": 1067, "y": 12, "w": 432, "h": 484, "anchor": 1268.3570617804444}], [{"x": 74, "y": 523, "w": 409, "h": 483, "anchor": 263.3498511564003}, {"x": 531, "y": 602, "w": 468, "h": 294, "anchor": 755.2719952867243}, {"x": 1071, "y": 538, "w": 405, "h": 458, "anchor": 1283.933017946985}]], "candil": [[{"x": 227, "y": 15, "w": 508, "h": 1507, "anchor": 503.0406540531724}]], "animals": [[{"x": 65, "y": 9, "w": 147, "h": 240, "anchor": 139.90686323338977}, {"x": 322, "y": 10, "w": 146, "h": 239, "anchor": 395.9473684210526}, {"x": 578, "y": 10, "w": 146, "h": 240, "anchor": 651.9410297345839}, {"x": 813, "y": 10, "w": 186, "h": 238, "anchor": 925.1709886547812}, {"x": 1107, "y": 10, "w": 148, "h": 238, "anchor": 1181.5742574257426}, {"x": 1339, "y": 10, "w": 171, "h": 237, "anchor": 1437.3945730898704}], [{"x": 71, "y": 265, "w": 137, "h": 238, "anchor": 143.0267170762445}, {"x": 327, "y": 265, "w": 137, "h": 238, "anchor": 399.13806158505804}, {"x": 583, "y": 265, "w": 137, "h": 238, "anchor": 655.3292667588983}, {"x": 810, "y": 266, "w": 171, "h": 239, "anchor": 892.827001913091}, {"x": 1087, "y": 265, "w": 137, "h": 242, "anchor": 1149.3600983203605}, {"x": 1321, "y": 266, "w": 168, "h": 240, "anchor": 1405.4275767918089}], [{"x": 66, "y": 517, "w": 136, "h": 239, "anchor": 137.81873511510983}, {"x": 322, "y": 517, "w": 136, "h": 239, "anchor": 393.8968253968254}, {"x": 578, "y": 516, "w": 136, "h": 240, "anchor": 649.9224160719007}, {"x": 810, "y": 520, "w": 160, "h": 236, "anchor": 896.0541942175548}, {"x": 1099, "y": 520, "w": 109, "h": 236, "anchor": 1149.787012987013}, {"x": 1321, "y": 522, "w": 162, "h": 234, "anchor": 1407.474493820668}], [{"x": 61, "y": 769, "w": 131, "h": 246, "anchor": 139.42124195380538}, {"x": 317, "y": 769, "w": 131, "h": 246, "anchor": 395.3176895306859}, {"x": 573, "y": 769, "w": 131, "h": 246, "anchor": 651.5038921587242}, {"x": 808, "y": 771, "w": 184, "h": 241, "anchor": 902.7031807854593}, {"x": 1101, "y": 770, "w": 123, "h": 242, "anchor": 1153.7485084071595}, {"x": 1318, "y": 771, "w": 186, "h": 241, "anchor": 1413.0502628120894}]], "pigs": [[{"x": 79, "y": 12, "w": 120, "h": 240, "anchor": 137.42059035277177}, {"x": 335, "y": 13, "w": 120, "h": 239, "anchor": 393.4290672451193}, {"x": 592, "y": 12, "w": 119, "h": 240, "anchor": 649.4415039768619}, {"x": 819, "y": 14, "w": 152, "h": 238, "anchor": 901.1500738067903}, {"x": 1108, "y": 15, "w": 107, "h": 237, "anchor": 1154.233392469939}, {"x": 1328, "y": 15, "w": 152, "h": 236, "anchor": 1411.20714879468}], [{"x": 80, "y": 265, "w": 119, "h": 242, "anchor": 138.96118411116146}, {"x": 337, "y": 265, "w": 118, "h": 242, "anchor": 395.01103552532123}, {"x": 592, "y": 265, "w": 119, "h": 242, "anchor": 651.0440775522569}, {"x": 818, "y": 265, "w": 153, "h": 242, "anchor": 900.6576383154418}, {"x": 1107, "y": 265, "w": 97, "h": 243, "anchor": 1152.0364210526316}, {"x": 1326, "y": 266, "w": 155, "h": 241, "anchor": 1410.4823570311141}], [{"x": 72, "y": 522, "w": 130, "h": 245, "anchor": 138.62121629058888}, {"x": 329, "y": 521, "w": 130, "h": 246, "anchor": 394.76613348041917}, {"x": 585, "y": 521, "w": 130, "h": 246, "anchor": 650.9117971334068}, {"x": 816, "y": 522, "w": 154, "h": 244, "anchor": 897.6831510540497}, {"x": 1103, "y": 522, "w": 104, "h": 245, "anchor": 1151.4747244393766}, {"x": 1326, "y": 522, "w": 155, "h": 244, "anchor": 1407.4599041533547}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "actprops": [[{"x": 77, "y": 37, "w": 412, "h": 457, "anchor": 324.4344061427871}, {"x": 559, "y": 119, "w": 422, "h": 290, "anchor": 769.3080404726963}, {"x": 1061, "y": 121, "w": 433, "h": 289, "anchor": 1276.9610477946733}], [{"x": 36, "y": 574, "w": 456, "h": 393, "anchor": 256.5119398856721}, {"x": 561, "y": 534, "w": 397, "h": 466, "anchor": 762.0561909327489}, {"x": 1036, "y": 702, "w": 484, "h": 129, "anchor": 1278.7623462594502}]], "cast2": [[{"x": 96, "y": 9, "w": 109, "h": 242, "anchor": 149.05016722408027}, {"x": 352, "y": 9, "w": 109, "h": 242, "anchor": 405.17580670799555}, {"x": 608, "y": 9, "w": 109, "h": 242, "anchor": 661.1538094480675}, {"x": 827, "y": 11, "w": 147, "h": 238, "anchor": 914.4876961829103}, {"x": 1121, "y": 12, "w": 92, "h": 237, "anchor": 1164.2289547716944}, {"x": 1330, "y": 11, "w": 147, "h": 238, "anchor": 1422.1919670442842}], [{"x": 89, "y": 264, "w": 120, "h": 245, "anchor": 150.5304633867277}, {"x": 345, "y": 264, "w": 120, "h": 245, "anchor": 406.54455728794164}, {"x": 601, "y": 265, "w": 120, "h": 244, "anchor": 662.5775171624714}, {"x": 812, "y": 265, "w": 162, "h": 244, "anchor": 895.3860852523272}, {"x": 1089, "y": 265, "w": 130, "h": 245, "anchor": 1153.6668884084484}, {"x": 1312, "y": 265, "w": 173, "h": 243, "anchor": 1407.660871062145}], [{"x": 76, "y": 530, "w": 137, "h": 232, "anchor": 155.54765484064941}, {"x": 332, "y": 530, "w": 137, "h": 232, "anchor": 411.4055965097036}, {"x": 588, "y": 530, "w": 137, "h": 232, "anchor": 667.449434815373}, {"x": 814, "y": 532, "w": 175, "h": 229, "anchor": 892.4920032976092}, {"x": 1095, "y": 532, "w": 132, "h": 230, "anchor": 1141.2666376685515}, {"x": 1311, "y": 532, "w": 191, "h": 229, "anchor": 1398.1580406654343}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408}]], "props2": [[{"x": 32, "y": 40, "w": 352, "h": 340, "anchor": 209.54014522551597}, {"x": 452, "y": 13, "w": 350, "h": 380, "anchor": 623.8989426822482}, {"x": 874, "y": 96, "w": 341, "h": 241, "anchor": 1040.368298455874}], [{"x": 80, "y": 429, "w": 257, "h": 392, "anchor": 209.42093063937725}, {"x": 436, "y": 495, "w": 371, "h": 260, "anchor": 648.0467532467533}, {"x": 870, "y": 427, "w": 346, "h": 401, "anchor": 1044.5885119412126}], [{"x": 25, "y": 906, "w": 374, "h": 290, "anchor": 211.6962257958648}, {"x": 441, "y": 859, "w": 366, "h": 369, "anchor": 617.8216695677055}, {"x": 854, "y": 923, "w": 377, "h": 257, "anchor": 1040.5684395394724}]], "cottage": [[{"x": 174, "y": 113, "w": 344, "h": 201}]], "cast3": [[{"x": 61, "y": 3, "w": 137, "h": 253, "anchor": 136.44905143751222}, {"x": 317, "y": 3, "w": 137, "h": 253, "anchor": 392.54410616705695}, {"x": 573, "y": 3, "w": 137, "h": 253, "anchor": 648.7346898845627}, {"x": 810, "y": 5, "w": 166, "h": 248, "anchor": 889.9721448467967}, {"x": 1091, "y": 7, "w": 120, "h": 248, "anchor": 1142.0346701164294}, {"x": 1329, "y": 7, "w": 155, "h": 246, "anchor": 1402.9188171030326}], [{"x": 45, "y": 260, "w": 156, "h": 250, "anchor": 137.99885763244325}, {"x": 302, "y": 260, "w": 155, "h": 250, "anchor": 394.2146439317954}, {"x": 557, "y": 260, "w": 156, "h": 250, "anchor": 650.5085060757684}, {"x": 800, "y": 265, "w": 186, "h": 245, "anchor": 881.7861497576989}, {"x": 1078, "y": 264, "w": 153, "h": 246, "anchor": 1133.5380964276792}, {"x": 1312, "y": 266, "w": 188, "h": 244, "anchor": 1395.6386705959399}], [{"x": 0, "y": 512, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 512, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 512, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 512, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 512, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 512, "w": 1, "h": 1, "anchor": 1408.0}], [{"x": 0, "y": 768, "w": 1, "h": 1, "anchor": 128.0}, {"x": 256, "y": 768, "w": 1, "h": 1, "anchor": 384.0}, {"x": 512, "y": 768, "w": 1, "h": 1, "anchor": 640.0}, {"x": 768, "y": 768, "w": 1, "h": 1, "anchor": 896.0}, {"x": 1024, "y": 768, "w": 1, "h": 1, "anchor": 1152.0}, {"x": 1280, "y": 768, "w": 1, "h": 1, "anchor": 1408.0}]], "props3": [[{"x": 132, "y": 79, "w": 169, "h": 283, "anchor": 215.13417602996256}, {"x": 448, "y": 82, "w": 345, "h": 278, "anchor": 693.5900394333285}, {"x": 896, "y": 9, "w": 352, "h": 405, "anchor": 1034.2141996189587}], [{"x": 21, "y": 548, "w": 369, "h": 145, "anchor": 192.12023072445362}, {"x": 425, "y": 473, "w": 397, "h": 363, "anchor": 606.2238841978287}, {"x": 851, "y": 468, "w": 382, "h": 339, "anchor": 1055.383546617916}], [{"x": 11, "y": 876, "w": 395, "h": 344, "anchor": 207.09296348083566}, {"x": 495, "y": 836, "w": 276, "h": 408, "anchor": 606.0655094519082}, {"x": 935, "y": 861, "w": 221, "h": 366, "anchor": 1044.9964270701976}]], "props4": [[{"x": 35, "y": 52, "w": 352, "h": 343, "anchor": 211.0}, {"x": 435, "y": 49, "w": 367, "h": 340, "anchor": 618.5}, {"x": 844, "y": 49, "w": 376, "h": 340, "anchor": 1032.0}], [{"x": 84, "y": 477, "w": 288, "h": 305, "anchor": 228.0}, {"x": 451, "y": 434, "w": 358, "h": 385, "anchor": 630.0}, {"x": 918, "y": 433, "w": 223, "h": 371, "anchor": 1029.5}], [{"x": 43, "y": 858, "w": 359, "h": 371, "anchor": 222.5}, {"x": 520, "y": 863, "w": 190, "h": 339, "anchor": 615.0}, {"x": 846, "y": 851, "w": 368, "h": 364, "anchor": 1030.0}]]}, $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');
 const EDIT_PREVIEW=AUTHORING_ENABLED&&!!window.location?.search?.includes('editMode=1');
 const STORE=EDIT_PREVIEW?'erase-preview-save-v1':'candilejas-act1-v1',SCENES=['home','outside','backstage','forest','rear','crossroads','cottage','bridge','hut2','ballroom3','wardrobe3','clockroom3','archive4','booth4'];
 let saved;try{saved=JSON.parse(localStorage.getItem(STORE));}catch{}
@@ -134,7 +137,7 @@ const MOUTHS={
   {x:176,y:45,rx:11,ry:7,offsets:[[0,0],[4,0],[12,-1]]}
  ],
  'sprites-v2':[
-  {x:165,y:56,rx:11,ry:8,offsets:[[0,0],[-2,-1],[0,0]]},
+  {x:163,y:56,rx:17,ry:13,offsets:[[0,0],[0,0],[0,0]]},
   {x:163,y:51,rx:11,ry:9,offsets:[[0,0],[-2,-1],[0,-1]]},
   {x:163,y:52,rx:10,ry:8,offsets:[[0,0],[0,-1],[0,-1]]},
   {x:156,y:51,rx:15,ry:8,offsets:[[0,0],[-3,-2],[-1,-1]]}
@@ -151,7 +154,7 @@ function drawItem(c,id,x,y,w,h,shadow=false){if(id==='homeKey'){paintHomeKey(c,x
 function icon(id){if(glyphs[id])return glyphs[id];const c=document.createElement('canvas');c.width=90;c.height=90;drawItem(c.getContext('2d'),id,5,5,80,80);return glyphs[id]=c.toDataURL();}
 function closeTalk(){G.dialog=null;$('subtitle').hidden=true;renderUI();}
 function option(id,text,action){return {id,text,action};}
-function dialog(npc,options){const person=world().people.find(p=>(p.speakerName||p.name)===npc);if(person)G.facing=Math.sign(person.ax-G.x)||G.facing;stopWalking();G.selected='';G.dialog={npc,options:[...options,{...option('goodbye','Voy a seguir mirando por aquí.',closeTalk),exit:true}]};G.busy=false;$('subtitle').hidden=true;renderUI();}
+function dialog(npc,options,kind='talk'){const person=world().people.find(p=>(p.speakerName||p.name)===npc);if(person)G.facing=Math.sign(person.ax-G.x)||G.facing;stopWalking();G.selected='';G.dialog={npc,kind,options:[...options,{...option('goodbye','Voy a seguir mirando por aquí.',closeTalk),exit:true}]};G.busy=false;$('subtitle').hidden=true;renderUI();}
 function reply(npc,text,after){speak(npc,text,()=>after?after():talk(npc));}
 function openPaper(id,after){
  const d=id==='invite'&&G.s.homeLetterFound?{...itemDefs.invite,text:HOME.invitation,note:''}:itemDefs[id];
@@ -180,7 +183,7 @@ function planRoute(from,to){const start=groundPoint(from),goal=groundPoint(to);i
 function stopWalking(){G.route=[];G.target=G.x;G.targetY=G.y;G.speed=0;G.pending=null;}
 function walkTo(x,y,pending=null){const start=groundPoint({x:G.x,y:G.y}),route=planRoute(start,{x,y});if(!route.length)return false;G.x=start.x;G.y=start.y;G.route=route;G.target=route[route.length-1].x;G.targetY=route[route.length-1].y;G.pending=pending;return true;}
 function approach(p){
- if(Number.isFinite(p.ax))return conversationMark(p);
+ if(Number.isFinite(p.ax)&&p.id!=='homeParrot')return conversationMark(p);
  const ed=STUDIO_PATCH.scenes?.[G.s.scene]?.elements?.[p.id];
  if(Number.isFinite(ed?.x))return groundPoint({x:p.x+p.w/2,y:p.y+p.h+24});
  const anchor=floor().anchors?.[p.id];
@@ -210,14 +213,14 @@ function conversationMark(speaker){
 function moving(){return G.route.length>0;}
 function actor(id,name,x,y,set,row,h=245){const ed=STUDIO_PATCH.scenes?.[G.s.scene]?.elements?.[id];if(ed){if(!(G.s.scene==='bridge'&&G.s.a2FarSide)){x=ed.ax??x;y=ed.ay??y;}h=ed.actorHeight??h;}const n=arrivalActor(id)||G.npcs[id];if(n?.scene===G.s.scene){x=n.x;y=n.y;}const scale=depthScale(y);return part(id,name,x-65*scale,y-h*.92*scale,130*scale,h*.92*scale,{role:'person',set,row,ax:x,ay:y,height:h,walking:!!n?.walking,opacity:n?.opacity,facing:n?.facing,walkPhase:n?.phase||0,verb:'Hablar con'});}
 function object(id,x,y,w,h,opts={}){return part(id,itemDefs[id]?.name||id,x,y,w,h,{role:'item',item:id,verb:'Examinar',...opts});}
-function activate(id){if(G.paper||G.entrance||G.sceneFade||G.movie)return;if(G.busy){nextLine();return;}if(G.dialog)return;const p=world().spots.find(v=>v.id===id);if(!p)return;G.hover='';const q=approach(p);if(Math.hypot(G.x-q.x,G.y-q.y)>(Number.isFinite(p.ax)?5:22)){walkTo(q.x,q.y,id);if(id==='homeDoor'&&G.s.homeLetterFound){updateHomeHint();return;}}else{stopWalking();act(id);}renderUI();}
+function activate(id){if(G.paper||G.entrance||G.sceneFade||G.movie)return;if(G.busy){nextLine();return;}if(G.dialog)return;const p=world().spots.find(v=>v.id===id);if(!p)return;G.hover='';const q=approach(p);if(Math.hypot(G.x-q.x,G.y-q.y)>(Number.isFinite(p.ax)?5:22)){walkTo(q.x,q.y,id);if(id==='homeDoor'&&exitDestination(id)&&!G.selected){updateHomeHint();return;}}else{stopWalking();act(id);}renderUI();}
 function symbol(id,color='#e7d0a4'){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(SYMBOLS[id]||SYMBOLS.theatre)+'</svg>');}
 function portrait(id){const key='face:'+id;if(glyphs[key])return glyphs[key];const v={cenicienta:['cast3',0],gato:['cast3',1],pulgarcito:['cast2',0],abuela:['cast2',1],urraca:['cast2',2],papa:['animals',0],mama:['animals',1],bebe:['animals',2],lobo:['animals',3],pig1:['pigs',0],pig2:['pigs',1],pig3:['pigs',2],leo:['sprites-v2',0],dario:['sprites-v2',2],aurelio:['sprites-v2',3],ines:['newcast',0],clara:['newcast',2],julian:['newcast',3],candil:['candil',0]}[id];if(!v)return symbol('talk');const c=document.createElement('canvas');c.width=90;c.height=90;const im=images[v[0]];if(im?.complete){if(v[0]==='candil')c.getContext('2d').drawImage(im,0,0,im.width,im.height,12,0,66,100);else c.getContext('2d').drawImage(im,106,v[1]*256,108,105,0,0,90,90);}return glyphs[key]=c.toDataURL();}
 function topicImage(key){return key.startsWith('face:')?portrait(key.slice(5)):itemDefs[key]?icon(key):symbol(key,key==='exit'?'#3f6338':'#64472f');}
-function choose(id){const d=G.dialog,o=d?.options.find(v=>v.id===id);if(!o)return;if(o.exit){closeTalk();return;}G.s.topics||={};G.s.topics[d.npc+':'+id]=true;G.dialog=null;G.selected='';save();speak('Leo',o.text,()=>{o.action();save();});}
+function choose(id){const d=G.dialog,o=d?.options.find(v=>v.id===id);if(!o)return;if(o.exit){closeTalk();return;}if(d.kind==='object'){closeTalk();o.action();return;}G.s.topics||={};G.s.topics[d.npc+':'+id]=true;G.dialog=null;G.selected='';save();speak('Leo',o.text,()=>{o.action();save();});}
 $('inspectSelected').onclick=()=>{if(G.selected&&!G.busy&&!G.paper)openPaper(G.selected);};
-function setSelection(id){G.selected=id;renderUI();if(G.s.scene==='home'){$('subtitle').hidden=true;if(id==='homeRuler')homeFeedback('Toca aquello con lo que quieras usar la regla.');else if(id==='homeKey')homeFeedback('Toca aquello con lo que quieras probar la llave.');else resetHomeHint();return;}if(id){$('who').textContent='LEO';$('line').textContent=itemDefs[id].name+'.';$('subtitle').hidden=false;}else $('subtitle').hidden=true;}
-function select(id){if(G.busy||G.paper||!has(id))return;if(G.selected&&combineStoryItems(G.selected,id))return;if(G.dialog){const target=NPC_IDS[G.dialog.npc];if(target){G.dialog=null;G.selected='';useItem(id,target);return;}}setSelection(G.selected===id?'':id);}
+function setSelection(id){G.selected=id;renderUI();if(G.s.scene==='home'){$('subtitle').hidden=true;if(id==='homeRuler')homeFeedback('Toca aquello con lo que quieras usar la regla.');else if(id==='homeKey')homeFeedback('Toca aquello con lo que quieras probar la llave.');else resetHomeHint();return;}if(id)stageCaption('Leo',itemDefs[id].name+'.');else $('subtitle').hidden=true;}
+function select(id){if(G.busy||G.paper||!has(id))return;if(G.selected&&combineStoryItems(G.selected,id))return;if(G.dialog?.kind==='object')closeTalk();if(G.dialog){const target=NPC_IDS[G.dialog.npc];if(target){G.dialog=null;G.selected='';useItem(id,target);return;}}setSelection(G.selected===id?'':id);}
 function geometry(){const b=$('stage').getBoundingClientRect(),dock=G.movie?0:b.height<=500&&b.width>b.height?72:b.width<=700?82:96,height=Math.max(1,b.height-dock),scale=Math.min(b.width/1000,height/650);return {...b,dock,height,scale,left:(b.width-1000*scale)/2,top:(height-650*scale)/2,originX:b.left,originY:b.top};}
 function layout(){const b=geometry();$('stage').style.setProperty('--dock-h',b.dock+'px');$('stage').style.setProperty('--left',b.left+'px');$('stage').style.setProperty('--top',b.top+'px');canvas.style||={};canvas.style.height=b.height+'px';$('map').style.height=b.height+'px';const coarse=!!window.matchMedia?.('(pointer: coarse)').matches,spots=world().spots;for(const el of $('map').children){const p=spots.find(p=>p.id===el.dataset.id);if(p){const width=Math.max(coarse?24:0,p.w*b.scale),height=Math.max(coarse?24:0,p.h*b.scale);Object.assign(el.style,{left:b.left+(p.x+p.w/2)*b.scale-width/2+'px',top:b.top+(p.y+p.h/2)*b.scale-height/2+'px',width:width+'px',height:height+'px'});}}}
 function renderUI(){
@@ -247,11 +250,11 @@ function renderUI(){
  inspect.textContent=G.selected&&itemDefs[G.selected].kind==='document'?'Leer':'Examinar';
  $('inventory').hidden=!(G.inventoryOpen||G.dialog||G.selected);$('pocket').setAttribute('aria-expanded',String(!$('inventory').hidden));$('pocketCount').textContent=String(G.s.inv.length);$('held').hidden=!G.selected||G.busy||!!G.paper; if(G.selected)$('heldImage').src=icon(G.selected);
  $('pocketIcon').src=symbol('bag');$('leoBadge').src=portrait('leo');$('journal').disabled=G.busy;$('conversation').hidden=!G.dialog;$('replies').replaceChildren();$('dockLabel').textContent='';$('interlocutor').textContent=G.dialog?(['ensayo','decisión'].includes(G.dialog.npc)?'Tu decisión':G.dialog.npc):'';
- if(G.dialog)for(const o of G.dialog.options){const b=document.createElement('button'),meta=TOPICS[o.id]||[o.text,'talk'];b.dataset.choice=o.id;b.dataset.asked=String(!!G.s.topics?.[G.dialog.npc+':'+o.id]);b.className=o.exit?'topic goodbye':'topic';b.setAttribute('aria-label',meta[0]);b.setAttribute('title',meta[0]);if(o.label){b.className+=' topic-text';b.textContent=o.label;}else{const im=document.createElement('img');im.src=topicImage(meta[1]);im.alt='';b.append(im);}b.onpointerenter=b.onfocus=()=>{$('dockLabel').textContent=o.text;};b.onpointerleave=b.onblur=()=>{$('dockLabel').textContent='';};b.onclick=()=>choose(o.id);$('replies').append(b);}layout();updateHover();updateHomeHint();save();}
+ if(G.dialog)for(const o of G.dialog.options){const b=document.createElement('button'),meta=TOPICS[o.id]||[o.text,'talk'];b.dataset.choice=o.id;b.dataset.asked=String(!!G.s.topics?.[G.dialog.npc+':'+o.id]);b.className=o.exit?'topic goodbye':'topic';b.setAttribute('aria-label',meta[0]);b.setAttribute('title',meta[0]);if(o.label){b.className+=' topic-text';b.textContent=o.label;}else{const im=document.createElement('img');im.src=topicImage(meta[1]);im.alt='';b.append(im);}b.onpointerenter=b.onfocus=()=>{$('dockLabel').textContent=o.text;};b.onpointerleave=b.onblur=()=>{$('dockLabel').textContent='';};b.onclick=()=>choose(o.id);$('replies').append(b);}layout();positionSpeech();updateHover();updateHomeHint();save();}
 function updateHover(){const p=world().spots.find(v=>v.id===G.hover);$('hover').hidden=true;$('dockLabel').textContent=p&&!G.busy&&!G.dialog&&!G.paper?(G.selected?'Usar '+itemDefs[G.selected].name+' con '+p.name:isPassage(p)?p.verb+' '+p.name:p.name):G.selected&&!G.busy&&!G.dialog&&!G.paper?itemDefs[G.selected].name:'';}
 function point(e){const b=geometry();return {x:(e.clientX-b.originX-b.left)/b.scale,y:(e.clientY-b.originY-b.top)/b.scale,inside:e.clientY-b.originY<b.height};}
 function paintMouth(im,set,row,rest,k,dy,t){
- const v=[0,1,2,1,0,1][Math.floor(t/125)%6],m=MOUTHS[set]?.[row];
+ const v=[0,1,2,1,2,0,1,2][Math.floor(Math.max(0,t)/108)%8],m=MOUTHS[set]?.[row];
  if(!v||!m)return;
  const [ox,oy]=m.offsets[v],cw=im.naturalWidth/6,ch=im.naturalHeight/4;
  const key=set+':'+row+':'+v;
@@ -272,7 +275,7 @@ function paintMouth(im,set,row,rest,k,dy,t){
  ctx.drawImage(layer,-m.rx,-m.ry,m.rx*2,m.ry*2);
  ctx.restore();
 }
-function paintLeo(t){const im=images['sprites-v2'];if(!im?.complete)return;const arriving=G.cinematicWalk?null:arrivalActor('leo');const walk=(arriving?.walking||G.cinematicWalk||moving()&&!G.busy)&&!G.freezeActors,col=walk?[3,4,5,4][Math.floor(arriving?.phase??G.walkPhase)%4]:0,b=LAYOUT['sprites-v2'][0][col],rest=LAYOUT['sprites-v2'][0][0],scale=G.freezeActors?1:depthScale(arriving?.y??G.y),k=(STUDIO_PATCH.scenes?.[G.s.scene]?.leoHeight||(G.s.scene==='home'?344:255))*.92*scale/rest.h;ctx.save();ctx.translate(arriving?.x??G.x,arriving?.y??G.y);ctx.fillStyle='#06132240';ctx.beginPath();ctx.ellipse(0,1,28*scale,3*scale,0,0,Math.PI*2);ctx.fill();ctx.scale(arriving?.facing??G.facing,1);ctx.drawImage(im,b.x,b.y,b.w,b.h,(b.x-b.anchor)*k,-b.h*k,b.w*k,b.h*k);if(G.busy&&G.speaking&&G.lineWho==='Leo'&&!walk)paintMouth(im,'sprites-v2',0,rest,k,-b.h*k,t);ctx.restore();}
+function paintLeo(t){const im=images['sprites-v2'];if(!im?.complete)return;const arriving=G.cinematicWalk?null:arrivalActor('leo');const walk=(arriving?.walking||G.cinematicWalk||moving()&&!G.busy)&&!G.freezeActors,col=walk?[3,4,5,4][Math.floor(arriving?.phase??G.walkPhase)%4]:0,b=LAYOUT['sprites-v2'][0][col],rest=LAYOUT['sprites-v2'][0][0],scale=G.freezeActors?1:depthScale(arriving?.y??G.y),k=leoHeight()*.92*scale/rest.h;ctx.save();ctx.translate(arriving?.x??G.x,arriving?.y??G.y);ctx.fillStyle='#06132240';ctx.beginPath();ctx.ellipse(0,1,28*scale,3*scale,0,0,Math.PI*2);ctx.fill();ctx.scale(arriving?.facing??G.facing,1);ctx.drawImage(im,b.x,b.y,b.w,b.h,(b.x-b.anchor)*k,-b.h*k,b.w*k,b.h*k);if(G.busy&&G.speaking&&G.lineWho==='Leo'&&!walk)paintMouth(im,'sprites-v2',0,rest,k,-b.h*k,(G.elapsed-G.lineStarted)*1000+120);ctx.restore();}
 function paintEntranceDoor(leaf=false){const e=G.entrance;if(G.s.scene!=='outside'||!['ines','dario'].includes(e?.kind))return;const open=e.kind==='dario'?Math.max(0,Math.min(1,(e.time-2.45)/.65,(4.4-e.time)/.5)):Math.max(0,Math.min(1,e.time/.7,(2.75-e.time)/.8));if(open<=0)return;const im=images.exterior;if(!im?.complete)return;ctx.save();const x=128,y=286,w=64,h=183;if(leaf){ctx.translate(x,y);ctx.transform(1-open*.73,-open*.10,0,1,0,0);ctx.drawImage(im,x/1000*im.naturalWidth,y/650*im.naturalHeight,w/1000*im.naturalWidth,h/650*im.naturalHeight,0,0,w,h);}else{const shade=ctx.createLinearGradient(x,y,x+w,y);shade.addColorStop(0,'#1c1520');shade.addColorStop(1,'#433121');ctx.fillStyle=shade;ctx.fillRect(x,y,w,h);ctx.fillStyle='#e7b46b22';ctx.fillRect(x+48,y+4,15,h-5);}ctx.restore();}
 
 const PASSAGE_VERBS=new Set(['Entrar por','Volver por','Volver a','Continuar por','Seguir','Salir por']);
@@ -306,18 +309,19 @@ const TOPICS={goodbye:['Seguir investigando','exit'],dario:['Darío','face:dario
 const HOME = {
  envelope: [337, 449, 34, 15],
  ruler: [588, 366, 60, 10],
- key: [761, 198, 16, 29],
+ key: [760, 195, 17, 37],
  frame: [679, 121, 102, 122],
  tiltedFrame: [634, 100, 146, 155],
  drawer: [572, 357, 97, 21],
  door: [815, 101, 175, 352],
+ parrot: [410,291,67,179],
  floor: {
   polygon: [[33, 488], [445, 474], [776, 491], [966, 461], [980, 632], [30, 632]],
   far: 475, near: 640, min: .83, spawn: [160, 565],
   anchors: {
    homeEnvelope: [415, 506], homeRuler: [558, 502], homeKey: [800, 500],
    homeFrame: [797, 496], homeDrawer: [699, 510], homeDoor: [898, 480],
-   homeWindow: [120, 497], homeCurtain: [166, 497], homeChair: [783, 505]
+   homeParrot: [330, 515], homeWindow: [120, 497], homeCurtain: [166, 497], homeChair: [783, 505]
   }
  },
  invitation: 'Leo:\n\nVen al Candilejas esta tarde. Te espero en la entrada.\n\nDarío'
@@ -350,19 +354,21 @@ const HOME_SCENERY = [
 function worldHome(){
  const s=G.s, complete=s.homeLetterFound;
  const spots=HOME_SCENERY.map(([id,name,rect,,shape])=>part(id,name,...rect,{verb:id==='homeNewspaper'?'Leer':'Examinar',shape}));
- spots.push(part('homeDoor','la puerta de casa',...HOME.door,{verb:complete?'Salir por':'Examinar'}));
+ const [px,py,pw,ph]=HOME.parrot;
+ const pico=part('homeParrot','Pico',px,py,pw,ph*.68,{verb:'Hablar con',role:'person',ax:px+pw*.5,ay:py+ph,static:true});
+ spots.push(pico,part('homeDoor','la puerta de casa',...HOME.door,{verb:'Examinar'}));
  spots.push(s.homeFrameMoved
   ?part('homeFrame','el cuadro de la calle',...HOME.tiltedFrame,{verb:'Examinar',shape:'polygon(34% 2%,100% 27%,67% 99%,2% 74%)'})
   :part('homeFrame','el cuadro de la calle',...HOME.frame,{verb:'Examinar'}));
  const [dx,dy,dw,dh]=HOME.drawer;
- spots.push(part('homeDrawer','el cajón',dx,dy,dw,s.homeDrawerOpen?dh+18:dh,{verb:s.homeDrawerOpen?'Examinar':'Probar'}));
+ spots.push(part('homeDrawer','el cajón',dx,dy,dw,s.homeDrawerOpen?dh+18:dh,{verb:'Examinar'}));
  if(!complete){
   const [x,y,w,h]=HOME.envelope;
   spots.push(part('homeEnvelope','el sobre',x,y+5,w,h-4,{verb:'Examinar'}));
-  if(s.homeFrameMoved&&!s.homeKeyTaken)spots.push(part('homeKey','la llave',...HOME.key,{verb:'Recoger'}));
-  if(s.homeDrawerOpen&&!has('homeRuler'))spots.push(part('homeRuler','la regla',...HOME.ruler,{verb:'Recoger'}));
+  if(s.homeFrameMoved&&!s.homeKeyTaken)spots.push(part('homeKey','la llave',...HOME.key,{verb:'Examinar'}));
+  if(s.homeDrawerOpen&&!has('homeRuler'))spots.push(part('homeRuler','la regla',...HOME.ruler,{verb:'Examinar'}));
  }
- return {bg:'leo-house',spots,details:spots,objects:[],people:[]};
+ return {bg:'leo-house',spots,details:spots,objects:[],people:[pico]};
 }
 
 function resetHomeHint(delay=16){
@@ -377,23 +383,25 @@ function homeFeedback(text){
  updateHomeHint();
 }
 
-function nextHomeHint(){
- const s=G.s, direct=G.elapsed-G.homeHintAt>14;
+function nextHomeHint(requested=false){
+ const s=G.s, direct=requested||G.elapsed-G.homeHintAt>14;
  if(s.homeLetterFound)return 'Toca la puerta para salir hacia el teatro.';
  if(G.selected==='homeRuler')return 'Busca un sitio por donde quepa la regla.';
  if(G.selected==='homeKey')return 'Prueba la llave en la cerradura del cajón.';
  if(has('homeRuler'))return G.inventoryOpen?'Toca la regla para seleccionarla.':'Abre el bolsillo para sacar la regla.';
  if(has('homeKey'))return G.inventoryOpen?'Toca la llave para seleccionarla.':'Abre el bolsillo para sacar la llave.';
  if(s.homeDrawerOpen)return 'Mira qué hay dentro del cajón abierto.';
- if(s.homeFrameMoved)return 'Mira bien la pared que ha quedado al descubierto.';
+ if(s.homeDrawerUnlocked)return 'Puedes volver a abrir el cajón del escritorio.';
+ if(s.homeFrameMoved&&!s.homeKeyTaken)return 'Mira bien la pared que ha quedado al descubierto.';
  if(s.homeDrawerTried)return direct?'Hay un cuadro torcido junto al escritorio.':'Mira qué hay colgado en la pared cerca del escritorio.';
  if(s.homeEnvelopeSeen)return direct?'Mira el cajón del escritorio.':'Busca por la habitación algo fino y largo.';
+ if(!s.homeBriefed)return 'Habla con Pico, el loro robótico. Tiene un aviso para ti.';
  return direct?'¿Qué asoma por debajo del aparador?':'Toca el suelo para caminar y los objetos para examinarlos.';
 }
 
 function updateHomeHint(){
  const home=G.s.scene==='home'&&G.started&&!G.menuOpen;
- const active=home&&!G.busy&&!G.paper&&!G.sceneFade&&!moving();
+ const active=home&&!G.busy&&!G.dialog&&!G.paper&&!G.sceneFade&&!moving();
  const needsPocket=home&&!G.s.homeLetterFound&&(has('homeRuler')||has('homeKey'))&&!G.inventoryOpen&&!G.selected;
  $('pocket').classList.toggle('home-pocket-cue',!!(active&&needsPocket));
  const hint=$('homeHint');
@@ -406,47 +414,129 @@ function updateHomeHint(){
  hint.hidden=!text;
 }
 
+function sayHome(text,after){
+ resetHomeHint();
+ speak('Leo',text,after);
+ G.homeAutoLineAt=G.elapsed+Math.min(5.5,Math.max(1.7,text.length*.046));
+}
+
+function homeChoice(id,label,action){
+ return {...option(id,label,action),label};
+}
+
+function offerHomeActions(id,choices){
+ const target=worldHome().spots.find(spot=>spot.id===id);
+ if(target)dialog(target.name,choices,'object');
+}
+
+function talkToPico(){
+ const choices=[
+  {...option('picoLetter','¿Qué aviso tienes?',()=>{
+   G.s.homeBriefed=true;
+   const notice=G.s.homeLetterFound?'Tu carta está a salvo. Darío te espera en el teatro.':'Darío te ha dejado una carta. La he visto deslizarse debajo del aparador.';
+   reply('Pico',notice,talkToPico);
+  }),label:'¿Qué aviso tienes?'},
+  {...option('picoName','¿Y tú cómo te llamas?',()=>reply('Pico','Pico, asistente doméstico. Traigo alas de serie. Lo de entenderte va por actualizaciones.',talkToPico)),label:'¿Cómo te llamas?'}
+ ];
+ if(G.s.homeBriefed&&!G.s.homeLetterFound){
+  choices.push({...option('picoHint','¿Me das una pista?',()=>reply('Pico',nextHomeHint(true),talkToPico)),label:'Pedir una pista'});
+ }
+ dialog('Pico',choices);
+}
+
 function inspectHome(id){
  const s=G.s;
+ const spot=worldHome().spots.find(p=>p.id===id);
+ if(spot)G.facing=Math.sign(spot.x+spot.w/2-G.x)||G.facing;
  if(id==='homeEnvelope'){
   s.homeEnvelopeSeen=true;
-  save();
-  homeFeedback('No llego con la mano. Igual puedo sacarlo con algo fino.');
+  sayHome('No llego con la mano. Igual puedo sacarlo con algo fino.');
   return;
  }
  if(id==='homeDrawer'){
-  if(!s.homeDrawerOpen)s.homeDrawerTried=true;
-  save();
-  homeFeedback(s.homeDrawerOpen?(has('homeRuler')?'El cajón ya está abierto.':'Ahí dentro está la regla.'):'Está cerrado con llave.');
+  s.homeDrawerTried=true;
+  const text=s.homeDrawerOpen?'El cajón está abierto.':s.homeDrawerUnlocked?'Ya he quitado el cierre.':'Está cerrado con llave.';
+  const action=s.homeDrawerOpen?'Cerrar el cajón':'Abrir el cajón';
+  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleDrawer',action,()=>toggleHomeDrawer())]));
   return;
  }
  if(id==='homeFrame'){
-  if(s.homeFrameMoved){homeFeedback(s.homeKeyTaken?'Es la calle vista desde mi ventana.':'Había algo colgado detrás del cuadro.');return;}
-  startCine('homeFrame',.45,()=>{
-   s.homeFrameMoved=true;
-   save();
-   homeFeedback('Estaba torcido. A ver qué hay detrás.');
-  });
+  const text=s.homeFrameMoved?'El cuadro se ha quedado ladeado.':'Es la calle vista desde mi ventana. El marco está torcido.';
+  const action=s.homeFrameMoved?'Colocar el cuadro':'Mover el cuadro';
+  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleFrame',action,toggleHomeFrame)]));
   return;
  }
- if(id==='homeKey'){homeFeedback('Una llave pequeña de latón, colgada de un gancho.');return;}
- if(id==='homeRuler'){homeFeedback('Mi regla de madera. Cabe por debajo del aparador.');return;}
- if(id==='homeDoor'){homeFeedback(s.homeLetterFound?'Por aquí se sale al Candilejas.':'Antes de salir voy a mirar el sobre.');return;}
+ if(id==='homeKey'||id==='homeRuler'){
+  const key=id==='homeKey';
+  const text=key?'Una llave de latón. Está colgada de un gancho.':'Mi regla de madera. Cabe por debajo del aparador.';
+  sayHome(text,()=>offerHomeActions(id,[homeChoice('pickHomeItem',key?'Recoger la llave':'Recoger la regla',()=>pickHomeItem(id))]));
+  return;
+ }
+ if(id==='homeDoor'){
+  sayHome(s.homeDoorOpen?'La puerta de casa está abierta.':'La puerta de casa.',offerHomeDoor);
+  return;
+ }
  const object=HOME_SCENERY.find(([spot])=>spot===id);
- if(object)homeFeedback(object[3]);
+ if(object)sayHome(object[3]);
+}
+
+function toggleHomeFrame(){
+ startCine('homeFrame',.45,()=>{
+  G.s.homeFrameMoved=!G.s.homeFrameMoved;
+  if(G.s.homeFrameMoved&&!G.s.homeKeyTaken&&!G.s.homeLetterFound)homeFeedback('Detrás del cuadro hay algo colgado.');
+ });
+}
+
+function toggleHomeDrawer(unlock=false){
+ const s=G.s;
+ if(!s.homeDrawerOpen&&!s.homeDrawerUnlocked&&!unlock){
+  sayHome('Necesito la llave para abrirlo.');
+  return;
+ }
+ startCine('homeDrawer',.48,()=>{
+  s.homeDrawerUnlocked=true;
+  s.homeDrawerOpen=!s.homeDrawerOpen;
+  if(unlock){
+   G.inventoryOpen=false;
+   s.files=s.files.filter(item=>item!=='homeKey');
+   remove('homeKey');
+  }
+ });
+}
+
+function offerHomeDoor(){
+ const s=G.s;
+ const actions=[homeChoice('toggleDoor',s.homeDoorOpen?'Cerrar la puerta':'Abrir la puerta',toggleHomeDoor)];
+ if(s.homeDoorOpen&&s.homeLetterFound)actions.unshift(homeChoice('leaveHome','Salir al teatro',leaveHome));
+ offerHomeActions('homeDoor',actions);
+}
+
+function toggleHomeDoor(){
+ startCine('homeDoor',.52,()=>{
+  G.s.homeDoorOpen=!G.s.homeDoorOpen;
+  if(G.s.homeDoorOpen&&G.s.homeLetterFound)offerHomeDoor();
+ });
+}
+
+function leaveHome(){
+ return startSceneFade(()=>enterScene('outside'));
+}
+
+function pickHomeItem(id){
+ if(id==='homeKey')G.s.homeKeyTaken=true;
+ G.inventoryOpen=false;
+ add(id);
+ homeFeedback(id==='homeKey'?'La llave ya está en el bolsillo.':'La regla ya está en el bolsillo.');
 }
 
 function useHomeItem(id,target){
  const s=G.s;
  if(id==='homeKey'&&target==='homeDrawer'&&!s.homeDrawerOpen){
-  startCine('homeDrawer',.48,()=>{
-   s.homeDrawerOpen=true;
-   G.inventoryOpen=false;
-   remove('homeKey');
-   s.files=s.files.filter(item=>item!=='homeKey');
-   save();
-   homeFeedback('Encaja. El cajón se ha abierto.');
-  });
+  if(s.homeDrawerTried)toggleHomeDrawer(true);
+  else{
+   s.homeDrawerTried=true;
+   sayHome('El cajón tiene una cerradura pequeña.',()=>offerHomeActions(target,[homeChoice('unlockDrawer','Usar la llave',()=>toggleHomeDrawer(true))]));
+  }
   return;
  }
  if(id==='homeRuler'&&target==='homeEnvelope'&&!s.homeLetterFound){
@@ -454,31 +544,28 @@ function useHomeItem(id,target){
   startCine('homeLetter',.66,()=>{
    s.homeLetterFound=true;
    G.inventoryOpen=false;
-   remove('homeRuler');
    s.files=s.files.filter(item=>item!=='homeRuler');
+   remove('homeRuler');
    add('invite');
-   openPaper('invite',()=>homeFeedback('Darío me espera en el Candilejas. Toca la puerta para salir.'));
+   openPaper('invite',()=>homeFeedback('Darío me espera en el Candilejas.'));
   });
   return;
  }
- homeFeedback('Aquí no necesito usar ese objeto.');
+ sayHome('Aquí no necesito usar ese objeto.');
 }
 
 function actHome(id){
+ if(id==='homeParrot'){
+  G.facing=Math.sign(HOME.parrot[0]+HOME.parrot[2]/2-G.x)||G.facing;
+  talkToPico();
+  return;
+ }
  if(G.selected){
   const selected=G.selected;
   setSelection('');
   useHomeItem(selected,id);
   return;
  }
- if(id==='homeKey'||id==='homeRuler'){
-  if(id==='homeKey')G.s.homeKeyTaken=true;
-  G.inventoryOpen=false;
-  add(id);
-  homeFeedback(id==='homeKey'?'Ya tienes la llave. La he guardado en el bolsillo.':'Ya tienes la regla. Abre el bolsillo para usarla.');
-  return;
- }
- if(id==='homeDoor'&&G.s.homeLetterFound){enterScene('outside');return;}
  inspectHome(id);
 }
 
@@ -498,16 +585,11 @@ function paintHomeRuler(c,x,y,w,h,angle){
 }
 
 function paintHomeKey(c,x,y,w,h){
- c.save();
- c.translate(x,y);
- c.scale(w/18,h/32);
- c.beginPath();
- c.ellipse(8,7,5.6,4.7,0,0,Math.PI*2);
- c.moveTo(8,11);c.lineTo(9,28);c.lineTo(15,28);c.lineTo(15,24);c.lineTo(12,24);
- c.strokeStyle='#4b2c1a';c.lineWidth=4.2;c.lineJoin='round';c.lineCap='round';c.stroke();
- c.strokeStyle='#d1a153';c.lineWidth=2.8;c.stroke();
- c.beginPath();c.moveTo(8,13);c.lineTo(9,25);c.strokeStyle='#f7d68c';c.lineWidth=.85;c.stroke();
- c.restore();
+ const art=images['home-key'];
+ if(!art?.naturalWidth)return;
+ const scale=Math.min(w/art.naturalWidth,h/art.naturalHeight);
+ const width=art.naturalWidth*scale,height=art.naturalHeight*scale;
+ c.drawImage(art,x+(w-width)/2,y+(h-height)/2,width,height);
 }
 
 function paintHomeEnvelope(c,x,y,w,h){
@@ -555,7 +637,7 @@ function paintWallBehindHomeFrame(bg,x,y,w,h){
 }
 
 function paintHomeFrame(bg){
- const tilt=G.s.homeFrameMoved?1:homeMotion('homeFrame');
+ const tilt=G.s.homeFrameMoved?1-homeMotion('homeFrame'):homeMotion('homeFrame');
  if(!tilt)return;
  const [x,y,w,h]=HOME.frame;
  paintWallBehindHomeFrame(bg,x,y,w,h);
@@ -573,7 +655,7 @@ function paintHomeFrame(bg){
 }
 
 function paintHomeDrawer(bg){
- const opening=G.s.homeDrawerOpen?1:homeMotion('homeDrawer');
+ const opening=G.s.homeDrawerOpen?1-homeMotion('homeDrawer'):homeMotion('homeDrawer');
  if(!opening)return;
  const [x,y,w,h]=HOME.drawer;
  const shift=17*opening;
@@ -581,7 +663,7 @@ function paintHomeDrawer(bg){
  const wood=ctx.createLinearGradient(0,y,0,y+shift+2);
  wood.addColorStop(0,'#2d170e');wood.addColorStop(1,'#9b5b32');
  ctx.fillStyle=wood;ctx.fill();ctx.strokeStyle='#59331e';ctx.stroke();
- if(G.s.homeDrawerOpen&&!G.s.homeLetterFound&&!has('homeRuler')){
+ if(opening>.60&&!G.s.homeLetterFound&&!has('homeRuler')){
   const [rx,ry,rw,rh]=HOME.ruler;
   paintHomeRuler(ctx,rx,ry,rw,rh*.65,-.04);
  }
@@ -601,6 +683,31 @@ function paintEnvelopeUnderDresser(){
  ctx.restore();
 }
 
+function paintHomeDoor(bg){
+ const open=G.s.homeDoorOpen?1-homeMotion('homeDoor'):homeMotion('homeDoor');
+ if(!open)return;
+ const [x,y,w,h]=[830,119,150,332],shift=w*.73*open;
+ const corridor=ctx.createLinearGradient(x,y,x+w,y+h);
+ corridor.addColorStop(0,'#2d251e');corridor.addColorStop(.72,'#56422f');corridor.addColorStop(1,'#291d16');
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle=corridor;ctx.fillRect(x,y,w,h);
+ ctx.fillStyle='#755038';ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w,y+h-38);ctx.lineTo(x+31,y+h-20);ctx.closePath();ctx.fill();
+ ctx.save();ctx.translate(x+shift,y);ctx.transform(1,open*.105,0,1,0,-12*open);
+ cropHomePlate(bg,x,y,w,h,0,0,w-shift,h);ctx.restore();ctx.restore();
+}
+
+function paintPico(t){
+ const art=images['home-pico'];
+ if(!art?.naturalWidth)return;
+ const [x,y,w,h]=HOME.parrot;
+ ctx.drawImage(art,x,y,w,h);
+ if(G.busy&&G.speaking&&G.lineWho==='Pico'){
+  ctx.save();
+  ctx.globalAlpha=.35+Math.abs(Math.sin(t/130))*.55;
+  ctx.shadowColor='#ffda8b';ctx.shadowBlur=6;ctx.fillStyle='#ffe2a3';
+  ctx.beginPath();ctx.ellipse(x+w*.238,y+h*.326,3.5,2.75,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+}
+
 function paintHome(t){
  const bg=images['leo-house'];
  ctx.clearRect(0,0,1000,650);
@@ -608,7 +715,9 @@ function paintHome(t){
   ctx.drawImage(bg,0,0,1000,650);
   paintHomeFrame(bg);
   paintHomeDrawer(bg);
+  paintHomeDoor(bg);
  }
+ paintPico(t);
  paintEnvelopeUnderDresser();
  paintLeo(t);
  const fade=Math.max(0,1-(G.elapsed-G.transition)/.45);
@@ -623,10 +732,10 @@ const FLOORS={
  rear:{polygon:[[52,494],[220,481],[490,482],[755,480],[930,500],[950,632],[45,632]],far:480,near:625,min:.68,spawn:[125,556],anchors:{back:[79,539],door:[622,491],bar:[623,491],hinges:[699,496],scrap:[596,495]}}
 };
 function stopVoice(){G.speaking=false;}
-function cancelSpeech(){G.token++;clearTimeout(G.timer);G.queue=[];G.busy=false;G.speaking=false;G.after=null;}
+function cancelSpeech(){G.homeAutoLineAt=0;G.token++;clearTimeout(G.timer);G.queue=[];G.busy=false;G.speaking=false;G.after=null;}
 function sequence(lines,after){cancelSpeech();stopWalking();G.dialog=null;G.queue=lines.map(l=>[...l]);G.after=after||null;G.busy=true;nextLine();}
 function speak(who,text,after){sequence([[who,text]],after);}
-function nextLine(){if(G.movie){nextMovieShot();return;}if(G.entrance)return;clearTimeout(G.timer);G.token++;if(!G.queue.length){G.busy=false;G.speaking=false;$('subtitle').hidden=true;const fn=G.after;G.after=null;renderUI();if(fn)fn();return;}const [who,text]=G.queue.shift();G.lineWho=who;G.lineStarted=G.elapsed;G.speaking=true;G.busy=true;$('who').textContent=who;$('line').textContent=text;$('subtitle').hidden=false;renderUI();}
+function nextLine(){if(G.movie){nextMovieShot();return;}if(G.entrance)return;G.homeAutoLineAt=0;clearTimeout(G.timer);G.token++;if(!G.queue.length){G.busy=false;G.speaking=false;$('subtitle').hidden=true;const fn=G.after;G.after=null;renderUI();if(fn)fn();return;}const [who,text]=G.queue.shift();G.busy=true;stageCaption(who,text);renderUI();}
 function question(){if(G.s.scene==='home')return G.s.homeLetterFound?'Darío me espera en la entrada del Candilejas.':G.s.homeEnvelopeSeen?'Tengo que sacar el sobre de debajo del aparador.':'Voy a echar un vistazo por casa.';if(G.s.act===4)return question4();if(G.s.act===3)return question3();if(G.s.act===2)return question2();const s=G.s;if(s.finished)return T('La primera historia está a salvo. La nota de Darío señala el acceso al bosque. El acto II continuará allí.');if(s.noteFound)return T('Darío encontró un final escrito antes del apagón. No se ha marchado: sigue investigando.');if(s.resolved)return T('El lobo ha respetado la señal. Una hoja se ha quedado en el alféizar de la casa de ladrillo: debo examinarla.');if(!s.forestSeen)return s.access?T('Darío ha desaparecido durante el apagón. Inés quiere mostrarme qué ha ocurrido en el escenario.'):T('Darío entró a ensayar. Hubo un apagón y tembló el teatro. Debo hablar con Inés en la entrada.');const goals=[];if(!s.pigsFree)goals.push(s.pigsHeard?T('Los cerditos están encerrados. El pestillo se mueve y se oye un golpe de madera.'):T('Hay ositos donde deberían estar los cerditos. Tengo que averiguar dónde están los verdaderos habitantes.'));if(!s.cueFixed)goals.push(s.compared?T('La tarjeta azul lleva la entrada que figura en el libro. El Lobo recibió otra.'):s.badcueTaken?(has('book')?T('Ya tengo dos versiones de la misma escena.'):T('La tarjeta del Lobo lleva una corrección. ¿Cómo era la escena antes?')):T('El lobo espera una señal que no parece correcta. Debo hablar con él.'));if(!s.bearsSafe)goals.push(s.pigsFree?T('Los cerditos han vuelto. Ya puedo convencer a los ositos para que esperen en bambalinas.'):T('Los ositos necesitan un lugar seguro antes de que entre el lobo.'));if(!goals.length)goals.push(T('Todos están preparados. Debo dar la entrada con la campanilla del lateral izquierdo.'));return goals.join('\n\n');}
 function journal(){if(G.busy||G.entrance)return;G.paper={id:'journal'};$('sheet').dataset.view='journal';$('paperKind').textContent='CUADERNO · ACTO '+romanAct();$('paperTitle').textContent='Lo que sé';$('paperBody').textContent=question()+'\n\n'+G.s.facts.slice(-8).join('\n\n');$('paperNote').textContent='';$('paperArt').hidden=true;$('paperActions').replaceChildren();paperButton('Cerrar el cuaderno',closePaper);if(theatreNotes().length)paperButton('Apuntes de teatro',showTheatreNotes);for(const id of G.s.files){if(!itemDefs[id])continue;paperButton(itemDefs[id].name,()=>openPaper(id,journal));}$('sheet').hidden=false;renderUI();}
 function paperButton(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;$('paperActions').append(b);return b;}
@@ -751,14 +860,14 @@ function useItem(id,target){if(puzzlePreflight(id,target))return;if(G.s.act===4)
  if(id==='hook'&&target==='brickDoor'){speak('Leo',T('Podría arrancar el pomo. Pero seguiríamos teniendo una barra detrás. El plano muestra un acceso por el lateral derecho.'));return;}
  if(id==='hook'&&target==='rack'){remove('hook');G.s.hookTaken=false;speak('Leo',T('Lo dejo en su soporte. Si lo necesito, puedo volver a cogerlo.'));return;}
  const who=Object.entries(NPC_IDS).find(([name,key])=>key===target)?.[0];speak(who||'Leo',id==='hook'?T('El gancho sirve para alcanzar una pieza del decorado. Aquí no veo nada que deba retirar.'):id==='badcue'?T('Necesito contrastar esta tarjeta con el libro de entradas de Inés.'):T('No veo qué relación tiene ese objeto con esto.'),()=>{if(who)talk(who);});}
-function enterScene(scene,intro=true){if(ACT4_SCENES.includes(scene))return enterScene4(scene,intro);if(ACT3_SCENES.includes(scene))return enterScene3(scene,intro);if(ACT2_SCENES.includes(scene))return enterScene2(scene,intro);const cameFrom=G.s.scene;cancelSpeech();G.s.scene=scene;G.entrance=null;G.npcs={};G.selected='';G.dialog=null;G.paper=null;G.endScreen=false;$('sheet').hidden=true;const spawn=FLOORS[scene].spawn;G.x=spawn[0];G.y=spawn[1];stopWalking();G.facing=1;arrival(cameFrom,scene);G.transition=G.elapsed;G.s.visited||=[];const first=!G.s.visited.includes(scene);if(first)G.s.visited.push(scene);save();renderUI();if(scene==='home'){G.inventoryOpen=false;resetHomeHint(7);renderUI();return;}if(G.s.noteFound&&!G.s.finished){openPaper('note',finishAct);return;}if(!intro)return;if(scene==='outside'&&!G.s.introSeen&&!G.s.cinematics?.includes('opening')){startMovie('opening',()=>enterScene('outside',true));return;}
+function enterScene(scene,intro=true){if(ACT4_SCENES.includes(scene))return enterScene4(scene,intro);if(ACT3_SCENES.includes(scene))return enterScene3(scene,intro);if(ACT2_SCENES.includes(scene))return enterScene2(scene,intro);const cameFrom=G.s.scene;cancelSpeech();G.s.scene=scene;G.entrance=null;G.npcs={};G.selected='';G.dialog=null;G.paper=null;G.endScreen=false;$('sheet').hidden=true;const spawn=FLOORS[scene].spawn;G.x=spawn[0];G.y=spawn[1];stopWalking();G.facing=1;arrival(cameFrom,scene);G.transition=G.elapsed;G.s.visited||=[];const first=!G.s.visited.includes(scene);if(first)G.s.visited.push(scene);save();renderUI();if(scene==='home'){G.inventoryOpen=false;resetHomeHint(7);renderUI();if(intro&&!G.s.homeGreeting&&!G.s.homeEnvelopeSeen&&!G.s.homeLetterFound){G.s.homeGreeting=true;speak('Pico','Leo, tengo un aviso para ti.');G.homeAutoLineAt=G.elapsed+2.65;}return;}if(G.s.noteFound&&!G.s.finished){openPaper('note',finishAct);return;}if(!intro)return;if(scene==='outside'&&!G.s.introSeen&&!G.s.cinematics?.includes('opening')){startMovie('opening',()=>enterScene('outside',true));return;}
  if(scene==='outside'&&!G.s.introSeen){G.s.introSeen=true;sequence([['Leo',G.s.homeLetterFound?T('¿No ibas a hacer de cerdito en el ensayo?'):T('En la invitación ponía que hacías de cerdito.')],['Darío',T('Quítale el barro a un cerdito, ponle una corona y, por lo visto, ya tienes príncipe.')],['Leo',T('¿Me has hecho venir para verte bailar?')],['Darío',T('Para que mires desde donde yo no puedo. He encontrado una página que aún no hemos ensayado. Si me atasco, dame el pie.')],['Leo',T('¿Como hacía Mateo?')],['Darío',T('Como hacía Mateo. Espérame aquí. Vuelvo enseguida.')]],()=>startCine('dario',DARIO_CUE.end));return;}
  if(scene==='outside'&&G.s.introSeen&&!G.s.darioGone){startCine('dario',DARIO_CUE.end);return;}
  if(scene==='forest'&&!G.s.forestSeen){G.s.forestSeen=true;fact(T('Tras el apagón, tres ositos ocupan las casas de los cerditos. Darío no está en el escenario.'));sequence([['Inés',T('Se apagaron las candilejas y alguien cambió a los cerditos por osos. A Darío lo oí correr hacia el escenario.')],['Osito',T('¿Tú sabes quién ha pedido tres camas? Porque hemos traído las nuestras y aquí solo veo paja.')],['Leo',T('Primero saco a los que faltan. Después averiguo quién le ha dado al Lobo permiso para soplar.')]]);return;}
  if(scene==='backstage'&&first&&!G.s.coatSeen){G.s.coatSeen=true;fact(T('La chaqueta de Darío sigue en bambalinas. Inés no lo ha visto salir.'));speak('Inés',T('La chaqueta de Darío sigue en la percha. El plano de las tres casas y mi libro de entradas están dentro del baúl.'));}
 }
 function inspectSpot(p){if(G.s.scene==='home'){if(p&&!G.busy&&!G.paper){if(G.selected)setSelection('');inspectHome(p.id);}return;}if(p&&!G.selected&&!G.busy&&!G.paper&&!G.dialog&&!G.entrance&&inspectScenery(p.id))return;if(G.s.act===4)return inspect4(p);if(G.s.act===3)return inspect3(p);if(G.s.act===2)return inspect2(p);if(!p||G.paper||G.busy||G.dialog||G.entrance)return;if(G.selected){setSelection('');return;}const d={bellOutside:T('La campanilla llama a quien esté dentro. El teatro ha temblado después de que entrara Darío.'),notice:T('El cartel anuncia «Érase una vez». Tres cerditos. Ningún príncipe y ningún oso.'),mainDoor:T('Darío ha entrado por aquí. La puerta lateral lleva a bambalinas.'),sideDoor:G.s.access?T('Inés me ha dejado pasar.'):T('La puerta de servicio está cerrada. Puedo llamar a la regidora.'),coat:T('La chaqueta de Darío. No se habría marchado sin ella. El bolsillo está vacío.'),straw:T('El puntal de la casa de paja está torcido. Si el lobo sopla con los ositos dentro, no llegarán a la casa fuerte.'),wood:T('La casa de madera tiene marcas de ensayo, pero sus cerditos no están.'),brickDoor:G.s.pigsFree?T('La casa fuerte está lista. Los cerditos deben refugiarse aquí antes de la señal.'):T('Se oyen golpes desde dentro. Hay que llamar y averiguar quién está atrapado.'),bar:T('Una barra atravesada por fuera. El extremo derecho sobresale de sus soportes. Queda una rendija entre la madera y el muro.'),door:G.s.pigsFree?T('La barra ya está apartada.'):T('El pestillo no está cerrado. Lo que impide salir es la barra exterior.'),rearPassage:T('El pasillo rodea la casa de ladrillo. Por aquí se llega a su puerta de servicio.'),trunk:T('«Frágil. Contiene una tormenta». Por el ruido, también contiene dos cucharas y un colador.'),masks:T('Risa y dolor: dos máscaras sobre el mismo escenario.'),hinges:T('Las bisagras giran. Se oye un golpe seco cuando alguien empuja la hoja desde dentro.'),rack:T('El soporte del gancho de tramoya. Puedo devolverlo después de usarlo.'),moon:T('Una luna pintada, suspendida de una cuerda. El bosque es un decorado, aunque los ositos no lo reconocen.')};speak('Leo',d[p.id]||itemDefs[p.item||p.id]?.text||p.name+'.');}
-function act(id){if(!G.selected&&inspectScenery(id))return;if(!G.sceneFade&&exitDestination(id)&&!G.selected){startSceneFade(()=>act(id));return;}if(G.s.scene==='home')return actHome(id);if(G.s.act===4)return act4(id);if(G.s.act===3)return act3(id);if(G.s.act===2)return act2(id);if(G.selected){const item=G.selected;useItem(item,id);return;}const npc=Object.entries(NPC_IDS).find(([name,key])=>key===id)?.[0];if(npc&&id!=='door'){talk(npc);return;}
+function act(id){if(!G.selected&&inspectScenery(id))return;if(G.s.scene==='home')return actHome(id);if(!G.sceneFade&&exitDestination(id)&&!G.selected){startSceneFade(()=>act(id));return;}if(G.s.act===4)return act4(id);if(G.s.act===3)return act3(id);if(G.s.act===2)return act2(id);if(G.selected){const item=G.selected;useItem(item,id);return;}const npc=Object.entries(NPC_IDS).find(([name,key])=>key===id)?.[0];if(npc&&id!=='door'){talk(npc);return;}
  if(id==='bellOutside'){summonInes();return;}
  if(id==='notice'){speak('Leo',T('«Érase una vez». Al pie del programa quedan tres palabras escritas a mano: «En memoria de Mateo».'));return;}
  if(id==='mainDoor'){speak('Leo',T('Darío ha entrado a revisar el reparto. La taquilla todavía tiene luz. Voy a llamar.'));return;}
@@ -804,11 +913,48 @@ const WOLF_CUE={
  wait:[820,536],brick:[826,481],finish:[607,550],
  approach:4.2,blow:5.88,smoke:6.62,impact:8.12,retreat:8.79,end:12.15
 };
-function stageCaption(who,text){
- $('who').textContent=who;
- if($('line').textContent!==text)$('line').textContent=text;
- $('subtitle').hidden=false;
+function leoHeight(){
+ return STUDIO_PATCH.scenes?.[G.s.scene]?.leoHeight||(G.s.scene==='home'?344:255);
 }
+
+function speechAnchor(){
+ if(G.movie)return null;
+ const name=G.lineWho.split(' · ')[0];
+ if(name==='Leo'){
+  const pose=arrivalActor('leo'),y=pose?.y??G.y;
+  return {x:pose?.x??G.x,y:y-leoHeight()*.92*depthScale(y)};
+ }
+ const person=world().people.find(p=>p.opacity!==0&&(p.speakerName||p.name)===name);
+ return person?{x:person.ax??(person.x+person.w/2),y:person.y}:null;
+}
+
+function positionSpeech(){
+ const subtitle=$('subtitle');
+ if(subtitle.hidden)return;
+ const anchor=speechAnchor();
+ subtitle.classList.toggle('speaker-line',!!anchor);
+ if(!anchor)return;
+ const b=geometry(),width=Math.min(370,Math.max(140,b.width-30),Math.max(140,b.scale*550));
+ const half=width/2+12;
+ const x=Math.max(half,Math.min(b.width-half,b.left+anchor.x*b.scale));
+ const y=Math.max(b.top+4+(subtitle.offsetHeight||38),b.top+anchor.y*b.scale-10);
+ subtitle.style.setProperty('--speech-width',width+'px');
+ subtitle.style.setProperty('--speech-x',x+'px');
+ subtitle.style.setProperty('--speech-y',y+'px');
+}
+
+function stageCaption(who,text){
+ if($('line').textContent!==text||G.lineWho!==who||$('subtitle').hidden){
+  G.lineWho=who;
+  G.lineStarted=G.elapsed;
+  G.speaking=true;
+  $('who').textContent=who;
+  $('line').textContent=text;
+ }
+ $('subtitle').hidden=false;
+ positionSpeech();
+}
+
 function captionForEntrance(e){
  const t=e.time;
  if(e.kind==='dario'){
@@ -928,7 +1074,7 @@ function updateLife(dt){
  const cast=world().people;
  const talking=G.busy||G.dialog||G.paper||cast.some(p=>p.id===G.pending);
  for(const p of cast){
-  if(p.role==='fixed'||arrivalActor(p.id))continue;
+  if(p.static||p.role==='fixed'||arrivalActor(p.id))continue;
   let n=G.npcs[p.id];
   if(!n||n.scene!==G.s.scene)n=G.npcs[p.id]={scene:G.s.scene,x:p.ax,y:p.ay,homeX:p.ax,homeY:p.ay,phase:0,facing:p.ax>G.x?-1:1,walking:false,wait:2.9+p.row*.7,turn:0};
   n.walking=false;
@@ -1018,7 +1164,8 @@ function paintStageShake(e){
  ctx.translate(500,325);ctx.scale(1+force*.025,1+force*.025);
  ctx.translate(-500+Math.sin(t*56)*9*force,-325+Math.sin(t*73)*5*force);
 }
-function update(dt){if(G.menuOpen)return;if(G.sceneFade){G.elapsed+=dt;tickFade(dt);return;}if(G.movie){G.elapsed+=dt;tickMovie(dt);return;}G.elapsed+=dt;updateEntrance(dt);updateCastArrival(dt);updateLife(dt);if(G.busy&&!G.entrance){const length=$('line').textContent.length;G.speaking=G.elapsed-G.lineStarted<Math.max(1.4,Math.min(6,length*.043));}
+function update(dt){if(G.menuOpen)return;if(G.sceneFade){G.elapsed+=dt;tickFade(dt);return;}if(G.movie){G.elapsed+=dt;tickMovie(dt);return;}G.elapsed+=dt;updateEntrance(dt);updateCastArrival(dt);updateLife(dt);if(G.busy&&!$('subtitle').hidden){const length=$('line').textContent.length;G.speaking=G.elapsed-G.lineStarted<Math.max(1.4,Math.min(6,length*.043));}
+ if(G.homeAutoLineAt&&G.elapsed>=G.homeAutoLineAt)nextLine();
  if(!G.busy&&!G.dialog&&!G.paper&&!G.entrance&&G.route.length){const q=G.route[0],dx=q.x-G.x,dy=q.y-G.y,d=Math.hypot(dx,dy*1.25),scale=depthScale(G.y),remaining=G.route.reduce((n,p,i)=>n+Math.hypot(p.x-(i?G.route[i-1].x:G.x),(p.y-(i?G.route[i-1].y:G.y))*1.25),0),desired=Math.min(176*scale,Math.sqrt(Math.max(1,remaining)*640));G.speed=Math.min(desired,G.speed+dt*550);const step=Math.min(d,dt*G.speed);if(Math.abs(dx)>.1)G.facing=Math.sign(dx);if(d>.01){G.x+=dx/d*step;G.y+=dy/d*step;G.walkPhase+=step/(26*scale);}if(d-step<.3){G.x=q.x;G.y=q.y;G.route.shift();}if(!G.route.length){G.speed=0;if(G.pending){const id=G.pending;G.pending=null;act(id);}renderUI();}}
  if(G.started&&G.s.scene==='home')updateHomeHint();
  if(G.started&&!G.busy&&!G.dialog&&!G.paper)layout();}
@@ -1030,7 +1177,7 @@ canvas.onclick=()=>{if(G.busy&&!G.entrance)nextLine();};$('subtitle').onclick=()
 $('restart').onclick=()=>{if(G.busy||G.entrance)return;G.paper={id:'restart'};$('sheet').hidden=false;$('paperKind').textContent='OTRA PARTIDA';$('paperTitle').textContent='Volver a la cita de Darío';$('paperBody').textContent=T('El acto I comenzará de nuevo. El progreso de la edición anterior se conserva por separado.');$('paperNote').textContent='';$('paperArt').hidden=true;$('paperActions').replaceChildren();paperButton('Empezar de nuevo',()=>{G.s=fresh();G.endScreen=false;closePaper();enterScene('outside');});paperButton('Seguir investigando',closePaper);renderUI();};
 window.onkeydown=e=>{if(e.key==='Escape'){if(G.entrance)return;if(G.paper){G.endScreen=false;closePaper();}else if(G.dialog)closeTalk();else{G.selected='';stopWalking();renderUI();}}else if((e.key===' '||e.key==='Enter')&&G.busy&&!G.entrance){e.preventDefault();nextLine();}};
 new ResizeObserver(layout).observe($('stage'));
-let lastFrame=0;function frame(now){const dt=Math.min(G.movie||G.sceneFade?1:.06,lastFrame?(now-lastFrame)/1000:0);lastFrame=now;update(dt);paint(now);requestAnimationFrame(frame);}
+let lastFrame=0;function frame(now){const dt=Math.min(G.movie||G.sceneFade?1:.06,lastFrame?(now-lastFrame)/1000:0);lastFrame=now;update(dt);paint(now);if(!$('subtitle').hidden)positionSpeech();requestAnimationFrame(frame);}
 ready.then(()=>{renderUI();paint(0);initMenu();});requestAnimationFrame(frame);
 
 // Act II: two parallel puzzle chains; no timers or irreversible wrong uses.
@@ -2232,18 +2379,18 @@ function updateCastArrival(dt){
 }
 function startSceneFade(action){if(G.sceneFade||G.movie||G.entrance||G.paper||G.dialog||G.busy)return false;stopWalking();G.sceneFade={time:0,switched:false,action};renderUI();return true;}
 function exitDestination(id){
- if(G.s.scene==='home'&&!G.s.homeLetterFound)return null;
+ if(G.s.scene==='home'&&(!G.s.homeLetterFound||!G.s.homeDoorOpen))return null;
  if(G.s.scene==='bridge'){
   if(G.s.a2FarSide&&id==='back')return null;
   if(id==='hutDoor'&&(!G.s.a2FarSide||!G.s.a2HutOpen))return null;
  }
  return EXIT_LINKS[G.s.scene]?.[id];
 }
-function fastExit(id){if(!exitDestination(id)||G.selected)return false;return startSceneFade(()=>act(id));}
+function fastExit(id){if(!exitDestination(id)||G.selected)return false;if(G.s.scene==='home')return leaveHome();return startSceneFade(()=>act(id));}
 function tickFade(dt){const f=G.sceneFade;if(!f)return;$('sceneFadeOverlay').hidden=false;if(!f.phase)f.phase='out';if(f.phase==='out'){f.time+=dt;$('sceneFadeOverlay').style.opacity=String(Math.min(1,f.time/.28));if(f.time>=.28)f.phase='black';return;}if(f.phase==='black'){f.switched=true;f.action();G.transition=G.elapsed-.45;f.phase='in';f.time=0;$('sceneFadeOverlay').style.opacity='1';return;}f.time+=dt;$('sceneFadeOverlay').style.opacity=String(Math.max(0,1-f.time/.28));if(f.time>=.28){G.sceneFade=null;$('sceneFadeOverlay').hidden=true;renderUI();}}
 function movieData(id){const base=MOVIES[id],patch=STUDIO_PATCH.movies?.[id];return {...base,shots:base.shots.map((s,i)=>({...s,...patch?.shots?.[i],duration:Math.max(1.5,Math.min(30,Number(patch?.shots?.[i]?.duration??s.duration)))}))};}
 function startMovie(id,after){if(!MOVIES[id]){after?.();return;}cancelSpeech();stopWalking();G.dialog=null;G.s.cinematics||=[];G.movie={id,data:movieData(id),shot:0,time:0,after};G.busy=true;$('stage').dataset.cinematic='true';$('movieTools').hidden=false;$('movieTitle').textContent=G.movie.data.title;$('subtitle').hidden=false;renderUI();showMovieCaption();}
-function showMovieCaption(){const m=G.movie;if(!m)return;$('who').textContent='';$('line').textContent=m.data.shots[m.shot].caption;$('subtitle').hidden=false;}
+function showMovieCaption(){const m=G.movie;if(!m)return;$('subtitle').classList.remove('speaker-line');$('who').textContent='';$('line').textContent=m.data.shots[m.shot].caption;$('subtitle').hidden=false;}
 function finishMovie(){const m=G.movie;if(!m)return;if(!G.s.cinematics.includes(m.id))G.s.cinematics.push(m.id);G.movie=null;G.busy=false;$('stage').dataset.cinematic='false';$('movieTools').hidden=true;$('subtitle').hidden=true;save();renderUI();m.after?.();}
 function nextMovieShot(){const m=G.movie;if(!m)return;m.shot++;m.time=0;if(m.shot>=m.data.shots.length)finishMovie();else showMovieCaption();}
 function tickMovie(dt){const m=G.movie;if(!m)return;m.time+=dt;if(m.time>=m.data.shots[m.shot].duration)nextMovieShot();}
