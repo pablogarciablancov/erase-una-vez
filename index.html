@@ -93,6 +93,10 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit
 }
 
 .topic.topic-text{flex:0 0 auto;width:auto;min-width:84px;min-height:44px;padding:4px 10px;color:#422813;border-color:#956a47;background:#fff0c348;font:700 15px/1.1 Georgia}
+.topic.topic-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding-inline:8px;white-space:nowrap}
+.topic.topic-action img{width:24px;height:24px;flex:none}
+#replies:has(.topic-action){justify-content:safe center}
+@media(max-width:700px){.topic.topic-action{font-size:13px}.topic.topic-action img{width:20px;height:20px}}
 .topic.topic-text:hover,.topic.topic-text:focus-visible{background:#ffefb6}
 #homeHint{position:absolute;z-index:5;pointer-events:none;left:50%;transform:translateX(-50%);bottom:calc(var(--dock-h) + 10px);margin:0;width:max-content;max-width:min(86%,550px);border:1px solid #d5ab7759;background:#17141aee;color:#fae4bd;border-radius:4px;padding:7px 12px;text-align:center;font:clamp(13px,1.8vw,16px)/1.35 Georgia,serif;box-shadow:0 3px 14px #0006}
 #pocket.home-pocket-cue{border-color:#e4bd73;box-shadow:0 0 0 2px #e4bd735e,0 0 16px #f4ce8394}
@@ -115,6 +119,11 @@ const SYMBOLS={
  bag:'<path d="M10 23h44v30H10zM23 23v-9h18v9M10 33q22 9 44 0M28 34h8v9h-8z"/>', 
  talk:'<path d="M10 15h44v30H32L20 55V45H10z"/><path d="M20 26h24M20 34h17"/>',
  door:'<path d="M14 54V9h28v45M22 54V16l20-7M32 34h1M5 54h49"/><path d="m47 23 10 9-10 9M40 32h17"/>',
+ closeDoor:'<path d="M13 54V9h29v45M11 54h35M32 32h3M55 32H45m5-5-5 5 5 5"/>',
+ openDrawer:'<path d="M9 29h46v16H9zM9 29l8-10h30l8 10M29 37h6m-3 10v12m-5-5 5 5 5-5"/>',
+ closeDrawer:'<path d="M9 31h46v16H9zM9 31l8-10h30l8 10M29 39h6m-3-19V7m-5 5 5-5 5 5"/>',
+ moveFrame:'<path d="m18 18 31 7-6 28-31-7zM20 39l7-7 5 7 6-4 3 8M13 22Q11 9 23 8h13m-4-4 4 4-4 4"/>',
+ alignFrame:'<path d="M15 22h34v28H15zM20 43l9-10 6 6 4-4 5 8M51 18Q46 8 33 8H22m4-4-4 4 4 4"/>',
  exit:'<path d="M43 10h13v44H43M33 18 12 32l21 14M13 32h34"/>',
  eye:'<path d="M5 32s11-16 27-16 27 16 27 16-11 16-27 16S5 32 5 32z"/><circle cx="32" cy="32" r="8"/>',
  hand:'<path d="M20 51 9 35q-2-6 4-6l8 6V13q4-6 7 0v15-18q4-5 7 0v18-15q5-4 7 2v15-10q6-3 7 3v18l-7 12z"/>',
@@ -309,7 +318,15 @@ function renderUI(){
  inspect.textContent=G.selected&&itemDefs[G.selected].kind==='document'?'Leer':'Examinar';
  $('inventory').hidden=!(G.inventoryOpen||G.dialog||G.selected);$('pocket').setAttribute('aria-expanded',String(!$('inventory').hidden));$('pocketCount').textContent=String(G.s.inv.length);$('held').hidden=!G.selected||G.busy||!!G.paper; if(G.selected)$('heldImage').src=icon(G.selected);
  $('pocketIcon').src=symbol('bag');$('leoBadge').src=portrait('leo');$('journal').disabled=G.busy||!!G.dialogueWalk;$('conversation').hidden=!G.dialog;$('replies').replaceChildren();$('dockLabel').textContent='';$('interlocutor').textContent=G.dialog?(['ensayo','decisión'].includes(G.dialog.npc)?'Tu decisión':G.dialog.npc):'';
- if(G.dialog)for(const o of G.dialog.options){const b=document.createElement('button'),meta=TOPICS[o.id]||[o.text,'talk'];b.dataset.choice=o.id;b.dataset.asked=String(!!G.s.topics?.[G.dialog.npc+':'+o.id]);b.className=o.exit?'topic goodbye':'topic';b.setAttribute('aria-label',meta[0]);b.setAttribute('title',meta[0]);if(o.label){b.className+=' topic-text';b.textContent=o.label;}else{const im=document.createElement('img');im.src=topicImage(meta[1]);im.alt='';b.append(im);}b.onpointerenter=b.onfocus=()=>{$('dockLabel').textContent=o.text;};b.onpointerleave=b.onblur=()=>{$('dockLabel').textContent='';};b.onclick=()=>choose(o.id);$('replies').append(b);}layout();positionSpeech();updateHover();updateHomeHint();save();}
+ if(G.dialog)for(const o of G.dialog.options){const b=document.createElement('button'),meta=TOPICS[o.id]||[o.text,'talk'];b.dataset.choice=o.id;b.dataset.asked=String(!!G.s.topics?.[G.dialog.npc+':'+o.id]);b.className=o.exit?'topic goodbye':'topic';b.setAttribute('aria-label',meta[0]);b.setAttribute('title',meta[0]);if(o.label){
+   b.className+=' topic-text';
+   if(o.icon){
+    b.className+=' topic-action';
+    const picture=document.createElement('img');picture.src=topicImage(o.icon);picture.alt='';
+    const label=document.createElement('span');label.textContent=o.label;
+    b.append(picture,label);
+   }else b.textContent=o.label;
+  }else{const im=document.createElement('img');im.src=topicImage(meta[1]);im.alt='';b.append(im);}b.onpointerenter=b.onfocus=()=>{$('dockLabel').textContent=o.text;};b.onpointerleave=b.onblur=()=>{$('dockLabel').textContent='';};b.onclick=()=>choose(o.id);$('replies').append(b);}layout();positionSpeech();updateHover();updateHomeHint();save();}
 function updateHover(){const p=world().spots.find(v=>v.id===G.hover);$('hover').hidden=true;$('dockLabel').textContent=p&&!G.busy&&!G.dialog&&!G.paper?(G.selected?'Usar '+itemDefs[G.selected].name+' con '+p.name:isPassage(p)?p.verb+' '+p.name:p.name):G.selected&&!G.busy&&!G.dialog&&!G.paper?itemDefs[G.selected].name:'';}
 function point(e){const b=geometry();return {x:(e.clientX-b.originX-b.left)/b.scale,y:(e.clientY-b.originY-b.top)/b.scale,inside:e.clientY-b.originY<b.height};}
 function paintMouth(im,set,row,rest,k,dy,t){
@@ -479,8 +496,8 @@ function sayHome(text,after){
  G.homeAutoLineAt=G.elapsed+Math.min(5.5,Math.max(1.7,text.length*.046));
 }
 
-function homeChoice(id,label,action){
- return {...option(id,label,action),label};
+function homeChoice(id,label,icon,action){
+ return {...option(id,label,action),label,icon};
 }
 
 function offerHomeActions(id,choices){
@@ -516,19 +533,19 @@ function inspectHome(id){
   s.homeDrawerTried=true;
   const text=s.homeDrawerOpen?'El cajón está abierto.':s.homeDrawerUnlocked?'Ya he quitado el cierre.':'Está cerrado con llave.';
   const action=s.homeDrawerOpen?'Cerrar el cajón':'Abrir el cajón';
-  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleDrawer',action,()=>toggleHomeDrawer())]));
+  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleDrawer',action,s.homeDrawerOpen?'closeDrawer':'openDrawer',()=>toggleHomeDrawer())]));
   return;
  }
  if(id==='homeFrame'){
   const text=s.homeFrameMoved?'El cuadro se ha quedado ladeado.':'Es la calle vista desde mi ventana. El marco está torcido.';
   const action=s.homeFrameMoved?'Colocar el cuadro':'Mover el cuadro';
-  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleFrame',action,toggleHomeFrame)]));
+  sayHome(text,()=>offerHomeActions(id,[homeChoice('toggleFrame',action,s.homeFrameMoved?'alignFrame':'moveFrame',toggleHomeFrame)]));
   return;
  }
  if(id==='homeKey'||id==='homeRuler'){
   const key=id==='homeKey';
   const text=key?'Una llave de latón. Está colgada de un gancho.':'Mi regla de madera. Cabe por debajo del aparador.';
-  sayHome(text,()=>offerHomeActions(id,[homeChoice('pickHomeItem',key?'Recoger la llave':'Recoger la regla',()=>pickHomeItem(id))]));
+  sayHome(text,()=>offerHomeActions(id,[homeChoice('pickHomeItem',key?'Recoger la llave':'Recoger la regla','hand',()=>pickHomeItem(id))]));
   return;
  }
  if(id==='homeDoor'){
@@ -565,8 +582,8 @@ function toggleHomeDrawer(unlock=false){
 
 function offerHomeDoor(){
  const s=G.s;
- const actions=[homeChoice('toggleDoor',s.homeDoorOpen?'Cerrar la puerta':'Abrir la puerta',toggleHomeDoor)];
- if(s.homeDoorOpen&&s.homeLetterFound)actions.unshift(homeChoice('leaveHome','Salir al teatro',leaveHome));
+ const actions=[homeChoice('toggleDoor',s.homeDoorOpen?'Cerrar la puerta':'Abrir la puerta',s.homeDoorOpen?'closeDoor':'door',toggleHomeDoor)];
+ if(s.homeDoorOpen&&s.homeLetterFound)actions.unshift(homeChoice('leaveHome','Salir al teatro','door',leaveHome));
  offerHomeActions('homeDoor',actions);
 }
 
@@ -594,7 +611,7 @@ function useHomeItem(id,target){
   if(s.homeDrawerTried)toggleHomeDrawer(true);
   else{
    s.homeDrawerTried=true;
-   sayHome('El cajón tiene una cerradura pequeña.',()=>offerHomeActions(target,[homeChoice('unlockDrawer','Usar la llave',()=>toggleHomeDrawer(true))]));
+   sayHome('El cajón tiene una cerradura pequeña.',()=>offerHomeActions(target,[homeChoice('unlockDrawer','Usar la llave','homeKey',()=>toggleHomeDrawer(true))]));
   }
   return;
  }
